@@ -211,6 +211,15 @@
     .auth-card button,.auth-card a.auth-btn{display:block;width:100%;padding:11px;border:0;border-radius:8px;background:var(--navy);color:#fff;font:600 14px 'Inter',sans-serif;cursor:pointer;text-decoration:none}
     .auth-card button:disabled{opacity:.6;cursor:default}
     .auth-err{color:#c0392b;font-size:13px;min-height:18px;margin-top:10px}
+
+  /* skeleton loading */
+  .skel{display:block;width:100%;text-align:left}
+  .sk{display:block;height:14px;margin:12px 0;border-radius:8px;background:linear-gradient(90deg,#e6e9f1 25%,#f4f5f9 37%,#e6e9f1 63%);background-size:400% 100%;animation:sk 1.3s ease infinite}
+  .sk.h{height:22px;width:38%;margin-bottom:18px}
+  .sk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px}
+  .sk-cards .sk{height:64px;border-radius:12px;margin:0}
+  @keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+  @media (prefers-reduced-motion:reduce){.sk{animation:none}}
   </style>
 </head>
 <body>
@@ -279,7 +288,7 @@
     </header>
 
     <div class="tab-content-wrap" id="tabContentWrap">
-      <div class="tab-loading" id="initialLoading">Loading your dashboard…</div>
+      <div class="tab-loading" id="initialLoading"><div class="skel" role="status" aria-label="Loading"><span class="sk h"></span><div class="sk-cards"><span class="sk"></span><span class="sk"></span><span class="sk"></span></div><span class="sk" style="width:100%"></span><span class="sk" style="width:92%"></span><span class="sk" style="width:97%"></span><span class="sk" style="width:85%"></span><span class="sk" style="width:94%"></span><span class="sk" style="width:70%"></span></div></div>
     </div>
   </div>
 
@@ -549,7 +558,7 @@
     }
 
     const loadingId = 'loading_' + tabId;
-    wrap.innerHTML += '<div class="tab-pane" id="pane_' + tabId + '"><div class="tab-loading" id="' + loadingId + '">Loading ' + tabDef.label + '…</div></div>';
+    wrap.innerHTML += '<div class="tab-pane" id="pane_' + tabId + '"><div class="tab-loading" id="' + loadingId + '"><div class="skel" role="status" aria-label="Loading"><span class="sk h"></span><div class="sk-cards"><span class="sk"></span><span class="sk"></span><span class="sk"></span></div><span class="sk" style="width:100%"></span><span class="sk" style="width:92%"></span><span class="sk" style="width:97%"></span><span class="sk" style="width:85%"></span><span class="sk" style="width:94%"></span><span class="sk" style="width:70%"></span></div></div></div>';
     showPane(tabId);
 
     gsRun

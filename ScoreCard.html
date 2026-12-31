@@ -423,7 +423,7 @@
     </div>
   </div>
 
-    <div id="scLoading" class="loading">Loading data…</div>
+    <div id="scLoading" class="loading"><div class="skel" role="status" aria-label="Loading"><span class="sk h"></span><div class="sk-cards"><span class="sk"></span><span class="sk"></span><span class="sk"></span></div><span class="sk" style="width:100%"></span><span class="sk" style="width:92%"></span><span class="sk" style="width:97%"></span><span class="sk" style="width:85%"></span><span class="sk" style="width:94%"></span><span class="sk" style="width:70%"></span></div></div>
 
   <!-- DOER TASKS POPUP -->
   <dialog class="sc-dialog" id="scTaskDialog" aria-labelledby="scTaskTitle">
@@ -819,7 +819,7 @@ document.getElementById('scScorecardBody').addEventListener('click', e => {
       rows.map((r, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(r.id) + '</td><td>' + esc(r.task) + '</td>' + (freq ? '<td>' + esc(r.freq) + '</td>' : '') + '</tr>').join('') + '</tbody></table>'
     : '<div class="sc-none">No tasks assigned</div>');
   document.getElementById('scTaskTitle').textContent = name + ': Assigned Tasks';
-  body.innerHTML = '<div class="loading">Loading tasks…</div>';
+  body.innerHTML = '<div class="skel" role="status" aria-label="Loading"><span class="sk" style="width:100%"></span><span class="sk" style="width:92%"></span><span class="sk" style="width:97%"></span><span class="sk" style="width:85%"></span><span class="sk" style="width:94%"></span></div>';
   body.dataset.doer = name;
   dlg.showModal();
   gsRun
