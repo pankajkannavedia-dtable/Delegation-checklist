@@ -1,0 +1,661 @@
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    .st-scope *, .st-scope *::before, .st-scope *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    .st-scope {
+     --st-navy: #262262;
+--st-navy-light: #3B3480;
+--st-navy-dim: rgba(38, 34, 98, 0.08);
+--st-gold: #F5821F;
+--st-gold-dark: #D96D0F;
+      --st-surface: #F7F6F3;
+      --st-card: #ffffff;
+      --st-text-primary: #1a1d2e;
+      --st-text-secondary: #6b7280;
+      --st-text-muted: #9ca3af;
+      --st-border: rgba(28, 38, 87, 0.1);
+      --st-red: #E74C3C;
+      --st-blue: #3498DB;
+      --st-green: #2ECC71;
+      --st-purple: #9B59B6;
+      --st-orange: #F39C12;
+      --st-teal: #1ABC9C;
+      --st-dark: #34495E;
+      --st-success: #10b981;
+      --st-danger: #ef4444;
+      --st-shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --st-shadow-md: 0 4px 16px rgba(28,38,87,0.10), 0 2px 6px rgba(28,38,87,0.06);
+      --st-shadow-lg: 0 10px 40px rgba(28,38,87,0.14), 0 4px 12px rgba(28,38,87,0.08);
+      --st-radius: 14px;
+      --st-radius-sm: 8px;
+      font-family: 'Inter', sans-serif;
+      background: var(--st-surface);
+      color: var(--st-text-primary);
+      display: block;
+      min-height: 100%;
+    }
+
+    .st-scope .container { max-width: 100%; margin: 0 auto; padding: 18px 24px; }
+
+    /* ── HERO HEADER ── */
+    .st-scope .page-header {
+      background: linear-gradient(135deg, var(--st-navy) 0%, #2d3a7c 60%, #3d4d8f 100%);
+      border-radius: var(--st-radius); padding: 28px 32px; margin-bottom: 22px; box-shadow: var(--st-shadow-lg);
+      position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .st-scope .page-header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgba(255,255,255,0.04); }
+    .st-scope .page-header::after { content: ''; position: absolute; bottom: -40px; left: 30%; width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,0.03); }
+    .st-scope .page-header-left { display: flex; align-items: center; gap: 18px; z-index: 1; }
+    .st-scope .page-header-icon { width: 52px; height: 52px; background: rgba(255,255,255,0.12); border-radius: 14px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.18); flex-shrink: 0; }
+    .st-scope .page-header-icon svg { width: 26px; height: 26px; stroke: #fff; }
+    .st-scope .page-header h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; color: white; line-height: 1.15; letter-spacing: -0.02em; }
+    .st-scope .page-header p { color: rgba(255,255,255,0.62); font-size: 13.5px; margin-top: 4px; }
+
+    .st-scope .add-new-btn {
+      background: white; color: var(--st-navy); padding: 12px 22px; border-radius: 10px; text-decoration: none;
+      font-size: 13.5px; font-weight: 700; transition: all 0.2s ease; box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+      border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; z-index: 1; white-space: nowrap; font-family: 'Inter', sans-serif;
+    }
+    .st-scope .add-new-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,0.22); background: #f0f0f0; }
+
+    /* ── STAT CARDS ── */
+    .st-scope .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+    .st-scope .stat-card { background: var(--st-card); border-radius: var(--st-radius); padding: 22px 22px 18px; box-shadow: var(--st-shadow-sm); border: 1px solid var(--st-border); display: flex; align-items: flex-start; gap: 16px; transition: box-shadow 0.2s, transform 0.2s; position: relative; overflow: hidden; }
+    .st-scope .stat-card:hover { box-shadow: var(--st-shadow-md); transform: translateY(-2px); }
+    .st-scope .stat-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; border-radius: 0 0 var(--st-radius) var(--st-radius); }
+    .st-scope .stat-card.card-total::after { background: linear-gradient(90deg, var(--st-navy), var(--st-navy-light)); }
+    .st-scope .stat-card.card-active::after { background: linear-gradient(90deg, var(--st-success), #34d399); }
+    .st-scope .stat-card.card-inactive::after { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .st-scope .stat-card.card-roles::after { background: linear-gradient(90deg, var(--st-purple), #a78bfa); }
+    .st-scope .stat-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .st-scope .stat-icon svg { width: 22px; height: 22px; stroke: currentColor; }
+    .st-scope .stat-card.card-total .stat-icon { background: rgba(28,38,87,0.10); color: var(--st-navy); }
+    .st-scope .stat-card.card-active .stat-icon { background: rgba(16,185,129,0.12); color: var(--st-success); }
+    .st-scope .stat-card.card-inactive .stat-icon { background: rgba(245,158,11,0.12); color: #f59e0b; }
+    .st-scope .stat-card.card-roles .stat-icon { background: rgba(155,89,182,0.12); color: var(--st-purple); }
+    .st-scope .stat-info { flex: 1; min-width: 0; }
+    .st-scope .stat-value { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 32px; font-weight: 800; color: var(--st-text-primary); line-height: 1; letter-spacing: -0.03em; }
+    .st-scope .stat-label { font-size: 13px; font-weight: 600; color: var(--st-text-primary); margin-top: 5px; }
+    .st-scope .stat-sub { font-size: 11.5px; color: var(--st-text-muted); margin-top: 2px; }
+
+    /* ── TABLE SECTION ── */
+    .st-scope .table-section { background: var(--st-card); border-radius: var(--st-radius); box-shadow: var(--st-shadow-sm); border: 1px solid var(--st-border); overflow: hidden; }
+    .st-scope .table-section-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px 16px; border-bottom: 1px solid var(--st-border); gap: 16px; flex-wrap: wrap; }
+    .st-scope .table-section-title { display: flex; align-items: center; gap: 10px; }
+    .st-scope .table-section-title-icon { width: 34px; height: 34px; background: var(--st-navy-dim); border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+    .st-scope .table-section-title-icon svg { width: 16px; height: 16px; stroke: var(--st-navy); }
+    .st-scope .table-section-title h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; color: var(--st-text-primary); }
+    .st-scope .table-section-title p { font-size: 12px; color: var(--st-text-muted); margin-top: 1px; }
+
+    .st-scope .search-wrap { position: relative; flex: 1; max-width: 320px; }
+    .st-scope .search-wrap input {
+      width: 100%; padding: 9px 14px 9px 38px; border: 1.5px solid var(--st-border); border-radius: var(--st-radius-sm);
+      font-size: 13.5px; font-family: 'Inter', sans-serif; background: var(--st-surface); color: var(--st-text-primary); transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .st-scope .search-wrap input:focus { border-color: var(--st-navy); outline: none; box-shadow: 0 0 0 3px rgba(28,38,87,0.09); background: white; }
+    .st-scope .search-wrap input::placeholder { color: var(--st-text-muted); }
+    .st-scope .search-wrap svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; stroke: var(--st-text-muted); pointer-events: none; }
+
+    .st-scope .table-wrapper { overflow-x: auto; max-height: 68vh; overflow-y: auto; }
+    .st-scope table { width: 100%; border-collapse: collapse; }
+    .st-scope thead th { background: var(--st-surface); color: var(--st-navy); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 13px 18px; text-align: left; border-bottom: 1.5px solid var(--st-border); position: sticky; top: 0; z-index: 10; white-space: nowrap; }
+    .st-scope tbody td { padding: 14px 18px; font-size: 13.5px; color: var(--st-text-primary); border-bottom: 1px solid rgba(28,38,87,0.05); vertical-align: middle; }
+    .st-scope tbody tr:last-child td { border-bottom: none; }
+    .st-scope tbody tr { transition: background 0.15s; }
+    .st-scope tbody tr:hover { background: rgba(28,38,87,0.03); }
+
+    .st-scope .cell-user { display: flex; align-items: center; gap: 10px; }
+    .st-scope .row-avatar { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: white; flex-shrink: 0; }
+    .st-scope .cell-email { font-size: 13px; color: var(--st-text-secondary); }
+
+    .st-scope .role-badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }
+    .st-scope .role-admin-full { background: rgba(28,38,87,0.10); color: var(--st-navy); }
+    .st-scope .role-admin-view { background: rgba(155,89,182,0.12); color: #8e44ad; }
+    .st-scope .role-doer { background: rgba(52,152,219,0.12); color: #2980b9; }
+    .st-scope .role-tl { background: rgba(26,188,156,0.12); color: #16a085; }
+    .st-scope .role-default { background: rgba(0,0,0,0.06); color: #555; }
+
+    .st-scope .link-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--st-teal); text-decoration: none; }
+    .st-scope .link-badge:hover { text-decoration: underline; }
+    .st-scope .no-link { font-size: 12px; color: var(--st-text-muted); font-style: italic; }
+
+    .st-scope .actions-cell { display: flex; gap: 8px; align-items: center; }
+    .st-scope .action-btn { width: 32px; height: 32px; border-radius: var(--st-radius-sm); border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.18s ease; }
+    .st-scope .action-btn svg { width: 15px; height: 15px; }
+    .st-scope .edit-btn { background: rgba(28,38,87,0.08); color: var(--st-navy); }
+    .st-scope .edit-btn:hover { background: var(--st-navy); color: white; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(28,38,87,0.25); }
+    .st-scope .delete-btn { background: rgba(239,68,68,0.09); color: var(--st-danger); }
+    .st-scope .delete-btn:hover { background: var(--st-danger); color: white; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(239,68,68,0.3); }
+
+    .st-scope .loading { text-align: center; padding: 56px; color: var(--st-text-muted); font-size: 14px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .st-scope .loading-spinner { width: 32px; height: 32px; border: 3px solid var(--st-border); border-top-color: var(--st-navy); border-radius: 50%; animation: stSpin 0.7s linear infinite; }
+    @keyframes stSpin { to { transform: rotate(360deg); } }
+
+    /* ── MODAL ── */
+    .st-scope .modal, .modal.st-scope { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(15,20,40,0.55); backdrop-filter: blur(6px); animation: stFadeIn 0.2s ease; }
+    @keyframes stFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .st-scope .modal-content { background: white; margin: 5% auto; padding: 32px; border-radius: 18px; width: 90%; max-width: 480px; box-shadow: 0 24px 64px rgba(0,0,0,0.22); position: relative; animation: stSlideUp 0.25s ease; max-height: 88vh; overflow-y: auto; }
+    @keyframes stSlideUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+    .st-scope .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1.5px solid var(--st-border); }
+    .st-scope .modal-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 800; color: var(--st-navy); }
+    .st-scope .close { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: var(--st-radius-sm); cursor: pointer; color: var(--st-text-muted); font-size: 20px; line-height: 1; transition: all 0.15s; }
+    .st-scope .close:hover { background: var(--st-navy-dim); color: var(--st-navy); }
+
+    .st-scope .form-group { margin-bottom: 18px; }
+    .st-scope .form-group label { display: block; margin-bottom: 7px; font-weight: 600; color: var(--st-navy); font-size: 13px; }
+    .st-scope .form-group input, .st-scope .form-group select {
+      width: 100%; padding: 11px 14px; border: 1.5px solid rgba(211,185,155,0.45); border-radius: var(--st-radius-sm);
+      font-size: 13.5px; font-family: 'Inter', sans-serif; color: var(--st-text-primary); background: white; transition: all 0.2s ease;
+    }
+    .st-scope .form-group input:focus, .st-scope .form-group select:focus { border-color: var(--st-navy); outline: none; box-shadow: 0 0 0 3px rgba(28,38,87,0.10); }
+    .st-scope .form-group select {
+      cursor: pointer; appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C2657' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; padding-right: 40px;
+    }
+    .st-scope .field-hint { font-size: 11px; color: var(--st-text-muted); margin-top: 5px; }
+
+    .st-scope .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 28px; }
+    .st-scope .modal-btn { padding: 11px 22px; border-radius: var(--st-radius-sm); font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; border: none; font-family: 'Inter', sans-serif; }
+    .st-scope .btn-primary { background: linear-gradient(135deg, var(--st-navy) 0%, var(--st-navy-light) 100%); color: white; box-shadow: 0 4px 14px rgba(28,38,87,0.25); }
+    .st-scope .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(28,38,87,0.35); }
+    .st-scope .btn-secondary { background: var(--st-surface); color: var(--st-text-secondary); border: 1.5px solid var(--st-border); }
+    .st-scope .btn-secondary:hover { background: #eee; color: var(--st-text-primary); }
+
+    /* ── TOAST ── */
+    .st-scope .toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; pointer-events: none; display: flex; flex-direction: column; gap: 10px; }
+    .st-scope .toast { background: white; border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,0.14); border: 1px solid rgba(0,0,0,0.06); padding: 14px 18px; min-width: 300px; max-width: 380px; transform: translateX(430px); opacity: 0; transition: all 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: auto; position: relative; overflow: hidden; }
+    .st-scope .toast.show { transform: translateX(0); opacity: 1; }
+    .st-scope .toast.hide { transform: translateX(430px); opacity: 0; }
+    .st-scope .toast-content { display: flex; align-items: flex-start; gap: 12px; }
+    .st-scope .toast-icon { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .st-scope .toast-icon svg { width: 13px; height: 13px; stroke-width: 2.5; }
+    .st-scope .toast-text { flex: 1; }
+    .st-scope .toast-title { font-weight: 700; font-size: 13.5px; margin-bottom: 3px; color: var(--st-text-primary); }
+    .st-scope .toast-message { font-size: 12.5px; color: var(--st-text-secondary); line-height: 1.4; }
+    .st-scope .toast-close { position: absolute; top: 10px; right: 10px; background: none; border: none; font-size: 16px; color: var(--st-text-muted); cursor: pointer; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 4px; transition: all 0.15s; }
+    .st-scope .toast-close:hover { background: rgba(0,0,0,0.08); color: #666; }
+    .st-scope .toast-progress { position: absolute; bottom: 0; left: 0; height: 3px; width: 100%; overflow: hidden; }
+    .st-scope .toast-progress-bar { height: 100%; width: 100%; transform-origin: left; }
+    .st-scope .toast.success { border-left: 4px solid var(--st-success); }
+    .st-scope .toast.success .toast-icon { background: rgba(16,185,129,0.15); color: var(--st-success); }
+    .st-scope .toast.success .toast-progress-bar { background: var(--st-success); }
+    .st-scope .toast.error { border-left: 4px solid var(--st-danger); }
+    .st-scope .toast.error .toast-icon { background: rgba(239,68,68,0.13); color: var(--st-danger); }
+    .st-scope .toast.error .toast-progress-bar { background: var(--st-danger); }
+    .st-scope .toast.warning { border-left: 4px solid #f59e0b; }
+    .st-scope .toast.warning .toast-icon { background: rgba(245,158,11,0.13); color: #f59e0b; }
+    .st-scope .toast.warning .toast-progress-bar { background: #f59e0b; }
+    .st-scope .toast.info { border-left: 4px solid var(--st-navy); }
+    .st-scope .toast.info .toast-icon { background: rgba(28,38,87,0.10); color: var(--st-navy); }
+    .st-scope .toast.info .toast-progress-bar { background: var(--st-navy); }
+
+    @keyframes stToastProgress { from{transform:scaleX(1)} to{transform:scaleX(0)} }
+
+    @media (max-width: 900px) { .st-scope .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) {
+      .st-scope .container { padding: 14px 16px !important; }
+      .st-scope .page-header { flex-direction: column !important; align-items: flex-start !important; gap: 16px !important; }
+      .st-scope .add-new-btn { width: 100% !important; justify-content: center !important; }
+      .st-scope .stats-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+      .st-scope .stat-value { font-size: 24px !important; }
+      .st-scope .table-section-header { flex-direction: column !important; align-items: flex-start !important; }
+      .st-scope .search-wrap { max-width: none !important; width: 100% !important; }
+      .st-scope table { min-width: 700px; }
+      .st-scope thead th, .st-scope tbody td { padding: 11px 12px !important; font-size: 12.5px !important; }
+      .st-scope .modal-content { width: 95% !important; margin: 10px auto !important; padding: 22px !important; }
+      .st-scope .modal-actions { flex-direction: column !important; }
+      .st-scope .modal-btn { width: 100% !important; text-align: center !important; }
+    }
+    @media (max-width: 480px) {
+      .st-scope .stats-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+      .st-scope .toast { min-width: auto; max-width: none; }
+      .st-scope .toast-container { left: 16px; right: 16px; }
+    }
+  </style>
+
+<div class="st-scope">
+<div class="container">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-header-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Doer List</h1>
+        <p>Manage your team members, roles, and access levels</p>
+      </div>
+    </div>
+    <button class="add-new-btn" id="stOpenAddModalBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      Add New Doer
+    </button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card card-total">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <div class="stat-value" id="stStatTotal">—</div>
+        <div class="stat-label">Total Doers</div>
+        <div class="stat-sub">All team members</div>
+      </div>
+    </div>
+    <div class="stat-card card-active">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <div class="stat-value" id="stStatDoers">—</div>
+        <div class="stat-label">Doers</div>
+        <div class="stat-sub">Standard access role</div>
+      </div>
+    </div>
+    <div class="stat-card card-inactive">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <div class="stat-value" id="stStatAdmins">—</div>
+        <div class="stat-label">Admins</div>
+        <div class="stat-sub">Full + View access</div>
+      </div>
+    </div>
+    <div class="stat-card card-roles">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <div class="stat-value" id="stStatRoles">—</div>
+        <div class="stat-label">Distinct Roles</div>
+        <div class="stat-sub">Roles assigned</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-section">
+    <div class="table-section-header">
+      <div class="table-section-title">
+        <div class="table-section-title-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Team Members</h3>
+          <p>View and manage all team members</p>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="stSearchInput" placeholder="Search by name, email or role…" oninput="stFilterTable()">
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <div id="stLoading" class="loading">
+        <div class="loading-spinner"></div>
+        Loading team members…
+      </div>
+      <table id="stScoreTable" style="display:none;">
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>Name</th>
+            <th>Role / Access Level</th>
+            <th>Mobile No.</th>
+            <th>System Required</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="stTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /container -->
+</div><!-- /st-scope -->
+
+<!-- Modal -->
+<div id="stDoerModal" class="st-scope modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title" id="stModalTitle">Add New Doer</h2>
+      <span class="close" onclick="stCloseModal()">&times;</span>
+    </div>
+    <form id="stDoerForm">
+      <div class="form-group">
+        <label for="stEmail">Email</label>
+        <input type="email" id="stEmail" name="email" placeholder="user@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="stName">Full Name</label>
+        <input type="text" id="stName" name="name" placeholder="Enter full name" required>
+      </div>
+      <div class="form-group">
+        <label for="stRole">Role / Access Level</label>
+        <select id="stRole" name="role" required>
+          <option value="">Select a role…</option>
+          <option value="Admin Login with Full Access">Admin Login with Full Access</option>
+          <option value="Admin Login with View Access">Admin Login with View Access</option>
+          <option value="TL">TL (Team Lead)</option>
+          <option value="Doer">Doer</option>
+        </select>
+        <div class="field-hint">"Full Access" admins can edit everything. "View Access" admins can only view — all edit/add/delete actions are hidden and blocked for them.</div>
+      </div>
+      <div class="form-group">
+        <label for="stMobile">Mobile No.</label>
+        <input type="tel" id="stMobile" name="mobile" placeholder="+91 XXXXX XXXXX" required>
+      </div>
+      <div class="form-group">
+        <label for="stSystem">System Required</label>
+        <input type="text" id="stSystem" name="system" placeholder="e.g. Checklist &amp; Delegation">
+        <div class="field-hint">Which modules this person needs access to (free text, matches the sheet).</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn btn-secondary" onclick="stCloseModal()">Cancel</button>
+        <button type="submit" class="modal-btn btn-primary" id="stSubmitBtn">Add Doer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="st-scope toast-container" id="stToastContainer"></div>
+
+<script>
+let stOriginalData = [];
+let stEditingRowIndex = -1;
+let stToastManager = null;
+let stCanEdit = false;
+
+const ST_AVATAR_COLORS = ['#1C2657','#3498DB','#2ECC71','#9B59B6','#E74C3C','#F39C12','#1ABC9C','#E91E63','#FF5722','#607D8B'];
+function stAvatarColor(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) h = str.charCodeAt(i) + ((h << 5) - h);
+  return ST_AVATAR_COLORS[Math.abs(h) % ST_AVATAR_COLORS.length];
+}
+
+// Role badge class keyed off the exact access-level strings your sheet uses.
+function stRoleBadgeClass(role) {
+  const r = (role || '').trim().toLowerCase();
+  if (r === 'admin login with full access') return 'role-admin-full';
+  if (r === 'admin login with view access') return 'role-admin-view';
+  if (r === 'tl' || r === 'team lead') return 'role-tl';
+  if (r === 'doer') return 'role-doer';
+  return 'role-default';
+}
+
+function stUpdateStats(data) {
+  document.getElementById('stStatTotal').textContent = data.length;
+  const roles = new Set(data.map(r => r[2]).filter(Boolean));
+  document.getElementById('stStatRoles').textContent = roles.size;
+
+  const doers = data.filter(r => (r[2] || '').trim().toLowerCase() === 'doer').length;
+  const admins = data.filter(r => {
+    const role = (r[2] || '').trim().toLowerCase();
+    return role === 'admin login with full access' || role === 'admin login with view access';
+  }).length;
+
+  document.getElementById('stStatDoers').textContent  = doers;
+  document.getElementById('stStatAdmins').textContent = admins;
+}
+
+function stDisplayData(data) {
+  const tableBody = document.getElementById('stTableBody');
+  const loadingDiv = document.getElementById('stLoading');
+  const table = document.getElementById('stScoreTable');
+  tableBody.innerHTML = '';
+  stUpdateStats(data);
+
+  data.forEach((row, index) => {
+    const tr = document.createElement('tr');
+    const name   = row[1] || '—';
+    const email  = row[0] || '—';
+    const role   = row[2] || '—';
+    const mobile = row[3] || '—';
+    const system = row[4] || '—';
+    const initial = name.charAt(0).toUpperCase();
+    const color   = stAvatarColor(name);
+
+    const actionsHtml = stCanEdit
+      ? `<div class="actions-cell">
+          <button class="action-btn edit-btn" onclick="stOpenEditModal(${index})" title="Edit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"/><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg>
+          </button>
+          <button class="action-btn delete-btn" onclick="stDeleteDoer(${index})" title="Delete">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3,6 5,6 21,6"/><path d="m19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2"/></svg>
+          </button>
+        </div>`
+      : `<span style="font-size:11.5px;color:var(--st-text-muted);font-style:italic;">View only</span>`;
+
+    tr.innerHTML = `
+      <td><div class="cell-user"><div class="row-avatar" style="background:${color}">${initial}</div><span class="cell-email">${email}</span></div></td>
+      <td style="font-weight:600">${name}</td>
+      <td><span class="role-badge ${stRoleBadgeClass(role)}">${role}</span></td>
+      <td>${mobile}</td>
+      <td>${system}</td>
+      <td>${actionsHtml}</td>
+    `;
+    tableBody.appendChild(tr);
+  });
+
+  loadingDiv.style.display = 'none';
+  table.style.display = 'table';
+}
+
+function stFilterTable() {
+  const q = document.getElementById('stSearchInput').value.toLowerCase();
+  document.querySelectorAll('.st-scope #stTableBody tr').forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+class StToastManager {
+  constructor() { this.container = null; this.toasts = []; this.initialized = false; }
+  init() { this.container = document.getElementById('stToastContainer'); if(this.container){this.initialized=true;} }
+  show(message, type='info', title=null, duration=4000) {
+    if(!this.initialized) this.init();
+    if(!this.container) return null;
+    const toast=this.createToast(message,type,title,duration);
+    this.container.appendChild(toast); this.toasts.push(toast);
+    setTimeout(()=>toast.classList.add('show'),80);
+    if(duration>0){ const pb=toast.querySelector('.toast-progress-bar'); if(pb) pb.style.animation=`stToastProgress ${duration}ms linear`; setTimeout(()=>this.remove(toast),duration); }
+    return toast;
+  }
+  createToast(message, type, title, duration) {
+    const toast=document.createElement('div'); toast.className=`toast ${type}`;
+    const icons={success:'<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/>',error:'<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>',warning:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',info:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>'};
+    const titles={success:title||'Success',error:title||'Error',warning:title||'Warning',info:title||'Info'};
+    const id='stToast_'+Date.now()+'_'+Math.random().toString(36).substr(2,9); toast.id=id;
+    toast.innerHTML=`<div class="toast-content"><div class="toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor">${icons[type]}</svg></div><div class="toast-text"><div class="toast-title">${titles[type]}</div><div class="toast-message">${message}</div></div></div><button class="toast-close" onclick="stRemoveToastById('${id}')">&times;</button>${duration>0?'<div class="toast-progress"><div class="toast-progress-bar"></div></div>':''}`;
+    return toast;
+  }
+  remove(toast) { if(!toast||!toast.classList) return; if(!toast.classList.contains('hide')){toast.classList.add('hide'); setTimeout(()=>{if(toast.parentElement)toast.parentElement.removeChild(toast); this.toasts=this.toasts.filter(t=>t!==toast);},400);} }
+  removeById(id) { const t=document.getElementById(id); if(t) this.remove(t); }
+}
+
+function stRemoveToastById(id) { if(stToastManager) stToastManager.removeById(id); }
+function stShowToast(msg,type='info',title=null,duration=4000){ if(!stToastManager) stInitToast(); return stToastManager.show(msg,type,title,duration); }
+function stShowSuccess(msg,title=null){ return stShowToast(msg,'success',title); }
+function stShowError(msg,title=null){ return stShowToast(msg,'error',title); }
+function stShowInfo(msg,title=null){ return stShowToast(msg,'info',title); }
+
+function stInitToast() {
+  if(!stToastManager){ stToastManager=new StToastManager(); stToastManager.init(); }
+}
+
+(function stBoot() {
+  const userData = <?!= includeUserData(); ?>;
+  if (!userData) return;
+
+  stInitToast();
+
+  // Only ADMIN_FULL can add/edit/delete doers — matches Code.gs's canEdit_() guard,
+  // which will reject the write server-side even if this client check were bypassed.
+  stCanEdit = (userData.accessLevel === 'ADMIN_FULL');
+
+  const addBtn = document.getElementById('stOpenAddModalBtn');
+  if (!stCanEdit && addBtn) addBtn.style.display = 'none';
+
+  stLoadData();
+})();
+
+function stLoadData() {
+  google.script.run.withSuccessHandler(stInitializeData).withFailureHandler(stShowErrorMessage).getDoerListData();
+}
+
+function stInitializeData(data) {
+  stOriginalData = data;
+  stDisplayData(data);
+  if(data.length>0) stShowSuccess(`Loaded ${data.length} team member${data.length!==1?'s':''} successfully!`,'Data Loaded');
+  else stShowInfo('No team members found. Start by adding your first doer!','Empty List');
+}
+
+function stShowErrorMessage(error) {
+  const d=document.getElementById('stLoading'); if(d){d.innerHTML='⚠️ Error loading data'; d.style.color='var(--st-danger)';}
+  stShowError(error||'Failed to load data.','Loading Error');
+}
+
+function stOpenAddModal() {
+  if (!stCanEdit) { stShowError('You have View-Only access and cannot add doers.', 'Permission Denied'); return; }
+  document.getElementById('stModalTitle').textContent = 'Add New Doer';
+  document.getElementById('stSubmitBtn').textContent = 'Add Doer';
+  document.getElementById('stDoerForm').reset();
+  stEditingRowIndex = -1;
+  document.getElementById('stDoerModal').style.display = 'block';
+}
+document.getElementById('stOpenAddModalBtn').addEventListener('click', stOpenAddModal);
+
+function stOpenEditModal(index) {
+  if (!stCanEdit) { stShowError('You have View-Only access and cannot edit doers.', 'Permission Denied'); return; }
+  const row = stOriginalData[index];
+  document.getElementById('stModalTitle').textContent = 'Edit Doer';
+  document.getElementById('stSubmitBtn').textContent = 'Update Doer';
+
+  document.getElementById('stEmail').value = row[0] || '';
+  document.getElementById('stName').value = row[1] || '';
+
+  const roleSelect = document.getElementById('stRole');
+  let matched = false;
+  for (let i = 0; i < roleSelect.options.length; i++) {
+    if (roleSelect.options[i].value === row[2]) { roleSelect.selectedIndex = i; matched = true; break; }
+  }
+  if (!matched) roleSelect.selectedIndex = 0;
+
+  document.getElementById('stMobile').value = row[3] || '';
+  document.getElementById('stSystem').value = row[4] || '';
+
+  stEditingRowIndex = index;
+  document.getElementById('stDoerModal').style.display = 'block';
+}
+
+function stCloseModal() { document.getElementById('stDoerModal').style.display='none'; stEditingRowIndex=-1; }
+
+document.getElementById('stDoerForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  if (!stCanEdit) { stShowError('You have View-Only access.', 'Permission Denied'); return; }
+
+  const formData = {
+    email: document.getElementById('stEmail').value.trim(),
+    name: document.getElementById('stName').value.trim(),
+    role: document.getElementById('stRole').value,
+    mobile: document.getElementById('stMobile').value.trim(),
+    system: document.getElementById('stSystem').value.trim()
+  };
+
+  if (!formData.email || !formData.name || !formData.role || !formData.mobile) {
+    stShowError('Please fill in all required fields.', 'Missing Info');
+    return;
+  }
+
+  const submitBtn = document.getElementById('stSubmitBtn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = stEditingRowIndex === -1 ? 'Adding...' : 'Updating...';
+
+  if (stEditingRowIndex === -1) {
+    google.script.run
+      .withSuccessHandler(function(result) {
+        submitBtn.disabled = false; submitBtn.textContent = 'Add Doer';
+        if (result && result.success) {
+          stShowSuccess('Doer added successfully!', 'Added');
+          stCloseModal();
+          stLoadData();
+        } else {
+          stShowError((result && result.error) || 'Failed to add doer.', 'Error');
+        }
+      })
+      .withFailureHandler(function(err) {
+        submitBtn.disabled = false; submitBtn.textContent = 'Add Doer';
+        stShowError(err.toString(), 'Error');
+      })
+      .addNewDoer(formData);
+  } else {
+    // Sheet row number = index in filtered data array + 2 (header row + 1-indexing)
+    const rowIndex = stEditingRowIndex + 2;
+    google.script.run
+      .withSuccessHandler(function(result) {
+        submitBtn.disabled = false; submitBtn.textContent = 'Update Doer';
+        if (result && result.success) {
+          stShowSuccess('Doer updated successfully!', 'Updated');
+          stCloseModal();
+          stLoadData();
+        } else {
+          stShowError((result && result.error) || 'Failed to update doer.', 'Error');
+        }
+      })
+      .withFailureHandler(function(err) {
+        submitBtn.disabled = false; submitBtn.textContent = 'Update Doer';
+        stShowError(err.toString(), 'Error');
+      })
+      .updateDoer(rowIndex, formData);
+  }
+});
+
+function stDeleteDoer(index) {
+  if (!stCanEdit) { stShowError('You have View-Only access and cannot delete doers.', 'Permission Denied'); return; }
+  const row = stOriginalData[index];
+  if (!confirm(`Are you sure you want to delete ${row[1] || 'this doer'}? This cannot be undone.`)) return;
+
+  const rowIndex = index + 2;
+  google.script.run
+    .withSuccessHandler(function(result) {
+      if (result && result.success) {
+        stShowSuccess('Doer deleted successfully.', 'Deleted');
+        stLoadData();
+      } else {
+        stShowError((result && result.error) || 'Failed to delete doer.', 'Error');
+      }
+    })
+    .withFailureHandler(function(err) { stShowError(err.toString(), 'Error'); })
+    .deleteDoer(rowIndex);
+}
+
+window.addEventListener('click', function(e) {
+  const modal = document.getElementById('stDoerModal');
+  if (e.target === modal) stCloseModal();
+});
+</script>

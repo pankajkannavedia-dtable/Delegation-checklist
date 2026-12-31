@@ -1,0 +1,1054 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  .ht-scope *, .ht-scope *::before, .ht-scope *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .ht-scope {
+   --ht-navy: #262262;
+--ht-navy-light: #3B3480;
+--ht-navy-dim: rgba(38,34,98,0.08);
+--ht-teal: #F5821F;
+--ht-teal-soft: #FFF1E3;
+    --ht-bg: #F4F6FB; --ht-white: #ffffff; --ht-border: #E8ECF4;
+    --ht-text-main: #1a1d2e; --ht-text-muted: #7b8299;
+    --ht-amber: #D97706; --ht-amber-soft: #FFFBEB;
+    --ht-green: #059669; --ht-green-soft: #ECFDF5;
+    --ht-red: #DC2626; --ht-red-soft: #FEF2F2;
+    --ht-purple: #7C3AED; --ht-purple-soft: #EDE9FE;
+    --ht-blue: #2563EB; --ht-blue-soft: #EFF6FF;
+    --ht-radius: 12px; --ht-radius-sm: 8px;
+    --ht-shadow: 0 1px 4px rgba(28,38,87,0.07); --ht-shadow-md: 0 4px 16px rgba(28,38,87,0.10);
+    font-family: 'Inter', sans-serif; color: var(--ht-text-main); background: var(--ht-bg);
+    display: block; min-height: 100%;
+  }
+
+  .ht-scope .page { padding: 24px; }
+  .ht-scope .hero { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 14px; }
+  .ht-scope .hero-left { display: flex; align-items: center; gap: 14px; }
+  .ht-scope .hero-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--ht-teal-soft); color: var(--ht-teal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ht-scope .hero-icon svg { width: 22px; height: 22px; }
+  .ht-scope .hero h1 { font-size: 21px; font-weight: 800; color: var(--ht-navy); }
+  .ht-scope .hero p { font-size: 12.5px; color: var(--ht-text-muted); margin-top: 2px; }
+  .ht-scope .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .ht-scope .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: var(--ht-radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: all .2s; font-family: 'Inter', sans-serif; white-space: nowrap; }
+  .ht-scope .btn svg { width: 15px; height: 15px; }
+  .ht-scope .btn-primary { background: var(--ht-navy); color: #fff; box-shadow: 0 3px 10px rgba(28,38,87,0.22); }
+  .ht-scope .btn-primary:hover { background: var(--ht-navy-light); }
+  .ht-scope .btn-outline { background: var(--ht-white); border: 1.5px solid var(--ht-border); color: var(--ht-text-muted); }
+  .ht-scope .btn-outline:hover { border-color: var(--ht-navy); color: var(--ht-navy); }
+
+  .ht-scope .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 18px; }
+  .ht-scope .tile { background: var(--ht-white); border-radius: var(--ht-radius); border: 1px solid var(--ht-border); box-shadow: var(--ht-shadow); padding: 16px 18px; display: flex; align-items: center; gap: 12px; }
+  .ht-scope .tile-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ht-scope .tile-icon svg { width: 18px; height: 18px; }
+  .ht-scope .tile-icon.total { background: var(--ht-navy-dim); color: var(--ht-navy); }
+  .ht-scope .tile-icon.received { background: var(--ht-purple-soft); color: var(--ht-purple); }
+  .ht-scope .tile-icon.open { background: var(--ht-amber-soft); color: var(--ht-amber); }
+  .ht-scope .tile-icon.pending { background: var(--ht-blue-soft); color: var(--ht-blue); }
+  .ht-scope .tile-icon.closed { background: var(--ht-green-soft); color: var(--ht-green); }
+  .ht-scope .tile-value { font-size: 22px; font-weight: 800; line-height: 1; }
+  .ht-scope .tile-label { font-size: 11.5px; font-weight: 600; color: var(--ht-text-muted); margin-top: 2px; }
+
+  .ht-scope .filter-card { background: var(--ht-white); border-radius: var(--ht-radius); border: 1px solid var(--ht-border); box-shadow: var(--ht-shadow); padding: 16px 18px; margin-bottom: 18px; }
+  .ht-scope .filter-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+  .ht-scope .filter-group { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 150px; }
+  .ht-scope .filter-group label { font-size: 11.5px; font-weight: 600; color: var(--ht-text-muted); text-transform: uppercase; letter-spacing: .4px; }
+  .ht-scope .filter-group input, .ht-scope .filter-group select { padding: 9px 12px; border: 1.5px solid var(--ht-border); border-radius: var(--ht-radius-sm); font-size: 13px; font-family: 'Inter', sans-serif; color: var(--ht-text-main); background: var(--ht-white); outline: none; }
+  .ht-scope .filter-group input:focus, .ht-scope .filter-group select:focus { border-color: var(--ht-navy); box-shadow: 0 0 0 3px rgba(28,38,87,0.07); }
+
+  .ht-scope .table-card { background: var(--ht-white); border-radius: var(--ht-radius); border: 1px solid var(--ht-border); box-shadow: var(--ht-shadow); overflow: hidden; }
+  .ht-scope .table-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid var(--ht-border); flex-wrap: wrap; gap: 10px; }
+  .ht-scope .table-header h3 { font-size: 14.5px; font-weight: 700; color: var(--ht-navy); }
+  .ht-scope .table-header p { font-size: 11.5px; color: var(--ht-text-muted); margin-top: 1px; }
+  .ht-scope .table-wrapper { overflow-x: auto; max-height: 66vh; overflow-y: auto; }
+  .ht-scope table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .ht-scope thead th { padding: 10px 14px; text-align: left; background: #F7F9FC; color: var(--ht-text-muted); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; border-bottom: 1px solid var(--ht-border); white-space: nowrap; position: sticky; top: 0; z-index: 5; }
+  .ht-scope tbody td { padding: 12px 14px; border-bottom: 1px solid var(--ht-border); vertical-align: middle; }
+  .ht-scope tbody tr:last-child td { border-bottom: none; }
+  .ht-scope tbody tr:hover { background: rgba(28,38,87,0.02); }
+  .ht-scope .loading, .ht-scope .no-results { text-align: center; padding: 50px 20px; color: var(--ht-text-muted); font-size: 13.5px; }
+  .ht-scope .desc-cell { max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ── ACT column — sirf 2 buttons ── */
+  .ht-scope .act-cell { white-space: nowrap; width: 84px; }
+  .ht-scope .act-wrap { display: flex; align-items: center; gap: 6px; }
+  .ht-scope .act-btn { width: 30px; height: 30px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; cursor: pointer; transition: all .15s; padding: 0; }
+  .ht-scope .act-btn svg { width: 14px; height: 14px; }
+  .ht-scope .act-btn.info { background: var(--ht-navy); color: #fff; }
+  .ht-scope .act-btn.info:hover { background: var(--ht-navy-light); }
+  .ht-scope .act-btn.edit { background: var(--ht-white); border-color: #FDE68A; color: var(--ht-amber); }
+  .ht-scope .act-btn.edit:hover { background: var(--ht-amber-soft); }
+
+  /* ── CURRENT STEP chip ── */
+  .ht-scope .step-chip { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 6px; font-size: 11.5px; font-weight: 700; white-space: nowrap; max-width: 230px; overflow: hidden; text-overflow: ellipsis; }
+  .ht-scope .step-chip.running { background: #FEF3C7; color: #92400E; }
+  .ht-scope .step-chip.completed { background: #D1FAE5; color: #065F46; }
+  .ht-scope .step-chip.rejected { background: #FEE2E2; color: #991B1B; }
+  .ht-scope .step-chip.none { background: #F1F5F9; color: #94A3B8; font-style: italic; font-weight: 600; }
+
+  .ht-scope .badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .ht-scope .st-received { background: var(--ht-purple-soft); color: var(--ht-purple); }
+  .ht-scope .st-open { background: var(--ht-amber-soft); color: var(--ht-amber); }
+  .ht-scope .st-assigned { background: var(--ht-blue-soft); color: var(--ht-blue); }
+  .ht-scope .st-pending { background: var(--ht-amber-soft); color: var(--ht-amber); }
+  .ht-scope .st-done { background: var(--ht-green-soft); color: var(--ht-green); }
+  .ht-scope .st-closed { background: #F1F5F9; color: #475569; }
+  .ht-scope .st-rejected { background: var(--ht-red-soft); color: var(--ht-red); }
+
+  .ht-scope .cat-badge { display: inline-flex; padding: 3px 9px; border-radius: 6px; font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+  .ht-scope .cat-rm { background: #FFF7ED; color: #C2410C; }
+  .ht-scope .cat-purchase { background: #F0FDF4; color: #15803D; }
+  .ht-scope .cat-sct { background: #FAF5FF; color: #6D28D9; }
+  .ht-scope .cat-doer { background: var(--ht-blue-soft); color: var(--ht-blue); }
+  .ht-scope .cat-none { background: #F1F5F9; color: #94A3B8; font-style: italic; }
+
+  .ht-scope .pri-critical { color: #DC2626; font-weight: 700; }
+  .ht-scope .pri-high { color: #C2410C; font-weight: 700; }
+  .ht-scope .pri-medium { color: #059669; font-weight: 600; }
+  .ht-scope .pri-low { color: #6B7280; font-weight: 600; }
+
+  .ht-scope .avatar { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .ht-scope .name-cell { display: flex; align-items: center; gap: 8px; }
+
+  /* ── MODALS ── */
+  .ht-scope .modal, .modal.ht-scope { display: none; position: fixed; z-index: 1050; inset: 0; background: rgba(0,0,0,.45); backdrop-filter: blur(3px); overflow-y: auto; }
+  .ht-scope .modal.open, .modal.ht-scope.open { display: block; }
+  .ht-scope .modal-content { background: var(--ht-white); margin: 5vh auto; border-radius: 14px; max-width: 780px; width: 94%; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.18); }
+  .ht-scope .modal-content.wide { max-width: 920px; }
+  .ht-scope .modal-header { background: var(--ht-navy); color: #fff; padding: 16px 20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .ht-scope .modal-header h2 { font-size: 16px; font-weight: 700; }
+  .ht-scope .modal-header .mh-sub { font-size: 11.5px; color: rgba(255,255,255,.65); margin-top: 3px; }
+  .ht-scope .modal-close { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.15); border: none; color: #fff; font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ht-scope .modal-close:hover { background: rgba(255,255,255,.25); }
+  .ht-scope .modal-body { padding: 20px; max-height: 76vh; overflow-y: auto; background: #FAFBFD; }
+  .ht-scope .modal-footer { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 14px 20px; background: #F7F9FC; border-top: 1px solid var(--ht-border); flex-wrap: wrap; }
+
+  .ht-scope .card { background: var(--ht-white); border: 1px solid var(--ht-border); border-radius: var(--ht-radius); padding: 18px 20px; margin-bottom: 16px; }
+  .ht-scope .card-title { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--ht-navy); padding-bottom: 12px; border-bottom: 1px solid var(--ht-border); margin-bottom: 14px; }
+  .ht-scope .card-title .ct-icon { width: 30px; height: 30px; border-radius: 9px; background: var(--ht-navy-dim); color: var(--ht-navy); display: flex; align-items: center; justify-content: center; }
+  .ht-scope .card-title .ct-icon svg { width: 15px; height: 15px; }
+  .ht-scope .card-title.green { color: var(--ht-green); }
+  .ht-scope .card-title.green .ct-icon { background: var(--ht-green-soft); color: var(--ht-green); }
+
+  .ht-scope .kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 20px; }
+  .ht-scope .kv-label { font-size: 10.5px; font-weight: 700; color: var(--ht-text-muted); text-transform: uppercase; letter-spacing: .4px; }
+  .ht-scope .kv-value { font-size: 13.5px; font-weight: 500; color: var(--ht-text-main); margin-top: 4px; word-break: break-word; }
+
+  /* Step history cards */
+  .ht-scope .step-card { border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; border: 1px solid var(--ht-border); background: var(--ht-white); }
+  .ht-scope .step-card.done { background: var(--ht-green-soft); border-color: #A7F3D0; }
+  .ht-scope .step-card.current { background: var(--ht-amber-soft); border-color: #FDE68A; }
+  .ht-scope .step-card.rejected { background: var(--ht-red-soft); border-color: #FECACA; }
+  .ht-scope .step-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .ht-scope .step-card-name { font-size: 13.5px; font-weight: 700; color: var(--ht-text-main); }
+  .ht-scope .step-card-owner { font-size: 11.5px; color: var(--ht-text-muted); font-weight: 500; margin-top: 2px; }
+  .ht-scope .step-tag { padding: 3px 10px; border-radius: 20px; font-size: 10.5px; font-weight: 800; letter-spacing: .3px; white-space: nowrap; }
+  .ht-scope .step-tag.done { background: #A7F3D0; color: #065F46; }
+  .ht-scope .step-tag.current { background: #FDE68A; color: #92400E; }
+  .ht-scope .step-tag.rejected { background: #FECACA; color: #991B1B; }
+  .ht-scope .step-card-meta { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 12px; color: var(--ht-text-muted); }
+  .ht-scope .step-card-meta strong { color: var(--ht-text-main); font-weight: 600; }
+  .ht-scope .step-empty { font-size: 13px; color: var(--ht-text-muted); padding: 6px 2px; }
+  .ht-scope .step-more { font-size: 12px; color: var(--ht-text-muted); padding-top: 4px; }
+
+  /* Update Current Step modal */
+  .ht-scope .now-updating { background: var(--ht-white); border-left: 4px solid var(--ht-navy); border-radius: 0 10px 10px 0; padding: 14px 18px; margin-bottom: 18px; border-top: 1px solid var(--ht-border); border-right: 1px solid var(--ht-border); border-bottom: 1px solid var(--ht-border); }
+  .ht-scope .now-updating .nu-label { font-size: 10.5px; font-weight: 700; color: var(--ht-text-muted); text-transform: uppercase; letter-spacing: .5px; }
+  .ht-scope .now-updating .nu-step { font-size: 17px; font-weight: 700; color: var(--ht-navy); margin-top: 4px; }
+  .ht-scope .now-updating .nu-owner { font-size: 12px; color: var(--ht-text-muted); margin-top: 3px; }
+  .ht-scope .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  .ht-scope .form-group { margin-bottom: 0; }
+  .ht-scope .form-group.full { grid-column: 1 / -1; }
+  .ht-scope .form-group label { display: block; font-size: 11.5px; font-weight: 700; color: var(--ht-text-main); margin-bottom: 6px; }
+  .ht-scope .form-group input, .ht-scope .form-group select, .ht-scope .form-group textarea { width: 100%; padding: 10px 13px; border: 1.5px solid var(--ht-border); border-radius: var(--ht-radius-sm); font-size: 13.5px; font-family: 'Inter', sans-serif; color: var(--ht-text-main); background: var(--ht-white); outline: none; }
+  .ht-scope .form-group input:focus, .ht-scope .form-group select:focus, .ht-scope .form-group textarea:focus { border-color: var(--ht-navy); box-shadow: 0 0 0 3px rgba(28,38,87,.07); }
+  .ht-scope .form-group input[readonly] { background: #F1F5F9; color: var(--ht-text-muted); }
+  .ht-scope .form-group textarea { height: 76px; resize: vertical; }
+
+  .ht-scope .btn-cancel { background: var(--ht-white); border: 1.5px solid var(--ht-border); color: var(--ht-text-muted); padding: 9px 18px; border-radius: var(--ht-radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
+  .ht-scope .btn-cancel:hover { border-color: var(--ht-navy); color: var(--ht-navy); }
+  .ht-scope .btn-submit { background: var(--ht-navy); color: #fff; border: none; padding: 9px 20px; border-radius: var(--ht-radius-sm); font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; display: inline-flex; align-items: center; gap: 7px; }
+  .ht-scope .btn-submit:hover { background: var(--ht-navy-light); }
+  .ht-scope .btn-submit svg { width: 14px; height: 14px; }
+  .ht-scope .btn-submit:disabled { opacity: .6; cursor: not-allowed; }
+  .ht-scope .btn-submit.green { background: var(--ht-green); }
+  .ht-scope .btn-submit.green:hover { background: #047857; }
+  .ht-scope .btn-danger { background: var(--ht-white); border: 1.5px solid #FECACA; color: var(--ht-red); padding: 9px 16px; border-radius: var(--ht-radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
+  .ht-scope .btn-danger:hover { background: var(--ht-red-soft); }
+  .ht-scope .footer-left { margin-right: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .ht-scope .alert { padding: 9px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 500; display: none; margin-top: 12px; }
+  .ht-scope .alert-success { background: var(--ht-green-soft); color: #065F46; border: 1px solid #A7F3D0; }
+  .ht-scope .alert-error { background: var(--ht-red-soft); color: #991B1B; border: 1px solid #FECACA; }
+  .ht-scope .info-box { background: var(--ht-blue-soft); border-left: 3px solid var(--ht-blue); border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 12px; color: #1E40AF; margin-bottom: 14px; }
+  .ht-scope .modal-body.plain { background: var(--ht-white); }
+  .ht-scope .modal-body.plain .form-group { margin-bottom: 16px; }
+
+  .ht-scope .timeline { position: relative; padding-left: 24px; }
+  .ht-scope .timeline::before { content: ''; position: absolute; left: 8px; top: 4px; bottom: 4px; width: 2px; background: var(--ht-border); }
+  .ht-scope .timeline-item { position: relative; margin-bottom: 14px; }
+  .ht-scope .timeline-item::before { content: ''; position: absolute; left: -24px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid var(--ht-teal); }
+  .ht-scope .timeline-date { font-size: 11px; color: var(--ht-text-muted); font-weight: 600; display: block; margin-bottom: 4px; }
+  .ht-scope .timeline-text { display: block; padding: 9px 12px; background: var(--ht-bg); border-radius: 8px; border-left: 3px solid var(--ht-teal); font-size: 12.5px; line-height: 1.5; }
+
+  @media (max-width: 900px) { .ht-scope .tiles { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 768px) {
+    .ht-scope .page { padding: 12px !important; }
+    .ht-scope .tiles { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+    .ht-scope .hero-actions { width: 100%; }
+    .ht-scope .hero-actions .btn { flex: 1; justify-content: center; }
+    .ht-scope .filter-row { flex-direction: column !important; }
+    .ht-scope .filter-group { width: 100% !important; }
+    .ht-scope table { min-width: 980px; }
+    .ht-scope .form-grid { grid-template-columns: 1fr; }
+    .ht-scope .modal-content { width: 96% !important; margin: 2vh auto !important; }
+  }
+</style>
+
+<div class="ht-scope">
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div>
+        <h1>Help Ticket</h1>
+        <p>Raise a ticket, then update one step at a time — the next step opens once the current one is Done</p>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <button class="btn btn-outline" id="htRefreshBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+        Refresh
+      </button>
+      <button class="btn btn-primary" id="htRaiseBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Raise Ticket
+      </button>
+    </div>
+  </div>
+
+  <div class="tiles">
+    <div class="tile">
+      <div class="tile-icon total"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></div>
+      <div><div class="tile-value" id="htStatTotal">0</div><div class="tile-label">Total Tickets</div></div>
+    </div>
+    <div class="tile">
+      <div class="tile-icon received"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <div><div class="tile-value" id="htStatReceived">0</div><div class="tile-label">Awaiting Routing</div></div>
+    </div>
+    <div class="tile">
+      <div class="tile-icon open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div><div class="tile-value" id="htStatOpen">0</div><div class="tile-label">Open / Assigned</div></div>
+    </div>
+    <div class="tile">
+      <div class="tile-icon pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><div class="tile-value" id="htStatPending">0</div><div class="tile-label">Pending / Done</div></div>
+    </div>
+    <div class="tile">
+      <div class="tile-icon closed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <div><div class="tile-value" id="htStatClosed">0</div><div class="tile-label">Closed (Resolved)</div></div>
+    </div>
+  </div>
+
+  <div class="filter-card">
+    <div class="filter-row">
+      <div class="filter-group">
+        <label>Search</label>
+        <input type="text" id="htSearchFilter" placeholder="Search description, ticket ID..." oninput="htApplyFilters()">
+      </div>
+      <div class="filter-group">
+        <label>Category</label>
+        <select id="htCategoryFilter" onchange="htApplyFilters()"><option value="">All Categories</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Status</label>
+        <select id="htStatusFilter" onchange="htApplyFilters()">
+          <option value="">All Statuses</option>
+          <option value="Received in MDO">Received in MDO</option>
+          <option value="Open">Open</option>
+          <option value="Assigned">Assigned</option>
+          <option value="Pending">Pending</option>
+          <option value="Done">Done</option>
+          <option value="Closed (Resolved)">Closed (Resolved)</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+      </div>
+      <button class="btn btn-outline" onclick="htResetFilters()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-header">
+      <div>
+        <h3>Tickets</h3>
+        <p id="htTableSub">View and manage help tickets</p>
+      </div>
+    </div>
+    <div class="table-wrapper">
+      <div id="htLoading" class="loading">Loading tickets...</div>
+      <table id="htTable" style="display:none;">
+        <thead>
+                <tr>
+            <th>Act</th>
+            <th>Ticket ID</th>
+            <th>Raised By</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Current Step</th>
+            <th>Assigned To</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Expected TAT</th>
+          </tr>
+        </thead>
+        <tbody id="htTableBody"></tbody>
+      </table>
+      <div id="htNoResults" class="no-results" style="display:none;">No tickets found.</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ TICKET DETAILS MODAL (i button) ══ -->
+<div id="htDetailsModal" class="ht-scope modal">
+  <div class="modal-content wide">
+    <div class="modal-header">
+      <div>
+        <h2 id="htDetailsTitle">Ticket Details</h2>
+        <div class="mh-sub" id="htDetailsSub"></div>
+      </div>
+      <button class="modal-close" onclick="htCloseModal('htDetailsModal')">&times;</button>
+    </div>
+    <div class="modal-body" id="htDetailsBody"></div>
+    <div class="modal-footer" id="htDetailsFooter"></div>
+  </div>
+</div>
+
+<!-- ══ UPDATE CURRENT STEP MODAL (edit button) ══ -->
+<div id="htUpdateModal" class="ht-scope modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div>
+        <h2>Update Current Step</h2>
+        <div class="mh-sub" id="htUpdateSub"></div>
+      </div>
+      <button class="modal-close" onclick="htCloseModal('htUpdateModal')">&times;</button>
+    </div>
+    <div class="modal-body" id="htUpdateBody"></div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="htCloseModal('htUpdateModal')">Cancel</button>
+      <button class="btn-submit green" id="htUpdateSaveBtn" onclick="htSaveStep()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Save Changes
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RAISE TICKET MODAL ══ -->
+<!-- ══ RAISE TICKET MODAL ══ -->
+<div id="htRaiseModal" class="ht-scope modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div><h2>Raise Help Ticket</h2></div>
+      <button class="modal-close" onclick="htCloseModal('htRaiseModal')">&times;</button>
+    </div>
+        <div class="modal-body plain">
+      <form id="htRaiseForm">
+                <div class="info-box">Just describe your issue or request below — the Admin will review it and route it to the right category.</div>
+
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea id="htRaiseDesc" required placeholder="Describe the issue or request..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Priority</label>
+          <select id="htRaisePriority">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+            <option value="Critical">Critical</option>
+          </select>
+        </div>
+
+        <div id="htRaiseSuccess" class="alert alert-success">Ticket raised successfully!</div>
+        <div id="htRaiseError" class="alert alert-error">Error raising ticket.</div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="htCloseModal('htRaiseModal')">Cancel</button>
+      <button class="btn-submit" id="htRaiseSubmitBtn" onclick="htSubmitRaise()">Raise Ticket</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ROUTE MODAL ══ -->
+<div id="htRouteModal" class="ht-scope modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div><h2>Route Ticket</h2><div class="mh-sub" id="htRouteTicketId"></div></div>
+      <button class="modal-close" onclick="htCloseModal('htRouteModal')">&times;</button>
+    </div>
+    <div class="modal-body plain">
+      <form id="htRouteForm">
+        <div class="form-group">
+          <label>Category *</label>
+          <select id="htRouteCategory" required onchange="htToggleRouteAssigneeField()"><option value="">Select a category...</option></select>
+        </div>
+        <div class="form-group" id="htRouteAssigneeGroup" style="display:none;">
+          <label>Assign To Doer *</label>
+          <select id="htRouteAssignee"><option value="">Select a doer</option></select>
+        </div>
+        <div class="form-group">
+          <label>TAT / Expected Closure Date</label>
+          <input type="date" id="htRouteTat">
+        </div>
+        <div id="htRouteSuccess" class="alert alert-success">Routed successfully!</div>
+        <div id="htRouteError" class="alert alert-error">Error routing ticket.</div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="htCloseModal('htRouteModal')">Cancel</button>
+      <button class="btn-submit" id="htRouteSubmitBtn" onclick="htSubmitRoute()">Route Ticket</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CLOSE MODAL ══ -->
+<div id="htCloseModalEl" class="ht-scope modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div><h2>Close Ticket (Resolved)</h2><div class="mh-sub" id="htCloseTicketId"></div></div>
+      <button class="modal-close" onclick="htCloseModal('htCloseModalEl')">&times;</button>
+    </div>
+    <div class="modal-body plain">
+      <form id="htCloseForm">
+        <div class="form-group">
+          <label>Closing Remark</label>
+          <textarea id="htCloseRemark" placeholder="Add a closing note (optional)..."></textarea>
+        </div>
+        <div id="htCloseSuccess" class="alert alert-success">Ticket closed!</div>
+        <div id="htCloseError" class="alert alert-error">Error closing ticket.</div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="htCloseModal('htCloseModalEl')">Cancel</button>
+      <button class="btn-submit green" id="htCloseSubmitBtn" onclick="htSubmitClose()">Close Ticket</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ═══════════════════════════════════════════════
+  // STATE
+  // ═══════════════════════════════════════════════
+  let htOriginalData = [];
+  let htFilteredData = [];
+  let htAccessLevel  = 'DOER';
+  let htCanEdit      = false;
+  let htDoerNames    = [];
+  let htFlows        = {};
+  let htDetail       = null;     // getTicketStepDetails ka latest response
+
+  const HT_CATEGORY_CLASS = {
+    'Repair and Maintenance': 'cat-rm', 'Purchase FMS': 'cat-purchase',
+    'SCT FMS': 'cat-sct', 'Assign to Doer': 'cat-doer'
+  };
+  const HT_STATUS_CLASS = {
+    'Received in MDO': 'st-received', 'Open': 'st-open', 'Assigned': 'st-assigned',
+    'Pending': 'st-pending', 'Done': 'st-done', 'Closed (Resolved)': 'st-closed', 'Rejected': 'st-rejected'
+  };
+ const HT_FIELD_DEFS = {
+  vendorMode:     { label: 'Vendor Mode', type: 'select', options: ['Self', 'Assign to Doer'] },
+  assignedDoer:   { label: 'Assign To Doer', type: 'doer' },
+  doerOrSelf:     { label: 'Doer / Self', type: 'text' }, // <-- Yeh field missing tha
+  doer:           { label: 'Doer', type: 'doer' },
+  vendorName:     { label: 'Vendor Name', type: 'text' },
+  contactNo:      { label: 'Contact No.', type: 'text' },
+  workingPerson:  { label: 'Working Person', type: 'text' },
+  remark:         { label: 'Remark', type: 'textarea' },
+  handoverPerson: { label: 'Handover Person', type: 'text' },
+  poNumber:       { label: 'PO Number', type: 'text' },
+  amount:         { label: 'Amount', type: 'number' },
+  billRef:        { label: 'Bill Reference', type: 'text' },
+  paymentRef:     { label: 'Payment Reference', type: 'text' }
+};
+
+  const HT_AVATAR_COLORS = ['#1C2657','#3498DB','#2ECC71','#9B59B6','#E74C3C','#F39C12','#1ABC9C','#E91E63'];
+  function htAvatarColor(str) {
+    let h = 0;
+    for (let i = 0; i < (str||'').length; i++) h = str.charCodeAt(i) + ((h << 5) - h);
+    return HT_AVATAR_COLORS[Math.abs(h) % HT_AVATAR_COLORS.length];
+  }
+  function htEsc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  // ═══════════════════════════════════════════════
+  // BOOT
+  // ═══════════════════════════════════════════════
+  (function htBoot() {
+    const userData = <?!= includeUserData(); ?> || { accessLevel: 'ADMIN_FULL' };
+    htAccessLevel = (userData && userData.accessLevel) || 'DOER';
+    htCanEdit = (htAccessLevel === 'ADMIN_FULL' || htAccessLevel === 'TL');
+
+    document.getElementById('htRefreshBtn').onclick = htLoadData;
+    document.getElementById('htRaiseBtn').onclick = htOpenRaiseModal;
+
+    htLoadCategories();
+    htLoadDoerNames();
+    google.script.run
+      .withSuccessHandler(function(flows) { htFlows = flows || {}; htLoadData(); })
+      .withFailureHandler(function(err) { console.error('getAllTicketFlows failed:', err); htLoadData(); })
+      .getAllTicketFlows();
+  })();
+
+   function htLoadCategories() {
+    google.script.run
+      .withSuccessHandler(function(categories) {
+        ['htCategoryFilter','htRouteCategory'].forEach(function(id) {
+          const sel = document.getElementById(id);
+          (categories || []).forEach(function(c) { sel.innerHTML += '<option value="' + htEsc(c) + '">' + htEsc(c) + '</option>'; });
+        });
+      })
+      .withFailureHandler(function(err) { console.error('categories failed:', err); })
+      .getHelpTicketCategories();
+  }
+
+  function htLoadDoerNames() {
+    google.script.run
+      .withSuccessHandler(function(names) {
+        htDoerNames = (names || []).slice().sort();
+        htDoerNames.forEach(function(n) {
+          document.getElementById('htRouteAssignee').innerHTML += '<option value="' + htEsc(n) + '">' + htEsc(n) + '</option>';
+        });
+      })
+      .withFailureHandler(function(err) { console.error('doers failed:', err); })
+      .getDoerNames();
+  }
+
+  function htLoadData() {
+    document.getElementById('htLoading').style.display = 'block';
+    document.getElementById('htTable').style.display = 'none';
+    document.getElementById('htNoResults').style.display = 'none';
+    google.script.run.withSuccessHandler(htInitializeData).withFailureHandler(htShowError).getMyHelpTickets();
+  }
+
+  function htInitializeData(data) {
+    htOriginalData = data || [];
+    htApplyFilters();
+    document.getElementById('htTableSub').textContent =
+      (htAccessLevel === 'ADMIN_FULL' || htAccessLevel === 'ADMIN_VIEW' || htAccessLevel === 'TL')
+        ? 'Viewing all tickets' : 'Viewing tickets you raised or are assigned to';
+  }
+
+  function htShowError(err) {
+    const l = document.getElementById('htLoading');
+    l.innerHTML = 'Error loading tickets: ' + err;
+    l.style.color = 'var(--ht-red)';
+  }
+
+  function htUpdateStats(data) {
+    let received = 0, open = 0, pendingDone = 0, closed = 0;
+    data.forEach(function(t) {
+      const s = t.status || '';
+      if (s === 'Received in MDO') received++;
+      else if (s === 'Open' || s === 'Assigned') open++;
+      else if (s === 'Pending' || s === 'Done') pendingDone++;
+      else if (s === 'Closed (Resolved)' || s === 'Rejected') closed++;
+    });
+    document.getElementById('htStatTotal').textContent = data.length;
+    document.getElementById('htStatReceived').textContent = received;
+    document.getElementById('htStatOpen').textContent = open;
+    document.getElementById('htStatPending').textContent = pendingDone;
+    document.getElementById('htStatClosed').textContent = closed;
+  }
+
+  function htApplyFilters() {
+    const search = document.getElementById('htSearchFilter').value.toLowerCase();
+    const category = document.getElementById('htCategoryFilter').value;
+    const status = document.getElementById('htStatusFilter').value;
+    htFilteredData = htOriginalData.filter(function(t) {
+      if (category && t.category !== category) return false;
+      if (status && t.status !== status) return false;
+      if (search) {
+        const hay = [t.id, t.raisedBy, t.category, t.description, t.assignedTo, t.status].join(' ').toLowerCase();
+        if (hay.indexOf(search) === -1) return false;
+      }
+      return true;
+    });
+    htUpdateStats(htFilteredData);
+    htRenderTable(htFilteredData);
+  }
+
+  function htResetFilters() {
+    document.getElementById('htSearchFilter').value = '';
+    document.getElementById('htCategoryFilter').value = '';
+    document.getElementById('htStatusFilter').value = '';
+    htApplyFilters();
+  }
+
+  // Current step ka naam nikaalna (ticket object ke stage field se)
+  function htCurrentStepChip(t) {
+    if (t.status === 'Closed (Resolved)') return '<span class="step-chip completed">Completed</span>';
+    if (t.status === 'Rejected') return '<span class="step-chip rejected">Rejected</span>';
+    const flow = htFlows[t.category];
+    if (!flow) return '<span class="step-chip none">Not routed</span>';
+    const key = (t.stage || '').toString().trim() || flow.start;
+    const st = flow.stages[key];
+    if (!st || st.type === 'terminal') return '<span class="step-chip completed">Completed</span>';
+    return '<span class="step-chip running" title="' + htEsc(st.label) + '">' + htEsc(st.label) + '</span>';
+  }
+
+  function htRenderTable(data) {
+    const loading = document.getElementById('htLoading');
+    const table = document.getElementById('htTable');
+    const noResults = document.getElementById('htNoResults');
+    const tbody = document.getElementById('htTableBody');
+
+    loading.style.display = 'none';
+    if (!data || data.length === 0) {
+      table.style.display = 'none'; noResults.style.display = 'block'; return;
+    }
+    noResults.style.display = 'none';
+    table.style.display = 'table';
+    tbody.innerHTML = '';
+
+    // Admin/TL ko detailed status dikhta rahega (workflow manage karne ke liye).
+    // Doer ko sirf Open / In Progress / Closed — jaisa client ne maanga hai.
+    const showDetailedStatus = (htAccessLevel === 'ADMIN_FULL' || htAccessLevel === 'ADMIN_VIEW' || htAccessLevel === 'TL');
+
+    data.forEach(function(t) {
+      const ticketId = t.id || '', raisedBy = t.raisedBy || '', category = t.category || '';
+      const desc = t.description || '', assignedTo = t.assignedTo || '', status = t.status || '';
+      const priority = t.priority || 'Medium';
+      const isClosed = (status === 'Closed (Resolved)' || status === 'Rejected');
+      const hasFlow = !!htFlows[category];
+      const tid = htEsc(ticketId);
+
+      let act = '<button class="act-btn info" title="View details and step history" onclick="htOpenDetails(\'' + tid + '\')">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>';
+      if (hasFlow && !isClosed && htCanEdit) {
+        act += '<button class="act-btn edit" title="Update current step" onclick="htOpenUpdate(\'' + tid + '\')">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></button>';
+      }
+
+      const catHtml = category
+        ? '<span class="cat-badge ' + (HT_CATEGORY_CLASS[category] || '') + '">' + htEsc(category) + '</span>'
+        : '<span class="cat-badge cat-none">Not routed</span>';
+
+      let statusHtml;
+      if (showDetailedStatus) {
+        statusHtml = '<span class="badge ' + (HT_STATUS_CLASS[status] || '') + '">' + htEsc(status) + '</span>';
+      } else {
+        const simple = t.userStatus || 'Open';
+        const simpleCls = simple === 'Closed' ? 'st-closed' : (simple === 'In Progress' ? 'st-pending' : 'st-open');
+        statusHtml = '<span class="badge ' + simpleCls + '">' + htEsc(simple) + '</span>';
+      }
+
+      const tatHtml = (!isClosed && t.tat) ? htEsc(t.tat) : '<span style="color:var(--ht-text-muted);">-</span>';
+
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td class="act-cell"><div class="act-wrap">' + act + '</div></td>' +
+        '<td style="font-weight:700;">' + htEsc(ticketId) + '</td>' +
+        '<td><div class="name-cell"><div class="avatar" style="background:' + htAvatarColor(raisedBy) + '">' + htEsc((raisedBy.charAt(0) || '?').toUpperCase()) + '</div><span>' + htEsc(raisedBy) + '</span></div></td>' +
+        '<td>' + catHtml + '</td>' +
+        '<td class="desc-cell" title="' + htEsc(desc) + '">' + htEsc(desc) + '</td>' +
+        '<td>' + htCurrentStepChip(t) + '</td>' +
+        '<td>' + (assignedTo ? htEsc(assignedTo) : '<span style="color:var(--ht-text-muted);font-style:italic;">-</span>') + '</td>' +
+        '<td><span class="pri-' + priority.toLowerCase() + '">' + htEsc(priority) + '</span></td>' +
+        '<td>' + statusHtml + '</td>' +
+        '<td>' + tatHtml + '</td>';
+      tbody.appendChild(tr);
+    });
+  }
+
+  // ═══════════════════════════════════════════════
+  // DETAILS MODAL (i)
+  // ═══════════════════════════════════════════════
+  function htOpenDetails(ticketId) {
+    document.getElementById('htDetailsTitle').textContent = 'Ticket Details';
+    document.getElementById('htDetailsSub').textContent = ticketId;
+    document.getElementById('htDetailsBody').innerHTML = '<div class="step-empty">Loading...</div>';
+    document.getElementById('htDetailsFooter').innerHTML = '';
+    document.getElementById('htDetailsModal').classList.add('open');
+
+    google.script.run
+      .withSuccessHandler(htRenderDetails)
+      .withFailureHandler(function(err) {
+        document.getElementById('htDetailsBody').innerHTML = '<div class="alert alert-error" style="display:block;">Error: ' + htEsc(err) + '</div>';
+      })
+      .getTicketStepDetails(ticketId);
+  }
+
+  function htKv(label, value) {
+    return '<div><div class="kv-label">' + htEsc(label) + '</div><div class="kv-value">' + (value ? htEsc(value) : '—') + '</div></div>';
+  }
+
+  function htRenderDetails(res) {
+    if (!res || !res.success) {
+      document.getElementById('htDetailsBody').innerHTML =
+        '<div class="alert alert-error" style="display:block;">' + htEsc((res && res.message) || 'Failed to load.') + '</div>';
+      return;
+    }
+    htDetail = res;
+    const t = res.ticket;
+    document.getElementById('htDetailsTitle').textContent = 'Ticket Details — ' + (t.category || 'Not routed');
+    document.getElementById('htDetailsSub').textContent = 'Ticket ID: ' + t.id;
+
+    let h = '<div class="card"><div class="card-title"><div class="ct-icon">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' +
+      '</div>Ticket Details</div><div class="kv-grid">' +
+      htKv('Raised By', t.raisedBy) + htKv('Raised By Email', t.email) +
+      htKv('Category', t.category) + htKv('Assigned To', t.assignedTo) +
+      htKv('Priority', t.priority) + htKv('Raised On', t.timestamp) +
+      htKv('TAT / Expected', t.tat) + htKv('Opened', t.opened) +
+      htKv('Closed', t.closed) + htKv('Overall Status', t.status) +
+      '</div><div style="margin-top:16px;"><div class="kv-label">Description</div><div class="kv-value">' +
+      (t.description ? htEsc(t.description) : '—') + '</div></div></div>';
+
+    h += '<div class="card"><div class="card-title green"><div class="ct-icon">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><polyline points="3 6 4 7 6 5"/><polyline points="3 12 4 13 6 11"/></svg>' +
+      '</div>Workflow Step History</div>';
+
+    const steps = res.steps || [];
+    if (!steps.length) {
+      h += '<div class="step-empty">No workflow steps for this ticket yet.</div>';
+    } else {
+      steps.forEach(function(s) {
+        const r = s.record || {};
+        let cls = s.state;
+        let tag = s.state === 'done' ? 'DONE' : 'PENDING';
+        if (r.value && /reject/i.test(r.value)) { cls = 'rejected'; tag = 'REJECTED'; }
+        const tagCls = (cls === 'rejected') ? 'rejected' : (s.state === 'done' ? 'done' : 'current');
+
+        let meta = '<span>Planned: <strong>' + (s.planned || '—') + '</strong></span>' +
+                   '<span>Actual: <strong>' + (s.actual || '—') + '</strong></span>' +
+                   '<span>Delay: <strong>' + (s.delay === '' ? '—' : s.delay + ' day(s)') + '</strong></span>';
+        if (r.value) meta += '<span>Result: <strong>' + htEsc(r.value) + '</strong></span>';
+        (s.fields || []).forEach(function(f) {
+          if (r[f]) meta += '<span>' + htEsc((HT_FIELD_DEFS[f] || { label: f }).label) + ': <strong>' + htEsc(r[f]) + '</strong></span>';
+        });
+        if (r.remark) meta += '<span>Remark: <strong>' + htEsc(r.remark) + '</strong></span>';
+        if (r.by) meta += '<span>By: <strong>' + htEsc(r.by) + '</strong></span>';
+
+        h += '<div class="step-card ' + cls + '"><div class="step-card-head"><div>' +
+             '<div class="step-card-name">Step ' + s.index + ': ' + htEsc(s.label) + '</div>' +
+             '<div class="step-card-owner">' + htEsc(s.owner) + '</div></div>' +
+             '<span class="step-tag ' + tagCls + '">' + tag + '</span></div>' +
+             '<div class="step-card-meta">' + meta + '</div></div>';
+      });
+      if (res.current) h += '<div class="step-more">Next steps open one by one as each step is marked Done.</div>';
+    }
+    h += '</div>';
+
+    if (t.remark) {
+      h += '<div class="card"><div class="card-title"><div class="ct-icon">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
+        '</div>Activity Log</div><div class="timeline">';
+      String(t.remark).split(/\n/).filter(function(l) { return l.trim(); }).forEach(function(line) {
+        const m = line.match(/(\d{1,2}\/\d{1,2}\/\d{4}\s+\d{1,2}:\d{2})\s*-\s*(.*)/);
+        const d = m ? m[1] : '', txt = m ? m[2] : line.trim();
+        h += '<div class="timeline-item"><span class="timeline-date">' + htEsc(d) + '</span><span class="timeline-text">' + htEsc(txt) + '</span></div>';
+      });
+      h += '</div></div>';
+    }
+
+    document.getElementById('htDetailsBody').innerHTML = h;
+
+    // Footer: admin actions
+    let f = '<div class="footer-left">';
+    const isClosed = (t.status === 'Closed (Resolved)' || t.status === 'Rejected');
+    if (htAccessLevel === 'ADMIN_FULL') {
+      f += '<button class="btn-danger" onclick="htDeleteTicket(\'' + htEsc(t.id) + '\')">Delete</button>';
+    }
+    f += '</div>';
+    if (htCanEdit && t.status === 'Received in MDO') {
+      f += '<button class="btn-cancel" onclick="htCloseModal(\'htDetailsModal\'); htOpenRouteModal(\'' + htEsc(t.id) + '\')">Route Ticket</button>';
+    }
+    if (htCanEdit && isClosed) {
+      f += '<button class="btn-cancel" onclick="htReopenTicket(\'' + htEsc(t.id) + '\')">Reopen</button>';
+    }
+    if (htCanEdit && !isClosed) {
+      f += '<button class="btn-cancel" onclick="htCloseModal(\'htDetailsModal\'); htOpenCloseModal(\'' + htEsc(t.id) + '\')">Force Close</button>';
+      if (res.current) {
+        f += '<button class="btn-submit" onclick="htCloseModal(\'htDetailsModal\'); htOpenUpdate(\'' + htEsc(t.id) + '\')">Update Current Step</button>';
+      }
+    }
+    document.getElementById('htDetailsFooter').innerHTML = f;
+  }
+
+  // ═══════════════════════════════════════════════
+  // UPDATE CURRENT STEP MODAL (edit)
+  // ═══════════════════════════════════════════════
+  let htUpdateTicketId = null, htUpdateStage = null;
+
+  function htOpenUpdate(ticketId) {
+    htUpdateTicketId = ticketId;
+    htUpdateStage = null;
+    document.getElementById('htUpdateSub').textContent = 'Ticket: ' + ticketId;
+    document.getElementById('htUpdateBody').innerHTML = '<div class="step-empty">Loading...</div>';
+    document.getElementById('htUpdateModal').classList.add('open');
+
+    google.script.run
+      .withSuccessHandler(htRenderUpdate)
+      .withFailureHandler(function(err) {
+        document.getElementById('htUpdateBody').innerHTML = '<div class="alert alert-error" style="display:block;">Error: ' + htEsc(err) + '</div>';
+      })
+      .getTicketStepDetails(ticketId);
+  }
+
+  function htRenderUpdate(res) {
+    const body = document.getElementById('htUpdateBody');
+    if (!res || !res.success) {
+      body.innerHTML = '<div class="alert alert-error" style="display:block;">' + htEsc((res && res.message) || 'Failed to load.') + '</div>';
+      return;
+    }
+    if (!res.current) {
+      body.innerHTML = '<div class="alert alert-error" style="display:block;">No open step — this ticket has finished its flow.</div>';
+      return;
+    }
+    htDetail = res;
+    htUpdateStage = res.current;
+    const s = res.current;
+    document.getElementById('htUpdateSub').textContent = res.ticket.category + '  |  ID: ' + res.ticket.id;
+
+    let h = '<div class="now-updating"><div class="nu-label">You are currently updating</div>' +
+            '<div class="nu-step">Step ' + s.index + ': ' + htEsc(s.label) + '</div>' +
+            '<div class="nu-owner">' + htEsc(s.owner || '') + '</div></div>';
+
+    h += '<div class="form-grid">';
+    h += '<div class="form-group"><label>Planned Date</label><input type="text" value="' + htEsc(s.planned || 'Not set') + '" readonly></div>';
+    h += '<div class="form-group"><label>Actual Date</label><input type="date" id="htUF_date"></div>';
+
+    (s.fields || []).forEach(function(f) {
+      const def = HT_FIELD_DEFS[f] || { label: f, type: 'text' };
+      const id = 'htUF_' + f;
+      const full = (def.type === 'textarea') ? ' full' : '';
+      h += '<div class="form-group' + full + '"><label>' + htEsc(def.label) + ' *</label>';
+      if (def.type === 'select') {
+        h += '<select id="' + id + '">' + def.options.map(function(o) { return '<option value="' + htEsc(o) + '">' + htEsc(o) + '</option>'; }).join('') + '</select>';
+      } else if (def.type === 'doer') {
+        h += '<select id="' + id + '"><option value="">Select doer</option>' +
+             htDoerNames.map(function(n) { return '<option value="' + htEsc(n) + '">' + htEsc(n) + '</option>'; }).join('') + '</select>';
+      } else if (def.type === 'textarea') {
+        h += '<textarea id="' + id + '"></textarea>';
+      } else {
+        h += '<input type="' + def.type + '" id="' + id + '">';
+      }
+      h += '</div>';
+    });
+
+    // Status: action step -> Pending/Done, decision step -> Pending + options
+    let opts = '<option value="Pending">Pending</option>';
+    if (s.type === 'decision') {
+      (s.options || []).forEach(function(o) { opts += '<option value="' + htEsc(o.value) + '">' + htEsc(o.value) + '</option>'; });
+    } else {
+      opts += '<option value="Done">Done</option>';
+    }
+    h += '<div class="form-group"><label>Status</label><select id="htUF_status">' + opts + '</select></div>';
+    h += '<div class="form-group full"><label>Mark Done / Remark</label><textarea id="htUF_remark" placeholder="Any notes..."></textarea></div>';
+    h += '</div><div class="alert" id="htUpdateMsg"></div>';
+
+    body.innerHTML = h;
+  }
+
+  function htSaveStep() {
+    if (!htUpdateStage) return;
+    const s = htUpdateStage;
+    const msg = document.getElementById('htUpdateMsg');
+    const btn = document.getElementById('htUpdateSaveBtn');
+    msg.className = 'alert'; msg.textContent = '';
+
+    const status = document.getElementById('htUF_status').value;
+    const remark = (document.getElementById('htUF_remark').value || '').trim();
+    const payload = { remark: remark };
+
+    const dateEl = document.getElementById('htUF_date');
+    if (dateEl && dateEl.value) {
+      const d = new Date(dateEl.value);
+      payload.date = String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '/' + d.getFullYear();
+    }
+
+    // Pending = sirf remark save, step advance nahi hoga
+    if (status === 'Pending') {
+      btn.disabled = true;
+      google.script.run
+        .withSuccessHandler(function(r) {
+          btn.disabled = false;
+          if (r && r.success) { htCloseModal('htUpdateModal'); htLoadData(); }
+          else { msg.className = 'alert alert-error'; msg.textContent = (r && r.message) || 'Failed to save.'; }
+        })
+        .withFailureHandler(function(err) { btn.disabled = false; msg.className = 'alert alert-error'; msg.textContent = 'Error: ' + err; })
+        .saveStepRemark(htUpdateTicketId, s.key, payload);
+      return;
+    }
+
+    let missing = null;
+    (s.fields || []).forEach(function(f) {
+      const el = document.getElementById('htUF_' + f);
+      const v = el ? el.value.trim() : '';
+      if (!v && !missing) missing = (HT_FIELD_DEFS[f] || { label: f }).label;
+      payload[f] = v;
+    });
+    if (missing) { msg.className = 'alert alert-error'; msg.textContent = 'Please fill: ' + missing; return; }
+
+    if (s.type === 'decision') payload.value = status;
+
+    btn.disabled = true;
+    google.script.run
+      .withSuccessHandler(function(r) {
+        btn.disabled = false;
+        if (r && r.success) {
+          htCloseModal('htUpdateModal');
+          htLoadData();
+        } else {
+          msg.className = 'alert alert-error';
+          msg.textContent = (r && r.message) || 'Failed to update step.';
+        }
+      })
+      .withFailureHandler(function(err) { btn.disabled = false; msg.className = 'alert alert-error'; msg.textContent = 'Error: ' + err; })
+      .advanceTicketStage(htUpdateTicketId, s.key, payload);
+  }
+
+  // ═══════════════════════════════════════════════
+  // RAISE / ROUTE / CLOSE / REOPEN / DELETE
+  // ═══════════════════════════════════════════════
+  function htOpenRaiseModal() {
+    document.getElementById('htRaiseForm').reset();
+    document.getElementById('htRaiseSuccess').style.display = 'none';
+    document.getElementById('htRaiseError').style.display = 'none';
+    document.getElementById('htRaiseModal').classList.add('open');
+  }
+
+  function htSubmitRaise() {
+    const description = document.getElementById('htRaiseDesc').value.trim();
+    const priority = document.getElementById('htRaisePriority').value;
+    const errEl = document.getElementById('htRaiseError'), okEl = document.getElementById('htRaiseSuccess');
+    errEl.style.display = 'none'; okEl.style.display = 'none';
+
+    if (!description) { errEl.textContent = 'Please describe the ticket.'; errEl.style.display = 'block'; return; }
+
+    const btn = document.getElementById('htRaiseSubmitBtn');
+    btn.disabled = true; btn.textContent = 'Raising...';
+    google.script.run
+      .withSuccessHandler(function(result) {
+        btn.disabled = false; btn.textContent = 'Raise Ticket';
+        if (result && result.success) {
+          okEl.textContent = 'Ticket ' + result.ticketId + ' raised successfully!';
+          okEl.style.display = 'block';
+          setTimeout(function() { htCloseModal('htRaiseModal'); htLoadData(); }, 1100);
+        } else { errEl.textContent = (result && result.message) || 'Failed to raise ticket.'; errEl.style.display = 'block'; }
+      })
+      .withFailureHandler(function(err) {
+        btn.disabled = false; btn.textContent = 'Raise Ticket';
+        errEl.textContent = 'Error: ' + err; errEl.style.display = 'block';
+      })
+      .raiseHelpTicket({ description: description, priority: priority });
+  }
+
+  let htCurrentRouteTicketId = null;
+  function htOpenRouteModal(ticketId) {
+    htCurrentRouteTicketId = ticketId;
+    document.getElementById('htRouteTicketId').textContent = 'Ticket: ' + ticketId;
+    document.getElementById('htRouteForm').reset();
+    document.getElementById('htRouteAssigneeGroup').style.display = 'none';
+    document.getElementById('htRouteSuccess').style.display = 'none';
+    document.getElementById('htRouteError').style.display = 'none';
+    document.getElementById('htRouteModal').classList.add('open');
+  }
+
+  function htToggleRouteAssigneeField() {
+    const cat = document.getElementById('htRouteCategory').value;
+    document.getElementById('htRouteAssigneeGroup').style.display = (cat === 'Assign to Doer') ? 'block' : 'none';
+  }
+
+  function htSubmitRoute() {
+    const category = document.getElementById('htRouteCategory').value;
+    const assignedTo = document.getElementById('htRouteAssignee').value;
+    const tatDate = document.getElementById('htRouteTat').value;
+    const errEl = document.getElementById('htRouteError'), okEl = document.getElementById('htRouteSuccess');
+    errEl.style.display = 'none'; okEl.style.display = 'none';
+    if (!category) { errEl.textContent = 'Please select a category.'; errEl.style.display = 'block'; return; }
+    if (category === 'Assign to Doer' && !assignedTo) { errEl.textContent = 'Please select a doer.'; errEl.style.display = 'block'; return; }
+
+    const btn = document.getElementById('htRouteSubmitBtn');
+    btn.disabled = true; btn.textContent = 'Routing...';
+    google.script.run
+      .withSuccessHandler(function(result) {
+        btn.disabled = false; btn.textContent = 'Route Ticket';
+        if (result && result.success) { okEl.style.display = 'block'; setTimeout(function() { htCloseModal('htRouteModal'); htLoadData(); }, 900); }
+        else { errEl.textContent = (result && result.message) || 'Failed to route ticket.'; errEl.style.display = 'block'; }
+      })
+      .withFailureHandler(function(err) {
+        btn.disabled = false; btn.textContent = 'Route Ticket';
+        errEl.textContent = 'Error: ' + err; errEl.style.display = 'block';
+      })
+      .routeHelpTicket(htCurrentRouteTicketId, category, assignedTo, tatDate);
+  }
+
+  let htCurrentCloseTicketId = null;
+  function htOpenCloseModal(ticketId) {
+    htCurrentCloseTicketId = ticketId;
+    document.getElementById('htCloseTicketId').textContent = 'Ticket: ' + ticketId;
+    document.getElementById('htCloseForm').reset();
+    document.getElementById('htCloseSuccess').style.display = 'none';
+    document.getElementById('htCloseError').style.display = 'none';
+    document.getElementById('htCloseModalEl').classList.add('open');
+  }
+
+  function htSubmitClose() {
+    const remark = document.getElementById('htCloseRemark').value.trim();
+    const errEl = document.getElementById('htCloseError'), okEl = document.getElementById('htCloseSuccess');
+    errEl.style.display = 'none'; okEl.style.display = 'none';
+    const btn = document.getElementById('htCloseSubmitBtn');
+    btn.disabled = true; btn.textContent = 'Closing...';
+    google.script.run
+      .withSuccessHandler(function(result) {
+        btn.disabled = false; btn.textContent = 'Close Ticket';
+        if (result && result.success) { okEl.style.display = 'block'; setTimeout(function() { htCloseModal('htCloseModalEl'); htLoadData(); }, 900); }
+        else { errEl.textContent = (result && result.message) || 'Failed to close ticket.'; errEl.style.display = 'block'; }
+      })
+      .withFailureHandler(function(err) {
+        btn.disabled = false; btn.textContent = 'Close Ticket';
+        errEl.textContent = 'Error: ' + err; errEl.style.display = 'block';
+      })
+      .closeHelpTicket(htCurrentCloseTicketId, remark);
+  }
+
+  function htReopenTicket(ticketId) {
+    if (!confirm('Reopen ticket ' + ticketId + '?')) return;
+    google.script.run
+      .withSuccessHandler(function(r) {
+        if (r && r.success) { htCloseModal('htDetailsModal'); htLoadData(); }
+        else alert('Failed: ' + (r ? r.message : 'Unknown error'));
+      })
+      .withFailureHandler(function(err) { alert('Error: ' + err); })
+      .reopenHelpTicket(ticketId, '');
+  }
+
+  function htDeleteTicket(ticketId) {
+    if (!confirm('Permanently delete ticket ' + ticketId + '? This also removes its row from the FMS sheet.')) return;
+    google.script.run
+      .withSuccessHandler(function(r) {
+        if (r && r.success) { htCloseModal('htDetailsModal'); htLoadData(); }
+        else alert('Failed: ' + (r ? r.message : 'Unknown error'));
+      })
+      .withFailureHandler(function(err) { alert('Error: ' + err); })
+      .deleteHelpTicket(ticketId);
+  }
+
+  function htCloseModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  document.querySelectorAll('.modal.ht-scope').forEach(function(modal) {
+    modal.addEventListener('click', function(e) { if (e.target === modal) modal.classList.remove('open'); });
+  });
+</script>

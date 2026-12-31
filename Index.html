@@ -1,0 +1,2997 @@
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    .idx-scope *, .idx-scope *::before, .idx-scope *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    .idx-scope {
+     --navy: #262262;
+     --navy-light: #3B3480;
+       --navy-dim: #1C1740;
+     --gold: #F5821F;
+     --gold-light: #FFA85C;
+      --bg: #F4F6FB;
+      --white: #ffffff;
+      --border: #E8ECF4;
+      --text-main: #1a1d2e;
+      --text-muted: #7b8299;
+      --text-light: #a0a8c0;
+      --radius: 12px;
+      --shadow: 0 1px 4px rgba(28,38,87,0.07);
+      --shadow-md: 0 4px 16px rgba(28,38,87,0.10);
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+      background: var(--bg);
+      display: block;
+      min-height: 100%;
+    }
+
+    /* ===== CONTENT ===== */
+    .idx-scope .content { padding: 24px; flex: 1; }
+
+    /* ===== CARD ===== */
+    .idx-scope .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    /* ===== FILTERS CARD ===== */
+    .idx-scope .filters-card { padding: 20px 24px; }
+
+    .idx-scope .filters-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .idx-scope .filters-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .idx-scope .filters-title-icon {
+      width: 34px;
+      height: 34px;
+      background: rgba(28,38,87,0.07);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+    }
+
+    .idx-scope .filters-title-icon svg { width: 18px; height: 18px; }
+
+    .idx-scope .filters-title h3 { font-size: 15px; font-weight: 600; color: var(--text-main); }
+    .idx-scope .filters-title p  { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+    .idx-scope .btn-clear {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .idx-scope .btn-clear:hover { border-color: var(--navy); color: var(--navy); }
+    .idx-scope .btn-clear svg { width: 14px; height: 14px; }
+
+    .idx-scope .filters-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .idx-scope .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .idx-scope .filter-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+   .idx-scope .filter-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0 12px;
+  height: 40px;
+  background: var(--white);
+  transition: border-color 0.2s;
+}
+
+.idx-scope .filter-input-wrap:focus-within { border-color: var(--navy); }
+
+    .idx-scope .filter-input-wrap svg { width: 15px; height: 15px; color: var(--text-light); flex-shrink: 0; }
+
+    .idx-scope .filter-input-wrap input,
+    .idx-scope .filter-input-wrap select {
+      border: none;
+      outline: none;
+      font-size: 13px;
+      color: var(--text-main);
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      background: transparent;
+    }
+
+    .idx-scope .filter-input-wrap select { cursor: pointer; }
+
+    .idx-scope .filter-select-wrap {
+      position: relative;
+    }
+.idx-scope .filter-select-wrap select {
+  width: 100%;
+  height: 40px;
+  padding: 0 32px 0 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.2s;
+}
+
+.idx-scope .filter-select-wrap select:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(28,38,87,0.07);
+}
+
+    .idx-scope .filter-select-wrap::after {
+      content: '';
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid var(--text-muted);
+      pointer-events: none;
+    }
+
+    .idx-scope .date-range-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+.idx-scope .date-range-row input[type="date"] {
+  flex: 1;
+  height: 40px;
+  padding: 0 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text-main);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.idx-scope .date-range-row input[type="date"]:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(28,38,87,0.07);
+}
+    .idx-scope .date-range-row span { font-size: 12px; color: var(--text-muted); }
+
+    .idx-scope .filters-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .idx-scope .btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      border: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .idx-scope .btn svg { width: 15px; height: 15px; }
+
+    .idx-scope .btn-outline {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .idx-scope .btn-outline:hover { border-color: var(--navy); color: var(--navy); }
+
+    .idx-scope .btn-export {
+      background: #1C8C54;
+      color: white;
+      box-shadow: 0 2px 8px rgba(28,140,84,0.2);
+    }
+
+    .idx-scope .btn-export:hover { background: #17734a; }
+
+    .idx-scope .btn-assign {
+      background: var(--navy);
+      color: white;
+      box-shadow: 0 2px 8px rgba(28,38,87,0.18);
+    }
+
+    .idx-scope .btn-assign:hover { background: var(--navy-light); }
+
+    /* ===== STAT TILES ===== */
+    .idx-scope .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .idx-scope .tile {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .idx-scope .tile:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+    .idx-scope .tile-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .idx-scope .tile-icon svg { width: 22px; height: 22px; }
+
+    .idx-scope .tile-icon.total    { background: rgba(28,38,87,0.08);  color: var(--navy); }
+    .idx-scope .tile-icon.pending  { background: rgba(245,158,11,0.10); color: #D97706; }
+    .idx-scope .tile-icon.done     { background: rgba(16,185,129,0.10); color: #059669; }
+    .idx-scope .tile-icon.shifted  { background: rgba(239,68,68,0.10);  color: #DC2626; }
+    .idx-scope .tile-icon.approval { background: rgba(139,92,246,0.10); color: #7C3AED; }
+
+    .idx-scope .tile-body { flex: 1; }
+
+    .idx-scope .tile-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .idx-scope .tile-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .idx-scope .tile-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ===== TASK LIST CARD ===== */
+    .idx-scope .tasklist-card { overflow: hidden; }
+
+    .idx-scope .tasklist-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .idx-scope .tasklist-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .idx-scope .tasklist-title-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(28,38,87,0.07);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+    }
+
+    .idx-scope .tasklist-title-icon svg { width: 18px; height: 18px; }
+    .idx-scope .tasklist-title h3 { font-size: 15px; font-weight: 600; }
+    .idx-scope .tasklist-title p  { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+    .idx-scope .tasklist-actions { display: flex; gap: 10px; align-items: center; }
+
+    .idx-scope .btn-sm {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .idx-scope .btn-sm:hover { border-color: var(--navy); color: var(--navy); }
+    .idx-scope .btn-sm svg { width: 14px; height: 14px; }
+
+    /* ===== TABLE ===== */
+    .idx-scope .table-wrapper {
+      overflow-x: auto;
+      max-height: 65vh;
+      overflow-y: auto;
+    }
+
+    .idx-scope table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .idx-scope thead th {
+      padding: 11px 14px;
+      text-align: left;
+      background: #F7F9FC;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .idx-scope tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+
+    .idx-scope tbody tr:last-child td { border-bottom: none; }
+
+    .idx-scope tbody tr:hover { background: rgba(28,38,87,0.025); }
+
+    /* Row color by type */
+    .idx-scope .row-md   { background: rgba(254,226,226,0.5) !important; }
+    .idx-scope .row-other { background: var(--white); }
+
+    /* Avatar circles in table */
+    .idx-scope .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .idx-scope .user-chip .chip-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .idx-scope .chip-blue   { background: #DBEAFE; color: #1D4ED8; }
+    .idx-scope .chip-purple { background: #EDE9FE; color: #6D28D9; }
+    .idx-scope .chip-green  { background: #D1FAE5; color: #065F46; }
+    .idx-scope .chip-gold   { background: #FEF3C7; color: #92400E; }
+
+    /* Status badges */
+    .idx-scope .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .idx-scope .badge svg { width: 12px; height: 12px; }
+
+    .idx-scope .badge-pending  { background: #FEF3C7; color: #D97706; }
+    .idx-scope .badge-shifted  { background: #FEE2E2; color: #DC2626; }
+    .idx-scope .badge-completed{ background: #D1FAE5; color: #059669; }
+    .idx-scope .badge-approval { background: #EDE9FE; color: #7C3AED; }
+
+    /* Priority badges */
+    .idx-scope .priority-critical{ background: #FEE2E2; color: #DC2626; border-radius: 6px; padding: 3px 9px; font-size: 11.5px; font-weight: 600; }
+    .idx-scope .priority-high    { background: #FFEDD5; color: #C2410C; border-radius: 6px; padding: 3px 9px; font-size: 11.5px; font-weight: 600; }
+    .idx-scope .priority-medium  { background: #D1FAE5; color: #065F46; border-radius: 6px; padding: 3px 9px; font-size: 11.5px; font-weight: 600; }
+
+    /* Revision badge */
+    .idx-scope .rev-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    /* Proof required */
+    .idx-scope .proof-yes { color: #059669; font-size: 12px; font-weight: 600; }
+    .idx-scope .proof-no  { color: #DC2626; font-size: 12px; font-weight: 600; }
+
+    /* Icon buttons in table */
+    .idx-scope .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      text-decoration: none;
+    }
+
+    .idx-scope .icon-btn:hover { background: rgba(28,38,87,0.08); color: var(--navy); border-color: var(--navy); }
+    .idx-scope .icon-btn svg { width: 15px; height: 15px; }
+
+    .idx-scope .icon-btn .badge-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 16px;
+      height: 16px;
+      background: #E74C3C;
+      color: white;
+      border-radius: 50%;
+      font-size: 9px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Three-dot menu */
+    .idx-scope .actions-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .idx-scope .actions-btn:hover { background: var(--bg); color: var(--navy); }
+    .idx-scope .actions-btn svg { width: 16px; height: 16px; }
+
+    /* ===== TABLE FOOTER (pagination) ===== */
+    .idx-scope .table-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      background: #FAFBFD;
+    }
+
+    .idx-scope .table-footer-info { font-size: 12.5px; color: var(--text-muted); }
+
+    .idx-scope .pagination {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .idx-scope .page-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .idx-scope .page-btn:hover  { border-color: var(--navy); color: var(--navy); }
+    .idx-scope .page-btn.active { background: var(--navy); color: white; border-color: var(--navy); }
+    .idx-scope .page-btn svg { width: 14px; height: 14px; }
+
+    .idx-scope .rows-select {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .idx-scope .rows-select select {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 24px 5px 8px;
+      font-size: 12.5px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+      background: var(--white);
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%237b8299' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 7px center;
+    }
+
+    /* ===== LOADING / NO RESULTS ===== */
+    .idx-scope .loading, .idx-scope .no-results {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* ===== MODALS ===== */
+    .idx-scope .modal, .modal.idx-scope {
+      display: none;
+      position: fixed;
+      z-index: 1050;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(3px);
+      overflow-y: auto;
+    }
+
+    .idx-scope .modal-content {
+      background: var(--white);
+      margin: 5vh auto;
+      border-radius: 14px;
+      width: 90%;
+      max-width: 580px;
+      max-height: 88vh;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      animation: idxSlideIn 0.25s ease;
+    }
+
+    @keyframes idxSlideIn {
+      from { opacity: 0; transform: translateY(-24px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .idx-scope .modal-header {
+      background: var(--navy);
+      color: white;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 14px 14px 0 0;
+    }
+
+    .idx-scope .modal-header h2 { font-size: 16px; font-weight: 600; }
+
+    .idx-scope .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      line-height: 1;
+    }
+
+    .idx-scope .modal-close:hover { background: rgba(255,255,255,0.25); }
+
+    .idx-scope .modal-body {
+      padding: 22px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .idx-scope .form-group { margin-bottom: 18px; }
+
+    .idx-scope .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .idx-scope .form-group input,
+    .idx-scope .form-group textarea,
+    .idx-scope .form-group select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .idx-scope .form-group input:focus,
+    .idx-scope .form-group textarea:focus,
+    .idx-scope .form-group select:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(28,38,87,0.07); }
+
+    .idx-scope .form-group textarea { height: 90px; resize: vertical; }
+
+    .idx-scope .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 16px 22px;
+      background: #F7F9FC;
+      border-top: 1px solid var(--border);
+      border-radius: 0 0 14px 14px;
+    }
+
+    .idx-scope .btn-modal-cancel {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 20px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .idx-scope .btn-modal-cancel:hover { border-color: var(--navy); color: var(--navy); }
+
+    .idx-scope .btn-modal-submit {
+      background: var(--navy);
+      color: white;
+      border: none;
+      padding: 9px 22px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .idx-scope .btn-modal-submit:hover { background: var(--navy-light); }
+
+    /* Alert messages */
+    .idx-scope .alert { padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 500; display: none; margin-top: 12px; }
+    .idx-scope .alert-success { background: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0; }
+    .idx-scope .alert-error   { background: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
+
+    /* Remarks modal */
+    .idx-scope .remarks-modal-content { max-width: 660px; }
+
+    .idx-scope .task-info-bar {
+      display: flex;
+      gap: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .idx-scope .task-info-item { font-size: 13px; color: var(--text-muted); }
+    .idx-scope .task-info-item strong { color: var(--text-main); margin-left: 5px; }
+
+    .idx-scope .remarks-timeline { position: relative; padding-left: 26px; }
+
+    .idx-scope .remarks-timeline::before {
+      content: '';
+      position: absolute;
+      left: 9px;
+      top: 4px;
+      bottom: 4px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .idx-scope .remark-item { position: relative; margin-bottom: 18px; }
+
+    .idx-scope .remark-item::before {
+      content: '';
+      position: absolute;
+      left: -26px;
+      top: 8px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid var(--gold);
+      z-index: 1;
+    }
+
+    .idx-scope .remark-item.shifted-remark::before { border-color: #DC2626; }
+    .idx-scope .remark-item.mark-remark::before    { border-color: var(--navy); }
+
+    .idx-scope .remark-date { font-size: 11.5px; color: var(--text-muted); font-weight: 500; display: block; margin-bottom: 5px; }
+
+    .idx-scope .remark-text {
+      display: block;
+      padding: 12px 14px;
+      background: var(--bg);
+      border-radius: 8px;
+      border-left: 3px solid var(--gold);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .idx-scope .remark-item.shifted-remark .remark-text { background: #FEF2F2; border-left-color: #DC2626; }
+    .idx-scope .remark-item.mark-remark    .remark-text { background: rgba(28,38,87,0.04); border-left-color: var(--navy); }
+
+    /* File recorder */
+    .idx-scope .btn-recorder {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      background: var(--navy);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .idx-scope .btn-recorder:hover { background: var(--navy-light); }
+    .idx-scope .btn-recorder.recording { background: #DC2626; animation: idxPulse 1.5s infinite; }
+
+    @keyframes idxPulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+
+    .idx-scope .file-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .idx-scope .file-list { list-style: none; margin: 10px 0 0; display: flex; flex-direction: column; gap: 6px; }
+
+    .idx-scope .file-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: var(--bg);
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    .idx-scope .remove-file-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FEE2E2;
+      color: #DC2626;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+   /* Hide columns same as original */
+    .idx-scope th:nth-child(19), .idx-scope td:nth-child(19),
+    .idx-scope th:nth-child(21), .idx-scope td:nth-child(21),
+    .idx-scope th:nth-child(7),  .idx-scope td:nth-child(7),
+    .idx-scope th:nth-child(8),  .idx-scope td:nth-child(8),
+    .idx-scope th:nth-child(9),  .idx-scope td:nth-child(9),
+    .idx-scope th:nth-child(17), .idx-scope td:nth-child(17) { display: none; }
+
+    /* Searchable dropdown */
+    .idx-scope .searchable-dropdown { position: relative; }
+
+    .idx-scope .dropdown-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      max-height: 200px;
+      overflow-y: auto;
+      background: white;
+      border: 1.5px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+    }
+
+    .idx-scope .dropdown-list.show { display: block; }
+
+    .idx-scope .dropdown-item {
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.15s;
+    }
+
+    .idx-scope .dropdown-item:hover { background: var(--bg); }
+    .idx-scope .dropdown-item.selected { background: rgba(28,38,87,0.07); color: var(--navy); font-weight: 500; }
+
+    /* Sort indicator */
+    .idx-scope th.sortable { cursor: pointer; user-select: none; }
+    .idx-scope th.sortable:hover { color: var(--navy); }
+
+    .idx-scope th .sort-icon {
+      display: inline-block;
+      margin-left: 4px;
+      opacity: 0.4;
+      font-size: 10px;
+    }
+
+    /* MD remark icons */
+    .idx-scope .md-remark-icons, .idx-scope .ea-remark-icons { display: flex; gap: 6px; align-items: center; }
+
+    /* Tooltip */
+    .idx-scope [data-tip] { position: relative; }
+    .idx-scope [data-tip]::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1d2e;
+      color: white;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .idx-scope [data-tip]:hover::after { opacity: 1; }
+
+    /* document icons container */
+    .idx-scope .document-icons-container { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    /* Action Dropdown Menu */
+.idx-action-menu {
+  position: absolute;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 1000;
+  display: none;
+  min-width: 120px;
+  overflow: hidden;
+}
+
+.idx-action-menu-item {
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+
+.idx-action-menu-item:hover { background: var(--bg); color: var(--navy); }
+.idx-action-menu-item.delete { color: #e05c5c; }
+.idx-action-menu-item.delete:hover { background: #fff5f5; }
+
+@media (max-width: 768px) {
+  .idx-scope .content { padding: 12px !important; }
+  .idx-scope .tiles-grid, .idx-scope .stats-grid, .idx-scope .stats-row { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .idx-scope .tile-value { font-size: 20px !important; }
+  .idx-scope .tile-label { font-size: 12px !important; }
+  .idx-scope .tile-sub { font-size: 10px !important; }
+  .idx-scope .tile { padding: 12px 14px !important; gap: 10px !important; }
+  .idx-scope .tile-icon { width: 34px !important; height: 34px !important; }
+  .idx-scope .tile-icon svg { width: 16px !important; height: 16px !important; }
+  .idx-scope .filters-row { flex-direction: column !important; }
+  .idx-scope .filter-group { width: 100% !important; min-width: unset !important; }
+  .idx-scope .filters-actions { flex-wrap: wrap !important; gap: 8px !important; width: 100% !important; }
+  .idx-scope .filters-actions .btn { width: 100% !important; justify-content: center !important; }
+  .idx-scope .tasklist-header { flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; padding: 14px !important; }
+  .idx-scope .tasklist-actions { width: 100% !important; }
+  .idx-scope .table-wrapper { max-height: 55vh !important; }
+  .idx-scope table { min-width: 700px; }
+  .idx-scope thead th, .idx-scope tbody td { padding: 9px 10px !important; font-size: 12px !important; }
+  .idx-scope .table-footer { flex-direction: column !important; gap: 10px !important; padding: 12px !important; align-items: flex-start !important; }
+  .idx-scope .rows-select, .idx-scope .pagination { width: 100% !important; justify-content: center !important; }
+  .idx-scope .modal-content { width: 95% !important; margin: 10px auto !important; max-height: 92vh !important; }
+  .idx-scope .modal-body { padding: 14px !important; max-height: 65vh !important; }
+  .idx-scope .modal-footer { padding: 12px 14px !important; gap: 8px !important; }
+  .idx-scope .btn-modal-submit, .idx-scope .btn-modal-cancel { width: 100% !important; text-align: center !important; justify-content: center !important; }
+}
+
+.idx-scope .idx-multiselect { position: relative; }
+.idx-scope .idx-multiselect-input {
+  min-height: 40px; padding: 8px 34px 8px 14px; border: 1.5px solid var(--border); border-radius: 8px;
+  font-size: 13.5px; color: var(--text-main); background: var(--white); cursor: pointer; position: relative;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+}
+.idx-scope .idx-multiselect-input::after {
+  content: ''; position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--text-muted);
+}
+.idx-scope .idx-multiselect-input .ms-placeholder { color: var(--text-light); }
+.idx-scope .idx-multiselect-input .ms-chip { background: rgba(28,38,87,0.08); color: var(--navy); font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 20px; }
+.idx-scope .idx-multiselect-list {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; max-height: 220px; overflow-y: auto;
+  background: white; border: 1.5px solid var(--border); border-radius: 8px; z-index: 300; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+}
+.idx-scope .idx-multiselect-list.show { display: block; }
+.idx-scope .idx-multiselect-item { display: flex; align-items: center; gap: 9px; padding: 9px 14px; font-size: 13px; cursor: pointer; }
+.idx-scope .idx-multiselect-item:hover { background: var(--bg); }
+.idx-scope .idx-multiselect-item.select-all { border-bottom: 1px solid var(--border); font-weight: 600; color: var(--navy); }
+.idx-scope .idx-multiselect-item input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; accent-color: var(--navy); }
+
+.idx-scope .idx-multiselect-search {
+  position: sticky; top: 0; background: white; padding: 8px; border-bottom: 1px solid var(--border); z-index: 1;
+}
+.idx-scope .idx-multiselect-search input {
+  width: 100%; padding: 7px 10px; border: 1.5px solid var(--border); border-radius: 6px;
+  font-size: 13px; font-family: 'Inter', sans-serif; outline: none;
+}
+.idx-scope .idx-multiselect-search input:focus { border-color: var(--navy); }
+.idx-scope .idx-multiselect-empty { padding: 12px 14px; font-size: 12.5px; color: var(--text-muted); }
+
+/* Hide / show filters — action buttons (Assign, Export) always stay visible */
+.idx-scope .filters-card.collapsed .filters-row,
+.idx-scope .filters-card.collapsed .idx-date-group { display: none; }
+.idx-scope .filters-card.collapsed .filters-header { margin-bottom: 0; }
+.idx-scope .filters-card.collapsed .idx-filter-bottom { margin-top: 12px !important; }
+
+/* Hide / show filters — action buttons (Assign, Export) always stay visible */
+.idx-scope .filters-card.collapsed .filters-row,
+.idx-scope .filters-card.collapsed .idx-date-group { display: none; }
+.idx-scope .filters-card.collapsed .filters-header { margin-bottom: 0; }
+.idx-scope .filters-card.collapsed .idx-filter-bottom { margin-top: 12px !important; }
+
+/* Buttons now sit in the card header: when filters are hidden, the card is only the header row */
+.idx-scope .filters-card.collapsed .idx-filter-bottom { display: none !important; }
+.idx-scope .filters-header { gap: 12px; flex-wrap: wrap; }
+  </style>
+
+<div class="idx-scope">
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- FILTERS CARD -->
+      <div class="card filters-card" id="idxFilterCard">
+        <div class="filters-header">
+          <div class="filters-title">
+            <div class="filters-title-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            </div>
+            <div>
+              <h3>Filters</h3>
+              <p>Search and filter tasks to find what you need</p>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <div class="filters-actions" style="margin-top:0;">
+              <button class="btn btn-outline" onclick="idxResetFilters()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+                Reset Filters
+              </button>
+              <button class="btn btn-export" onclick="idxExportToCSV()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export CSV
+              </button>
+              <button class="btn btn-assign" id="idxOpenModalBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Assign New Task
+              </button>
+            </div>
+            <button type="button" class="btn-clear" id="idxToggleFiltersBtn" onclick="idxToggleFilters()"></button>
+          </div>
+        </div>
+
+        <div class="filters-row">
+          <!-- Name -->
+          <div class="filter-group">
+            <label>Name</label>
+            <div class="filter-input-wrap searchable-dropdown" id="idxNameDropdown">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" class="dropdown-input" placeholder="Search by name...">
+              <div class="dropdown-list"></div>
+            </div>
+          </div>
+
+          <!-- Task -->
+          <div class="filter-group">
+            <label>Task</label>
+            <div class="filter-input-wrap searchable-dropdown" id="idxTaskDropdown">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <input type="text" class="dropdown-input" placeholder="Search by task...">
+              <div class="dropdown-list"></div>
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div class="filter-group">
+            <label>Status</label>
+            <div class="filter-select-wrap">
+              <select id="idxStatusFilter" onchange="idxApplyFilters()">
+                <option value="">All Statuses</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Priority -->
+          <div class="filter-group">
+            <label>Priority</label>
+            <div class="filter-select-wrap">
+              <select id="idxPriorityFilter" onchange="idxApplyFilters()">
+                <option value="">All Priorities</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Final Date -->
+          <div class="filter-group">
+            <label>Final Date</label>
+            <div class="filter-select-wrap">
+              <select id="idxFinalDateFilter" onchange="idxApplyFilters()">
+                <option value="">All Dates</option>
+                <option value="passed">Passed Final Date</option>
+                <option value="future">Future Final Date</option>
+                <option value="today">Due Today</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Date range + action buttons row -->
+        <div class="idx-filter-bottom" style="display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end; margin-top:14px;">
+
+          <div class="filter-group idx-date-group" style="max-width:180px;">
+            <label>Specific Date (Single Day)</label>
+            <div class="filter-input-wrap">
+              <input type="date" id="idxSpecificDate" onchange="idxClearRangeAndFilter()">
+            </div>
+          </div>
+
+          <div class="filter-group idx-date-group" style="max-width:320px;">
+            <label>OR Due Date Range</label>
+            <div class="date-range-row">
+              <input type="date" id="idxStartDate" onchange="idxClearSpecificAndFilter()">
+              <span>to</span>
+              <input type="date" id="idxEndDate" onchange="idxClearSpecificAndFilter()">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAT TILES -->
+      <div class="tiles-grid">
+        <div class="tile" id="idxTotalTasksTile" style="cursor:pointer;" onclick="idxResetFilters()">
+          <div class="tile-icon total">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          </div>
+          <div class="tile-body">
+            <div class="tile-value">0</div>
+            <div class="tile-label">Total Tasks</div>
+            <div class="tile-sub">All tasks in system</div>
+          </div>
+        </div>
+
+        <div class="tile" id="idxPendingTasksTile" style="cursor:pointer;" onclick="idxFilterByStatus('Pending')">
+          <div class="tile-icon pending">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="tile-body">
+            <div class="tile-value">0</div>
+            <div class="tile-label">Pending</div>
+            <div class="tile-sub">Awaiting action</div>
+          </div>
+        </div>
+
+        <div class="tile" id="idxCompletedTasksTile" style="cursor:pointer;" onclick="idxFilterByStatus('Completed')">
+          <div class="tile-icon done">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="tile-body">
+            <div class="tile-value">0</div>
+            <div class="tile-label">Completed</div>
+            <div class="tile-sub">Successfully done</div>
+          </div>
+        </div>
+
+        <div class="tile" id="idxShiftedTasksTile" style="cursor:pointer;" onclick="idxFilterByStatus('Shifted')">
+          <div class="tile-icon shifted">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h8"/><path d="M12 14v4"/></svg>
+          </div>
+          <div class="tile-body">
+            <div class="tile-value">0</div>
+            <div class="tile-label">Shifted</div>
+            <div class="tile-sub">Rescheduled tasks</div>
+          </div>
+        </div>
+
+        <div class="tile" id="idxApprovalWaitingTile" style="cursor:pointer;" onclick="idxFilterByStatus('Approval Waiting')">
+          <div class="tile-icon approval">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          </div>
+          <div class="tile-body">
+            <div class="tile-value">0</div>
+            <div class="tile-label">Approval Waiting</div>
+            <div class="tile-sub">Pending approval</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TASK LIST CARD -->
+      <div class="card tasklist-card">
+        <div class="tasklist-header">
+          <div class="tasklist-title">
+            <div class="tasklist-title-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <div>
+              <h3>Task List</h3>
+              <p>View and manage all your delegated tasks</p>
+            </div>
+          </div>
+          <div class="tasklist-actions">
+            <button class="btn-sm" onclick="idxLoadData()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <div id="idxLoading" class="loading">Loading data...</div>
+          <table id="idxDataTable" style="display:none;">
+            <thead>
+              <tr>
+                <th>S.No</th>
+                <th class="sortable">Timestamp <span class="sort-icon">↕</span></th>
+                <th>Task ID</th>
+                <th>Assigned By</th>
+                <th>Assigned To</th>
+                <th>Task</th>
+                <th>First Date</th>
+                <th>Revision 1</th>
+                <th>Revision 2</th>
+                <th class="sortable">Due Date <span class="sort-icon">↕</span></th>
+                <th>Revisions</th>
+                <th>Status</th>
+                <th>Reason</th>
+                <th>Voice Note</th>
+                <th>Document</th>
+                <th>Proof of Completion</th>
+                <th>Email ID</th>
+                <th>Proof Required</th>
+               <th>EA Remark</th>
+                <th>Remark</th>
+                <th>Follow Up</th>
+               
+                <th>Priority</th>
+                <th></th>
+          
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="idxTableBody"></tbody>
+          </table>
+          <div id="idxNoResults" class="no-results" style="display:none;">No matching records found</div>
+        </div>
+
+        <div class="table-footer">
+          <div class="table-footer-info" id="idxTableFooterInfo">Showing 0 tasks</div>
+          <div class="pagination" id="idxPagination"></div>
+          <div class="rows-select">
+            Rows per page
+            <select id="idxRowsPerPage" onchange="idxChangeRowsPerPage()">
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+</div><!-- /idx-scope -->
+
+  <!-- ===== REMARKS MODAL ===== -->
+  <div id="idxRemarksModal" class="idx-scope modal">
+    <div class="modal-content remarks-modal-content">
+      <div class="modal-header">
+        <h2>Task Remarks</h2>
+        <button class="modal-close" onclick="document.getElementById('idxRemarksModal').style.display='none';">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="task-info-bar">
+          <div class="task-info-item">Task ID: <strong id="idxRemarkTaskId"></strong></div>
+          <div class="task-info-item">Assignee: <strong id="idxRemarkAssignee"></strong></div>
+        </div>
+        <div class="remarks-timeline" id="idxRemarksTimeline"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TASK ASSIGNMENT MODAL ===== -->
+  <div id="idxTaskModal" class="idx-scope modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Assign New Task</h2>
+        <button class="modal-close" id="idxCloseTaskModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="idxTaskForm">
+          <div class="form-group">
+            <label for="idxAssignedBy">Assigned By</label>
+            <input type="text" id="idxAssignedBy" required readonly style="background: var(--bg); cursor: not-allowed; opacity: 0.8;" />
+          </div>
+            <div class="form-group">
+            <label for="idxDoerName">Doer Name</label>
+            <select id="idxDoerName" required style="width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 13.5px; font-family: 'Inter', sans-serif; background: var(--white); outline: none;">
+              <option value="">Select a doer...</option>
+            </select>
+          </div>
+                    <div class="form-group">
+            <label for="idxPriority">Priority</label>
+            <select id="idxPriority" required>
+              <option value="">Select priority</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="idxTaskDescription">Task Description</label>
+            <textarea id="idxTaskDescription" required placeholder="Describe the task..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="idxDueDate">Due Date <span style="color:#DC2626;">*</span></label>
+            <input type="datetime-local" id="idxDueDate" required>
+          </div>
+          <div class="form-group">
+            <label>Voice Note</label>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <button type="button" id="idxRecordButton" class="btn-recorder">
+                <span id="idxRecordIcon">🎤</span>
+                <span id="idxRecordText">Record Voice Note</span>
+              </button>
+              <span id="idxVoiceNoteStatus" style="font-size:13px;color:var(--text-muted);"></span>
+            </div>
+            <audio id="idxAudioPlayback" controls style="margin-top:10px;width:100%;display:none;"></audio>
+          </div>
+          <div class="form-group">
+            <label for="idxFileAttachment">Attachments</label>
+            <input type="file" id="idxFileAttachment" class="file-input" multiple>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">You can select multiple files (max 10MB total)</div>
+            <div id="idxFileInfo"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="idxEvidenceRequired">Evidence Upload Required</label>
+            <select id="idxEvidenceRequired" required>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div id="idxSuccessMessage" class="alert alert-success">Task assigned successfully!</div>
+          <div id="idxErrorMessage" class="alert alert-error">Error assigning task. Please try again.</div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-cancel" id="idxCancelBtn">Cancel</button>
+        <button type="submit" form="idxTaskForm" class="btn-modal-submit">Assign Task</button>
+      </div>
+    </div>
+  </div>
+
+<!-- ===== REASSIGN MODAL ===== -->
+  <div id="idxReassignModal" class="idx-scope modal">
+    <div class="modal-content remarks-modal-content">
+      <div class="modal-header">
+        <h2>Reassign Task</h2>
+        <button class="modal-close" onclick="document.getElementById('idxReassignModal').style.display='none';">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="task-info-bar">
+          <div class="task-info-item">Task ID: <strong id="idxReassignTaskId"></strong></div>
+          <div class="task-info-item">Current Doer: <strong id="idxCurrentDoerName"></strong></div>
+        </div>
+        <div class="form-group">
+          <label for="idxNewAssignee">Select New Doer:</label>
+          <select id="idxNewAssignee" required style="width: 100%; padding: 10px; border-radius: 8px; border: 1.5px solid var(--border);">
+            <option value="">Select a new doer...</option>
+          </select>
+        </div>
+        <div id="idxReassignSuccess" class="alert alert-success">Task reassigned successfully!</div>
+        <div id="idxReassignError" class="alert alert-error">Error reassigning task.</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-cancel" onclick="document.getElementById('idxReassignModal').style.display='none';">Cancel</button>
+        <button type="button" class="btn-modal-submit" id="idxSubmitReassignBtn">Reassign</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+// ===== STATE (Index / Delegation tab — all identifiers prefixed idx to avoid collisions with other tabs loaded in the same Shell) =====
+let idxOriginalData = [];
+
+// ═══════════════════════════════════════════════════════════════════════
+// ROBUSTNESS FIX: "Assign New Task" open-action via event delegation.
+// Shell.html merges every tab's <script> into one shared execution context
+// and re-runs it as a single block. If ANY line above idxSetupModal() in
+// this script throws for any reason, idxSetupModal() never runs and
+// openBtn.onclick never gets attached — the button then does nothing, with
+// no visible error, because the click handler simply doesn't exist yet.
+// This listener is attached the instant the script loads, before anything
+// else can fail, and checks the click target at click time instead of
+// depending on setup having succeeded earlier. It's a safety net alongside
+// (not a replacement for) idxSetupModal()'s own openBtn.onclick — whichever
+// one is actually attached will fire; having both is harmless.
+// ═══════════════════════════════════════════════════════════════════════
+document.addEventListener('click', function(e) {
+  const openTaskBtn = e.target.closest('#idxOpenModalBtn');
+  if (openTaskBtn) {
+    const modal = document.getElementById('idxTaskModal');
+    if (!modal) { console.error('idxOpenModalBtn clicked but idxTaskModal not found in DOM'); return; }
+
+    modal.style.cssText = 'display:block !important; position:fixed; inset:0; z-index:1050; background:rgba(0,0,0,0.45); overflow-y:auto;';
+
+    const successMsg = document.getElementById('idxSuccessMessage');
+    const errorMsg = document.getElementById('idxErrorMessage');
+    const fileInfo = document.getElementById('idxFileInfo');
+    if (successMsg) successMsg.style.display = 'none';
+    if (errorMsg) errorMsg.style.display = 'none';
+    if (fileInfo) fileInfo.innerHTML = '';
+    if (typeof idxResetRec === 'function') { try { idxResetRec(); } catch (err) {} }
+    if (typeof idxResetDoerMultiSelect === 'function') { try { idxResetDoerMultiSelect(); } catch (err) {} }
+    if (typeof idxSetDueMin_ === 'function') idxSetDueMin_();
+
+    const userSessionData = <?!= includeUserData(); ?>;
+    const assignedByInput = document.getElementById('idxAssignedBy');
+    if (assignedByInput && userSessionData) assignedByInput.value = userSessionData.name.trim();
+    return;
+  }
+
+  // Reassign modal's own Submit button — see idxSubmitReassignHandler_() below.
+  // Delegated the same way and for the same reason: this button's logic must
+  // not depend on any earlier code in the shared script context having run.
+  const reassignSubmitBtn = e.target.closest('#idxSubmitReassignBtn');
+  if (reassignSubmitBtn) {
+    if (typeof idxSubmitReassignHandler_ === 'function') idxSubmitReassignHandler_();
+    else console.error('idxSubmitReassignHandler_ is not defined');
+    return;
+  }
+
+  // "Assign New Task" modal — close (X) icon and Cancel button. Same fragility
+  // fix: these are inside idxSetupModal() and won't attach if that function
+  // doesn't run; delegation makes them work regardless.
+  const closeTaskBtn = e.target.closest('#idxCloseTaskModal, #idxCancelBtn');
+  if (closeTaskBtn) {
+    const modal = document.getElementById('idxTaskModal');
+    if (modal) modal.style.cssText = 'display:none;';
+    if (typeof idxResetRec === 'function') { try { idxResetRec(); } catch (err) {} }
+    return;
+  }
+
+   const recordBtn = e.target.closest('#idxRecordButton');
+  if (recordBtn) {
+    idxRecorderWindow = window.open(IDX_RECORDER_URL, 'VoiceRecorder', 'width=420,height=480');
+    return;
+  }
+
+  // Doer multi-select dropdown toggle — moved here for the same reliability
+  // reason as everything else in this listener: idxBuildDoerMultiSelectList()
+  // only runs after getDoerNames() resolves, so a direct onclick assigned
+  // inside it can be clicked before it ever attaches. This delegated check
+  // works regardless of load timing.
+  const doerMsInput = e.target.closest('#idxDoerMultiSelectInput');
+  if (doerMsInput) {
+    const list = document.getElementById('idxDoerMultiSelectList');
+    if (list) {
+      if (list.children.length === 0 && typeof idxPopulateDoerNames === 'function') {
+        idxPopulateDoerNames();
+      }
+      list.classList.toggle('show');
+    }
+    return;
+  }
+
+  const doerMultiSelect = document.getElementById('idxDoerMultiSelect');
+  if (doerMultiSelect && !doerMultiSelect.contains(e.target)) {
+    const list = document.getElementById('idxDoerMultiSelectList');
+    if (list) list.classList.remove('show');
+  }
+}, true);
+
+// Safety net: guarantees the Assign Task form can NEVER fall back to a native
+// browser form submission (which reloads the page with GET params appended —
+// this is what "a blank link sometimes opens after submitting" actually was).
+// This fires alongside taskForm.onsubmit (if that one also attached) since
+// addEventListener allows multiple listeners on the same event; it does not
+// replace the real submission logic, it just guarantees preventDefault().
+document.addEventListener('submit', function(e) {
+  if (e.target && e.target.id === 'idxTaskForm') e.preventDefault();
+}, true);
+
+let idxCurrentFilteredData = [];
+let idxCurrentFilters = { name:'', task:'', status:'', priority:'', finalDate:'', specificDate:'', startDate:'', endDate:'' };
+let idxCurrentPage = 1;
+let idxRowsPerPage = 10;
+
+const IDX_RECORDER_URL = 'https://roh-t.github.io/recording/recorder.html';
+
+let idxVoiceNoteData = null;
+let idxRecorderWindow = null;
+
+(function idxInitRecorder() {
+  const recordBtn = document.getElementById('idxRecordButton');
+  const recordIcon = document.getElementById('idxRecordIcon');
+  const recordText = document.getElementById('idxRecordText');
+  const voiceStatus = document.getElementById('idxVoiceNoteStatus');
+  const audioPB = document.getElementById('idxAudioPlayback');
+
+  if (!recordBtn) return;
+
+  // Click handling for this button now lives in the top-level delegated
+  // listener above (fires reliably regardless of setup order). Only the
+  // postMessage listener for receiving the recording back stays here.
+
+  window.addEventListener('message', (event) => {
+    if (!event.data || typeof event.data !== 'object') return;
+
+    if (event.data.type === 'voiceRecording') {
+      idxVoiceNoteData = { data: event.data.data, type: event.data.mimeType, name: event.data.name };
+      const byteStr = atob(idxVoiceNoteData.data);
+      const bytes = new Uint8Array(byteStr.length);
+      for (let i = 0; i < byteStr.length; i++) bytes[i] = byteStr.charCodeAt(i);
+      const blob = new Blob([bytes], { type: idxVoiceNoteData.type });
+      audioPB.src = URL.createObjectURL(blob);
+      audioPB.style.display = 'block';
+      recordIcon.textContent = '✅';
+      recordText.textContent = 'Re-record Voice Note';
+      voiceStatus.textContent = 'Voice note attached';
+    }
+    if (event.data.type === 'voiceRecordingCancelled') voiceStatus.textContent = '';
+  });
+})();
+
+function idxResetRec() {
+  idxVoiceNoteData = null;
+  const audioPB = document.getElementById('idxAudioPlayback');
+  const recordIcon = document.getElementById('idxRecordIcon');
+  const recordText = document.getElementById('idxRecordText');
+  const voiceStatus = document.getElementById('idxVoiceNoteStatus');
+  if (audioPB) { audioPB.style.display = 'none'; audioPB.src = ''; }
+  if (recordIcon) recordIcon.textContent = '🎤';
+  if (recordText) recordText.textContent = 'Record Voice Note';
+  if (voiceStatus) voiceStatus.textContent = '';
+}
+
+// ===== INIT: user info + access control =====
+(function idxBoot() {
+  const userSessionData = <?!= includeUserData(); ?>;
+  if (!userSessionData) return;
+
+  // Uses the accessLevel the backend already computed at login (ADMIN_FULL / ADMIN_VIEW / TL / DOER)
+  // instead of the old two-column role/role1 split, which no longer exists in the sheet.
+  const accessLvl = userSessionData.accessLevel || 'DOER';
+
+  // View-Access admins: Shell.html's applyViewOnlyLockdown() already hides these buttons
+  // after this fragment loads. This local check is a harmless extra safety net.
+  if (accessLvl === 'ADMIN_VIEW') {
+    ['idxOpenModalBtn'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+  }
+
+  idxLoadData();
+  idxSetupModal();
+  idxPopulateDoerNames();
+})();
+
+function idxLoadData() {
+  const ld = document.getElementById('idxLoading');
+  if (ld) ld.style.display = 'block';
+  const dataTable = document.getElementById('idxDataTable');
+  if (dataTable) dataTable.style.display = 'none';
+
+  google.script.run
+    .withSuccessHandler(idxInitializeData)
+    .withFailureHandler(idxShowError)
+    .getData();
+}
+
+function idxInitializeData(data) {
+  if (!data) data = [];
+  idxOriginalData = data;
+  idxCurrentFilteredData = data;
+  idxSetupFilters(data);
+  idxDisplayData(data);
+  idxUpdateDashboardTiles(data);
+}
+
+class IdxSearchableDropdown {
+  constructor(element, options, placeholder, onSelect) {
+    this.container = element;
+    this.options = options;
+    this.input = element.querySelector('.dropdown-input');
+    this.list = element.querySelector('.dropdown-list');
+    this.selectedValue = '';
+    this.input.placeholder = placeholder;
+
+    this.input.addEventListener('input', () => this.handleSearch());
+    this.input.addEventListener('focus', () => this.showList());
+    document.addEventListener('click', (e) => {
+      if (!this.container.contains(e.target)) this.hideList();
+    });
+
+    this.populateList(options);
+    this.onSelect = onSelect;
+  }
+
+  populateList(options) {
+    const label = this.input.placeholder.split(' ').slice(-1)[0];
+    this.list.innerHTML = `<div class="dropdown-item" data-value="">All ${label}</div>`;
+    options.forEach(opt => {
+      if (opt) this.list.innerHTML += `<div class="dropdown-item" data-value="${opt}">${opt}</div>`;
+    });
+    this.list.querySelectorAll('.dropdown-item').forEach(item => {
+      item.addEventListener('click', () => this.selectItem(item.dataset.value));
+    });
+  }
+
+  handleSearch() {
+    const q = this.input.value.toLowerCase();
+    this.list.querySelectorAll('.dropdown-item').forEach(item => {
+      item.style.display = item.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+    });
+    this.showList();
+  }
+
+  showList() { this.list.classList.add('show'); }
+  hideList() { this.list.classList.remove('show'); }
+
+  selectItem(value) {
+    this.selectedValue = value;
+    this.input.value = value;
+    this.hideList();
+    this.onSelect(value);
+  }
+
+  reset() { this.selectedValue = ''; this.input.value = ''; }
+  getValue() { return this.selectedValue; }
+}
+
+function idxSetupFilters(data) {
+  if (!data || !Array.isArray(data)) data = [];
+  const names      = [...new Set(data.map(r => r[3]))].sort();
+  const tasks      = [...new Set(data.map(r => r[4]))].sort();
+  const statuses   = [...new Set(data.map(r => r[10]))].sort();
+  const priorities = [...new Set(data.map(r => r[20]))].filter(Boolean).sort();
+
+  window.idxNameDropdown = new IdxSearchableDropdown(
+    document.getElementById('idxNameDropdown'), names, 'Search by name...',
+    v => { idxCurrentFilters.name = v; idxApplyFilters(); }
+  );
+  window.idxTaskDropdown = new IdxSearchableDropdown(
+    document.getElementById('idxTaskDropdown'), tasks, 'Search by task...',
+    v => { idxCurrentFilters.task = v; idxApplyFilters(); }
+  );
+
+  const sf = document.getElementById('idxStatusFilter');
+  sf.innerHTML = '<option value="">All Statuses</option>';
+  statuses.forEach(s => { if (s) { const o = document.createElement('option'); o.value = s; o.textContent = s; sf.appendChild(o); } });
+
+  const pf = document.getElementById('idxPriorityFilter');
+  pf.innerHTML = '<option value="">All Priorities</option>';
+  priorities.forEach(p => { if (p) { const o = document.createElement('option'); o.value = p; o.textContent = p; pf.appendChild(o); } });
+}
+
+function idxParseDate(dateStr) {
+  if (!dateStr || !dateStr.trim()) return null;
+  dateStr = dateStr.trim();
+  if (dateStr.includes('/')) {
+    const parts = dateStr.split(' ')[0].split('/');
+    if (parts.length === 3) {
+      const [d,m,y] = parts.map(Number);
+      if (d>=1&&d<=31&&m>=1&&m<=12&&y>=1900) return new Date(y,m-1,d);
+    }
+  }
+  const date = new Date(dateStr);
+  return isNaN(date.getTime()) ? null : date;
+}
+
+function idxUpdateDashboardTiles(data) {
+  let pending=0, completed=0, shifted=0, approval=0;
+  data.forEach(r => {
+    const s = (r[10]||'').toLowerCase().trim();
+    if (s==='pending') pending++;
+    else if (s==='completed') completed++;
+    else if (s==='shifted') shifted++;
+    else if (s==='approval waiting') approval++;
+  });
+  document.querySelector('#idxTotalTasksTile .tile-value').textContent      = data.length;
+  document.querySelector('#idxPendingTasksTile .tile-value').textContent     = pending;
+  document.querySelector('#idxCompletedTasksTile .tile-value').textContent   = completed;
+  document.querySelector('#idxShiftedTasksTile .tile-value').textContent     = shifted;
+  document.querySelector('#idxApprovalWaitingTile .tile-value').textContent  = approval;
+}
+
+function idxChangeRowsPerPage() {
+  idxRowsPerPage = parseInt(document.getElementById('idxRowsPerPage').value);
+  idxCurrentPage = 1;
+  idxRenderPage();
+}
+
+function idxDisplayData(data) {
+  idxCurrentFilteredData = data;
+  idxCurrentPage = 1;
+  idxRenderPage();
+}
+
+function idxRenderPage() {
+  const data = idxCurrentFilteredData;
+  const tableBody  = document.getElementById('idxTableBody');
+  const loadingDiv = document.getElementById('idxLoading');
+  const dataTable  = document.getElementById('idxDataTable');
+  const noResults  = document.getElementById('idxNoResults');
+
+  const userSessionData = <?!= includeUserData(); ?>;
+  const userName = userSessionData ? userSessionData.name.trim() : '';
+  const accessLvl = userSessionData ? (userSessionData.accessLevel || 'DOER') : 'DOER';
+  const isAdminUser = (accessLvl === 'ADMIN_FULL');
+  const canEditUser = (accessLvl === 'ADMIN_FULL' || accessLvl === 'TL');
+
+  tableBody.innerHTML = '';
+  loadingDiv.style.display = 'none';
+
+  if (data.length === 0) {
+    dataTable.style.display = 'none';
+    noResults.style.display  = 'block';
+    idxUpdateFooter(0, 0, 0);
+    idxRenderPagination(0);
+    return;
+  }
+
+  noResults.style.display = 'none';
+
+  const totalPages = Math.ceil(data.length / idxRowsPerPage);
+  if (idxCurrentPage > totalPages) idxCurrentPage = totalPages;
+  const start = (idxCurrentPage-1) * idxRowsPerPage;
+  const end   = Math.min(start + idxRowsPerPage, data.length);
+  const pageData = data.slice(start, end);
+
+  const avatarColors = ['chip-blue','chip-purple','chip-green','chip-gold'];
+  const colorMap = {};
+  let colorIdx = 0;
+  function getColor(name) {
+    if (!colorMap[name]) { colorMap[name] = avatarColors[colorIdx % avatarColors.length]; colorIdx++; }
+    return colorMap[name];
+  }
+
+    pageData.forEach((row, i) => {
+    const tr = document.createElement('tr');
+    const colC = (row[2]||'').trim().toLowerCase();
+    tr.classList.add(colC === 'md' ? 'row-md' : 'row-other');
+    tr.insertCell().textContent = start + i + 1;      // serial number
+
+    const status = (row[10]||'').toLowerCase().trim();
+    let statusBadge = '';
+    if (status === 'pending') {
+      statusBadge = '<span class="badge badge-pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Pending</span>';
+    } else if (status === 'shifted') {
+      statusBadge = '<span class="badge badge-shifted">Shifted</span>';
+    } else if (status === 'completed') {
+      statusBadge = '<span class="badge badge-completed">Completed</span>';
+    } else if (status === 'approval waiting') {
+      statusBadge = '<span class="badge badge-approval">Approval Waiting</span>';
+    } else {
+      statusBadge = `<span class="badge" style="background:var(--bg);color:var(--text-muted);">${row[10]||''}</span>`;
+    }
+
+    const assignedByPerson = (row[2]||'').trim();
+
+    row.slice(0, 23).forEach((cell, index) => {
+      const td = document.createElement('td');
+
+      if (index === 3 || index === 2) {
+        const name = cell || '';
+        const initial = name.charAt(0).toUpperCase();
+        const cls = getColor(name);
+        td.innerHTML = `<div class="user-chip"><div class="chip-avatar ${cls}">${initial}</div><span>${name}</span></div>`;
+      }
+      else if (index === 9) {
+        td.innerHTML = `<span class="rev-badge">${cell||0}</span>`;
+      }
+      else if (index === 10) {
+        td.innerHTML = statusBadge;
+      }
+      else if (index === 11 && cell) {
+        const div = document.createElement('div');
+        div.className = 'icon-btn';
+        div.title = 'View Remarks';
+        div.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+        const cnt = (idxParseRemarksToArray(cell)||[]).length;
+        if (cnt > 1) {
+          const b = document.createElement('span'); b.className='badge-count'; b.textContent=cnt;
+          div.appendChild(b);
+        }
+        div.onclick = () => idxShowRemarks(row[1], row[2], cell);
+        td.appendChild(div);
+        td.setAttribute('data-remarks', cell);
+      }
+      else if (index === 12 && cell) {
+        if (idxIsValidURL(cell)) {
+          td.innerHTML = `<a href="${cell}" target="_blank" rel="noopener noreferrer" class="icon-btn" data-tip="${idxGetFilenameFromURL(cell)}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="22"/>
+            </svg>
+          </a>`;
+        } else { td.textContent = cell; }
+      }
+      else if ((index === 13 || index === 14) && cell) {
+        const links = cell.split(',').map(u=>u.trim()).filter(idxIsValidURL);
+        if (links.length > 0) {
+          const cont = document.createElement('div');
+          cont.className='document-icons-container';
+          links.forEach(url => {
+            cont.innerHTML += `<a href="${url}" target="_blank" rel="noopener noreferrer" class="icon-btn" data-tip="${idxGetFilenameFromURL(url)}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </a>`;
+          });
+          td.appendChild(cont);
+        } else { td.textContent = cell; }
+      }
+      else if (index === 16) {
+        const v = (cell||'').toLowerCase();
+        td.innerHTML = v === 'yes'
+          ? '<span class="proof-yes">✓ Yes</span>'
+          : '<span class="proof-no">✗ No</span>';
+      }
+      else if (index === 17) {
+        const cont = document.createElement('div');
+        cont.className='md-remark-icons';
+
+        const viewBtn = document.createElement('div');
+        viewBtn.className='icon-btn'; viewBtn.title='View MD Remarks';
+        viewBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+        viewBtn.style.position='relative';
+        if (cell && cell.trim()) {
+          const cnt=(idxParseRemarksToArray(cell)||[]).length;
+          if (cnt>0) { const b=document.createElement('span'); b.className='badge-count'; b.textContent=cnt; viewBtn.appendChild(b); }
+        }
+        viewBtn.onclick = () => idxShowRemarks(row[1], row[2], cell||'');
+
+        const editBtn = document.createElement('div');
+        editBtn.className='icon-btn'; editBtn.title='Add MD Remark';
+        editBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+
+        if (userName === assignedByPerson || isAdminUser) {
+          editBtn.onclick = () => idxOpenAddRemarkModal(row[1], row[2], cell||'');
+          editBtn.title = 'Add MD Remark';
+        } else {
+          editBtn.style.opacity='0.4'; editBtn.style.cursor='not-allowed'; editBtn.title=`Only ${assignedByPerson} can add remarks`;
+        }
+
+        cont.appendChild(viewBtn); cont.appendChild(editBtn);
+        td.appendChild(cont); td.setAttribute('data-remarks', cell||'');
+      }
+      else if (index === 18) {
+        const cont = document.createElement('div');
+        cont.className='ea-remark-icons';
+
+        const viewBtn = document.createElement('div');
+        viewBtn.className='icon-btn'; viewBtn.title='View EA Remarks';
+        viewBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+        viewBtn.style.position='relative';
+        if (cell && cell.trim()) {
+          const cnt=(idxParseRemarksToArray(cell)||[]).length;
+          if (cnt>0) { const b=document.createElement('span'); b.className='badge-count'; b.textContent=cnt; viewBtn.appendChild(b); }
+        }
+        viewBtn.onclick = () => idxShowRemarks(row[1], row[2], cell||'');
+
+        const editBtn = document.createElement('div');
+        editBtn.className='icon-btn'; editBtn.title='Add EA Remark';
+        editBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+
+        if (userName === assignedByPerson || isAdminUser) {
+          editBtn.onclick = () => idxOpenAddEARemarkModal(row[1], row[2], cell||'');
+          editBtn.title = 'Add EA Remark';
+        } else {
+          editBtn.style.opacity='0.4'; editBtn.style.cursor='not-allowed'; editBtn.title=`Only ${assignedByPerson} can add EA remarks`;
+        }
+
+        cont.appendChild(viewBtn); cont.appendChild(editBtn);
+        td.appendChild(cont); td.setAttribute('data-remarks', cell||'');
+      }
+      else if (index === 20 && cell) {
+        const p = (cell||'').toLowerCase().trim();
+        let cls = '';
+        if (p==='critical') cls='priority-critical';
+        else if (p==='high') cls='priority-high';
+        else if (p==='medium') cls='priority-medium';
+        td.innerHTML = `<span class="${cls}">${cell}</span>`;
+      }
+     else if (index === 4 && cell) { // COLUMN 4 is TASK DESCRIPTION
+        const text = cell.toString();
+        if (text.length > 70) {
+          const shortText = text.substring(0, 70) + '...';
+          
+          const spanShort = document.createElement('span');
+          spanShort.textContent = shortText;
+          
+          const spanFull = document.createElement('span');
+          spanFull.textContent = text;
+          spanFull.style.display = 'none';
+          spanFull.style.whiteSpace = 'pre-wrap'; // Keeps paragraph formatting
+          
+          const toggleBtn = document.createElement('span');
+          toggleBtn.textContent = ' Read more';
+          toggleBtn.style.color = 'var(--navy)';
+          toggleBtn.style.cursor = 'pointer';
+          toggleBtn.style.fontWeight = '600';
+          toggleBtn.style.fontSize = '11px';
+          
+          toggleBtn.onclick = function() {
+            if (spanFull.style.display === 'none') {
+              spanFull.style.display = 'inline';
+              spanShort.style.display = 'none';
+              toggleBtn.textContent = ' Show less';
+            } else {
+              spanFull.style.display = 'none';
+              spanShort.style.display = 'inline';
+              toggleBtn.textContent = ' Read more';
+            }
+          };
+          
+          td.appendChild(spanShort);
+          td.appendChild(spanFull);
+          td.appendChild(document.createElement('br'));
+          td.appendChild(toggleBtn);
+        } else {
+          td.textContent = text;
+        }
+      }
+      else {
+        td.textContent = cell||'';
+      }
+
+      tr.appendChild(td);
+    });
+
+    // ===== ACTIONS COLUMN =====
+    const actionTd = document.createElement('td');
+
+    let reassignBtnHtml = '', reminderBtnHtml = '', approveBtnHtml = '', disapproveBtnHtml = '';
+
+    if ((isAdminUser || userName === assignedByPerson) && accessLvl !== 'ADMIN_VIEW') {
+      const taskStatus = (row[10] || '').toLowerCase().trim();
+      if (taskStatus === 'approval waiting') {
+        approveBtnHtml = `
+          <button class="icon-btn" title="Approve Task" onclick="idxApproveTask('${row[1]}')"
+            style="color:#059669; border-color:#6EE7B7; background:#D1FAE5; font-weight:bold;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>`;
+        disapproveBtnHtml = `
+          <button class="icon-btn" title="Disapprove Task" onclick="idxDisapproveTask('${row[1]}')"
+            style="color:#DC2626; border-color:#FECACA; background:#FEE2E2; font-weight:bold;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>`;
+      }
+
+      reassignBtnHtml = `
+        <button class="icon-btn" title="Reassign Task" onclick="idxOpenReassignModal('${row[1]}', '${row[3]}')"
+          style="color:#D97706; border-color:#FDE68A; background:#FFFBEB;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
+            <path d="M17 3l4 4-4 4"></path><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><path d="M7 21l-4-4 4-4"></path><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          </svg>
+        </button>`;
+
+      reminderBtnHtml = `
+        <button class="icon-btn" title="Send Reminder Mail" onclick="idxSendReminderPing(this, '${row[1]}')"
+          style="color:#059669; border-color:#A7F3D0; background:#ECFDF5;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+        </button>`;
+    }
+
+    actionTd.innerHTML = `
+      <div style="display:flex; gap:6px; position:relative; align-items:center;">
+        ${approveBtnHtml}${disapproveBtnHtml}
+        <button class="actions-btn" title="More actions" onclick="idxToggleActionMenu(event, this, '${row[1]}', '${row[3]}', '${row[4]}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>
+          </svg>
+        </button>
+      </div>`;
+
+    tr.appendChild(actionTd);
+    tableBody.appendChild(tr);
+  });
+
+  dataTable.style.display = 'table';
+  idxUpdateFooter(start+1, end, data.length);
+  idxRenderPagination(totalPages);
+}
+
+function idxApproveTask(taskId) {
+  // Removed confirmation prompt as per request for instant completion
+  const allBtns = document.querySelectorAll(`button[onclick="idxApproveTask('${taskId}')"]`);
+  allBtns.forEach(btn => { btn.disabled = true; btn.style.opacity = '0.5'; });
+
+  google.script.run
+    .withSuccessHandler(function(result) {
+      if (result && result.success) {
+        idxShowToast('✅ Task ' + taskId + ' approved and marked as Completed!', 'success');
+        // Update the row's Status in place instead of removing it
+        const row = idxOriginalData.find(r => r[1] === taskId);
+        if (row) row[10] = 'Completed';
+        idxApplyFilters();
+      } else {
+        idxShowToast('❌ Error: ' + (result ? result.message : 'Unknown error'), 'error');
+        allBtns.forEach(btn => { btn.disabled = false; btn.style.opacity = '1'; });
+      }
+    })
+    .withFailureHandler(function(err) {
+      idxShowToast('❌ Failed to approve: ' + err, 'error');
+      allBtns.forEach(btn => { btn.disabled = false; btn.style.opacity = '1'; });
+    })
+    .approveTask(taskId);
+}
+
+function idxDisapproveTask(taskId) {
+  const reason = prompt(`Please enter the reason for disapproving task ${taskId}:\n\n(This will send the task back to Pending status)`);
+  if (reason === null) return;
+  if (!reason.trim()) { idxShowToast('❌ Please provide a reason for disapproval', 'error'); return; }
+
+  const allBtns = document.querySelectorAll(`button[onclick="idxDisapproveTask('${taskId}')"]`);
+  allBtns.forEach(btn => { btn.disabled = true; btn.style.opacity = '0.5'; });
+
+  google.script.run
+    .withSuccessHandler(function(result) {
+      if (result && result.success) {
+        idxShowToast('🔄 Task ' + taskId + ' disapproved and sent back to Pending!', 'error');
+        const row = idxOriginalData.find(r => r[1] === taskId);
+        if (row) row[10] = 'Pending';
+        idxApplyFilters();
+      } else {
+        idxShowToast('❌ Error: ' + (result ? result.message : 'Unknown error'), 'error');
+        allBtns.forEach(btn => { btn.disabled = false; btn.style.opacity = '1'; });
+      }
+    })
+    .withFailureHandler(function(err) {
+      idxShowToast('❌ Failed to disapprove: ' + err, 'error');
+      allBtns.forEach(btn => { btn.disabled = false; btn.style.opacity = '1'; });
+    })
+    .disapproveTask(taskId, reason);
+}
+
+function idxShowToast(message, type) {
+  const existing = document.getElementById('idxToastNotif');
+  if (existing) existing.remove();
+  const toast = document.createElement('div');
+  toast.id = 'idxToastNotif';
+  toast.style.cssText = `position:fixed;bottom:30px;right:30px;padding:14px 24px;border-radius:10px;font-size:14px;font-weight:600;color:white;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.2);background:${type === 'success' ? '#059669' : '#DC2626'};font-family:'Inter',sans-serif;max-width:400px;`;
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  toast.animate([{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 300, fill: 'forwards' });
+  setTimeout(() => {
+    if (toast && toast.parentNode) {
+      toast.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(20px)' }], { duration: 300, fill: 'forwards' }).onfinish = () => toast.remove();
+    }
+  }, 3500);
+}
+
+function idxUpdateFooter(from, to, total) {
+  const el = document.getElementById('idxTableFooterInfo');
+  if (total === 0) el.textContent = 'No tasks found';
+  else el.textContent = `Showing ${from} to ${to} of ${total} tasks`;
+}
+
+function idxRenderPagination(totalPages) {
+  const el = document.getElementById('idxPagination');
+  el.innerHTML = '';
+  if (totalPages <= 1) return;
+
+  const first = document.createElement('button'); first.className='page-btn'; first.innerHTML='«'; first.onclick=()=>{idxCurrentPage=1;idxRenderPage();};
+  el.appendChild(first);
+  const prev = document.createElement('button'); prev.className='page-btn'; prev.innerHTML='‹'; prev.onclick=()=>{if(idxCurrentPage>1){idxCurrentPage--;idxRenderPage();}};
+  el.appendChild(prev);
+
+  const range = 2;
+  for (let i=1; i<=totalPages; i++) {
+    if (i===1 || i===totalPages || (i>=idxCurrentPage-range && i<=idxCurrentPage+range)) {
+      const btn = document.createElement('button');
+      btn.className = 'page-btn' + (i===idxCurrentPage?' active':'');
+      btn.textContent = i;
+      btn.onclick = (p => ()=>{ idxCurrentPage=p; idxRenderPage(); })(i);
+      el.appendChild(btn);
+    } else if (i===idxCurrentPage-range-1 || i===idxCurrentPage+range+1) {
+      const dots = document.createElement('span');
+      dots.textContent='…'; dots.style.cssText='padding:0 4px;color:var(--text-muted);font-size:13px;';
+      el.appendChild(dots);
+    }
+  }
+
+  const next = document.createElement('button'); next.className='page-btn'; next.innerHTML='›'; next.onclick=()=>{if(idxCurrentPage<totalPages){idxCurrentPage++;idxRenderPage();}};
+  el.appendChild(next);
+  const last = document.createElement('button'); last.className='page-btn'; last.innerHTML='»'; last.onclick=()=>{idxCurrentPage=totalPages;idxRenderPage();};
+  el.appendChild(last);
+}
+
+function idxShowRemarks(taskId, assignee, remarks) {
+  const modal = document.getElementById('idxRemarksModal');
+  document.getElementById('idxRemarkTaskId').textContent  = taskId;
+  document.getElementById('idxRemarkAssignee').textContent = assignee;
+  const tl = document.getElementById('idxRemarksTimeline');
+  tl.innerHTML = '';
+  const list = idxParseRemarksToArray(remarks);
+  if (!list.length) {
+    tl.innerHTML = '<div style="color:var(--text-muted);font-size:13px;">No remarks available.</div>';
+  } else {
+    list.forEach(r => {
+      const item = document.createElement('div');
+      item.className = 'remark-item';
+      if (r.text.includes('Shifted')) item.classList.add('shifted-remark');
+      else if (r.text.includes('mark') || r.text.includes('remark')) item.classList.add('mark-remark');
+      item.innerHTML = `<span class="remark-date">${r.date}</span><span class="remark-text">${r.text}</span>`;
+      tl.appendChild(item);
+    });
+  }
+  idxShowModal_(modal);
+}
+
+/* Opens a popup reliably: moves it to <body> (outside any zoomed / scrolled tab box) and forces it visible on top */
+function idxShowModal_(modal) {
+  if (!modal) return;
+  if (modal.parentNode !== document.body) document.body.appendChild(modal);
+  modal.style.setProperty('display', 'block', 'important');
+  modal.style.setProperty('z-index', '10000', 'important');
+}
+
+function idxParseRemarksToArray(remarks) {
+  if (!remarks || typeof remarks !== 'string' || !remarks.trim()) return [];
+  let lines = remarks.split(/\n/).filter(l=>l.trim());
+  if (lines.length===1 && (remarks.match(/\d+\/\d+\/\d+/g)||[]).length>1) {
+    lines = remarks.split(/(?=\d{1,2}\/\d{1,2}\/\d{4})/).filter(l=>l.trim());
+  }
+  return lines.map(r => {
+    const m = r.match(/(\d{1,2}\/\d{1,2}\/\d{4}(?:,?\s+\d{1,2}[:.]\d{2}(?:[:.]\d{2})?\s*(?:AM|PM)?)?)\s*-\s*(.*)/i);
+    if (m && m.length>2) return { date: m[1].trim(), text: m[2].trim() };
+    return { date:'', text: r.trim() };
+  });
+}
+
+function idxOpenAddRemarkModal(taskId, assignee, currentRemarks) {
+  let modal = document.getElementById('idxAddRemarkModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'idxAddRemarkModal'; modal.className = 'idx-scope modal';
+    modal.innerHTML = `
+      <div class="modal-content">
+        <div class="modal-header"><h2>Add EA Remark</h2><button class="modal-close" id="idxCloseAddRemarkModal">&times;</button></div>
+        <div class="modal-body">
+          <div class="task-info-bar">
+            <div class="task-info-item">Task ID: <strong id="idxAddRemarkTaskId"></strong></div>
+            <div class="task-info-item">Assignee: <strong id="idxAddRemarkAssignee"></strong></div>
+          </div>
+          <div class="form-group">
+            <label for="idxTaskStatus">Update Status:</label>
+            <select id="idxTaskStatus">
+              <option value="">No Change</option>
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="idxRemarkText">New Remark:</label>
+            <textarea id="idxRemarkText" required placeholder="Enter your remark here..."></textarea>
+          </div>
+          <div class="form-group"><label>Current Remarks:</label><div id="idxCurrentRemarksContainer" style="max-height:180px;overflow-y:auto;padding:10px;background:var(--bg);border-radius:8px;font-size:13px;"></div></div>
+          <div id="idxRemarkSuccessMessage" class="alert alert-success">Remark added successfully!</div>
+          <div id="idxRemarkErrorMessage" class="alert alert-error">Error adding remark. Please try again.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-modal-cancel" id="idxCancelAddRemarkBtn">Cancel</button>
+          <button type="button" class="btn-modal-submit" id="idxSubmitRemarkBtn">Submit Remark</button>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+    document.getElementById('idxCloseAddRemarkModal').onclick = () => modal.style.display='none';
+    document.getElementById('idxCancelAddRemarkBtn').onclick  = () => modal.style.display='none';
+    window.addEventListener('click', e => { if (e.target===modal) modal.style.display='none'; });
+    document.getElementById('idxSubmitRemarkBtn').onclick = () => idxSubmitRemark();
+  }
+  document.getElementById('idxAddRemarkTaskId').textContent  = taskId;
+  document.getElementById('idxAddRemarkAssignee').textContent = assignee;
+  document.getElementById('idxRemarkText').value = '';
+  document.getElementById('idxTaskStatus').value = '';
+  document.getElementById('idxRemarkSuccessMessage').style.display = 'none';
+  document.getElementById('idxRemarkErrorMessage').style.display   = 'none';
+  const c = document.getElementById('idxCurrentRemarksContainer');
+  c.innerHTML = '';
+  const list = idxParseRemarksToArray(currentRemarks);
+  if (list.length) {
+    list.forEach(r => { c.innerHTML += `<div style="margin-bottom:8px;"><span style="font-size:11px;color:var(--text-muted);">${r.date}</span><div style="background:var(--white);border-radius:6px;padding:8px;margin-top:3px;font-size:12.5px;">${r.text}</div></div>`; });
+  } else { c.textContent = 'No previous remarks.'; }
+  idxShowModal_(modal);
+}
+
+function idxSubmitRemark() {
+  const taskId    = document.getElementById('idxAddRemarkTaskId').textContent;
+  const remarkText = document.getElementById('idxRemarkText').value.trim();
+  const statusVal  = document.getElementById('idxTaskStatus').value;
+  const successEl  = document.getElementById('idxRemarkSuccessMessage');
+  const errorEl    = document.getElementById('idxRemarkErrorMessage');
+  if (!remarkText) { errorEl.textContent='Please enter a remark.'; errorEl.style.display='block'; return; }
+  const now = new Date();
+  const fmt = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  let formattedRemark = `${fmt} - ${remarkText}`;
+  if (statusVal) formattedRemark += ` [Status updated to: ${statusVal}]`;
+  const submitBtn = document.getElementById('idxSubmitRemarkBtn');
+  submitBtn.textContent = 'Submitting...'; submitBtn.disabled = true;
+  google.script.run
+    .withSuccessHandler(() => {
+      successEl.style.display = 'block'; errorEl.style.display = 'none';
+      submitBtn.textContent = 'Submit Remark'; submitBtn.disabled = false;
+      setTimeout(() => {
+        document.getElementById('idxAddRemarkModal').style.display = 'none';
+        google.script.run.withSuccessHandler(idxInitializeData).withFailureHandler(idxShowError).getData();
+      }, 1500);
+    })
+    .withFailureHandler(err => {
+      errorEl.textContent = 'Error: '+err; errorEl.style.display='block';
+      submitBtn.textContent='Submit Remark'; submitBtn.disabled=false;
+    })
+    .addMDRemarkWithStatus(taskId, formattedRemark, statusVal);
+}
+
+function idxOpenAddEARemarkModal(taskId, assignee, currentRemarks) {
+  let modal = document.getElementById('idxAddEARemarkModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'idxAddEARemarkModal'; modal.className = 'idx-scope modal';
+    modal.innerHTML = `
+      <div class="modal-content">
+        <div class="modal-header"><h2>Add EA Remark</h2><button class="modal-close" id="idxCloseAddEARemarkModal">&times;</button></div>
+        <div class="modal-body">
+          <div class="task-info-bar">
+            <div class="task-info-item">Task ID: <strong id="idxAddEARemarkTaskId"></strong></div>
+            <div class="task-info-item">Assignee: <strong id="idxAddEARemarkAssignee"></strong></div>
+          </div>
+          <div class="form-group">
+            <label for="idxEaRemarkText">New Remark:</label>
+            <textarea id="idxEaRemarkText" required placeholder="Enter your remark here..."></textarea>
+          </div>
+          <div class="form-group"><label>Current Remarks:</label><div id="idxCurrentEARemarksContainer" style="max-height:180px;overflow-y:auto;padding:10px;background:var(--bg);border-radius:8px;font-size:13px;"></div></div>
+          <div id="idxEaRemarkSuccessMessage" class="alert alert-success">Remark added successfully!</div>
+          <div id="idxEaRemarkErrorMessage" class="alert alert-error">Error adding remark.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-modal-cancel" id="idxCancelAddEARemarkBtn">Cancel</button>
+          <button type="button" class="btn-modal-submit" id="idxSubmitEARemarkBtn">Submit Remark</button>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+    document.getElementById('idxCloseAddEARemarkModal').onclick = () => modal.style.display='none';
+    document.getElementById('idxCancelAddEARemarkBtn').onclick  = () => modal.style.display='none';
+    window.addEventListener('click', e => { if (e.target===modal) modal.style.display='none'; });
+    document.getElementById('idxSubmitEARemarkBtn').onclick = () => idxSubmitEARemark();
+  }
+  document.getElementById('idxAddEARemarkTaskId').textContent  = taskId;
+  document.getElementById('idxAddEARemarkAssignee').textContent = assignee;
+  document.getElementById('idxEaRemarkText').value = '';
+  document.getElementById('idxEaRemarkSuccessMessage').style.display = 'none';
+  document.getElementById('idxEaRemarkErrorMessage').style.display   = 'none';
+  const c = document.getElementById('idxCurrentEARemarksContainer');
+  c.innerHTML = '';
+  const list = idxParseRemarksToArray(currentRemarks);
+  if (list.length) {
+    list.forEach(r => { c.innerHTML += `<div style="margin-bottom:8px;"><span style="font-size:11px;color:var(--text-muted);">${r.date}</span><div style="background:var(--white);border-radius:6px;padding:8px;margin-top:3px;font-size:12.5px;">${r.text}</div></div>`; });
+  } else { c.textContent = 'No previous remarks.'; }
+  idxShowModal_(modal);
+}
+
+function idxSubmitEARemark() {
+  const taskId    = document.getElementById('idxAddEARemarkTaskId').textContent;
+  const remarkText = document.getElementById('idxEaRemarkText').value.trim();
+  const successEl  = document.getElementById('idxEaRemarkSuccessMessage');
+  const errorEl    = document.getElementById('idxEaRemarkErrorMessage');
+  if (!remarkText) { errorEl.textContent='Please enter a remark.'; errorEl.style.display='block'; return; }
+  const now = new Date();
+  const fmt = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const formattedRemark = `${fmt} - ${remarkText}`;
+  const submitBtn = document.getElementById('idxSubmitEARemarkBtn');
+  submitBtn.textContent = 'Submitting...'; submitBtn.disabled = true;
+  google.script.run
+    .withSuccessHandler(() => {
+      successEl.style.display = 'block'; errorEl.style.display = 'none';
+      submitBtn.textContent = 'Submit Remark'; submitBtn.disabled = false;
+      setTimeout(() => {
+        document.getElementById('idxAddEARemarkModal').style.display = 'none';
+        google.script.run.withSuccessHandler(idxInitializeData).withFailureHandler(idxShowError).getData();
+      }, 1500);
+    })
+    .withFailureHandler(err => {
+      errorEl.textContent = 'Error: '+err; errorEl.style.display='block';
+      submitBtn.textContent='Submit Remark'; submitBtn.disabled=false;
+    })
+    .addEARemark(taskId, formattedRemark);
+}
+
+function idxExportToCSV() {
+  const data = idxCurrentFilteredData.length > 0 ? idxCurrentFilteredData : idxOriginalData;
+  if (!data.length) { alert('No data to export'); return; }
+  const headers = ['Timestamp','Task Id','Assign By','Assign To','Task','Due Date','Revisions','Status','Reason','Voice Note','Document','Proof of Completion','Email Id','Proof Required','EA Remark','MD Remark','Follow Up Count','Priority'];
+  let csv = headers.join(',') + '\n';
+  data.forEach(row => {
+    const visible = row.filter((_,i) => ![5,6,7,15].includes(i));
+    const escaped = visible.map(cell => {
+      let v = (cell||'').toString();
+      if (v.includes(',') || v.includes('"') || v.includes('\n')) v = '"' + v.replace(/"/g,'""') + '"';
+      return v;
+    });
+    csv += escaped.join(',') + '\n';
+  });
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const link = document.createElement('a');
+  const url  = URL.createObjectURL(blob);
+  link.href  = url;
+  const d = new Date().toISOString().split('T')[0];
+  link.download = `delegation_${d}${(idxCurrentFilters.name||idxCurrentFilters.status)?'_filtered':''}.csv`;
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+let idxAllDoerNames = [];
+let idxSelectedDoers = [];
+
+function idxPopulateDoerNames() {
+  const userSessionData = <?!= includeUserData(); ?>;
+  const name = userSessionData ? userSessionData.name.trim() : 'Admin';
+  const byeInput = document.getElementById('idxAssignedBy');
+  if (byeInput) byeInput.value = name;
+
+  google.script.run
+    .withSuccessHandler(function(names) {
+      idxAllDoerNames = (names || []).slice().sort();
+      const select = document.getElementById('idxDoerName');
+      if (select) {
+        select.innerHTML = '<option value="">Select a doer...</option>';
+        idxAllDoerNames.forEach(n => {
+          select.innerHTML += `<option value="${n}">${n}</option>`;
+        });
+      }
+    })
+    .withFailureHandler(err => console.error('Error loading doer names:', err))
+    .getDoerNames();
+}
+
+
+function idxBuildDoerMultiSelectList() {
+  const list = document.getElementById('idxDoerMultiSelectList');
+  if (!list) return;
+  list.innerHTML = '';
+
+  // Search row — sticky so it stays visible while scrolling the list.
+  const searchRow = document.createElement('div');
+  searchRow.className = 'idx-multiselect-search';
+  searchRow.innerHTML = '<input type="text" id="idxDoerSearchInput" placeholder="Search doers..." autocomplete="off">';
+  list.appendChild(searchRow);
+
+  const selectAllRow = document.createElement('div');
+  selectAllRow.className = 'idx-multiselect-item select-all';
+  selectAllRow.innerHTML = '<input type="checkbox" id="idxDoerSelectAllCb"><span>Select All</span>';
+  list.appendChild(selectAllRow);
+
+  idxAllDoerNames.forEach(n => {
+    const row = document.createElement('div');
+    row.className = 'idx-multiselect-item';
+    row.innerHTML = `<input type="checkbox" class="idx-doer-cb" value="${n}"><span>${n}</span>`;
+    list.appendChild(row);
+  });
+
+  const emptyRow = document.createElement('div');
+  emptyRow.className = 'idx-multiselect-empty';
+  emptyRow.id = 'idxDoerNoMatch';
+  emptyRow.textContent = 'No doers match that search.';
+  emptyRow.style.display = 'none';
+  list.appendChild(emptyRow);
+
+  list.querySelectorAll('.idx-doer-cb').forEach(cb => cb.addEventListener('change', idxUpdateDoerSelection));
+
+  // Select All only ticks VISIBLE rows — otherwise a filtered search would
+  // silently select doers the user can't see, which is how you accidentally
+  // assign a task to the whole company.
+  document.getElementById('idxDoerSelectAllCb').addEventListener('change', function() {
+    const checked = this.checked;
+    list.querySelectorAll('.idx-doer-cb').forEach(cb => {
+      if (cb.closest('.idx-multiselect-item').style.display !== 'none') cb.checked = checked;
+    });
+    idxUpdateDoerSelection();
+  });
+
+  // Filtering only hides rows; it never unchecks anything, so a selection
+  // survives searching for and adding a second name.
+  const searchInput = document.getElementById('idxDoerSearchInput');
+  searchInput.addEventListener('input', function() {
+    const q = this.value.trim().toLowerCase();
+    let visible = 0;
+    list.querySelectorAll('.idx-doer-cb').forEach(cb => {
+      const row = cb.closest('.idx-multiselect-item');
+      const match = cb.value.toLowerCase().includes(q);
+      row.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    document.getElementById('idxDoerNoMatch').style.display = visible ? 'none' : 'block';
+    idxUpdateDoerSelection();
+  });
+  // Typing in the search box must not bubble up and re-toggle the dropdown.
+  searchInput.addEventListener('click', e => e.stopPropagation());
+}
+
+function idxUpdateDoerSelection() {
+  const list = document.getElementById('idxDoerMultiSelectList');
+  if (!list) return;
+
+  idxSelectedDoers = Array.from(list.querySelectorAll('.idx-doer-cb:checked')).map(cb => cb.value);
+
+  // Select All ka state sirf VISIBLE rows ke hisaab se — warna search ke waqt
+  // hidden rows isko galat toggle kar dete hain.
+  const allCb = document.getElementById('idxDoerSelectAllCb');
+  if (allCb) {
+    const visibleCbs = Array.from(list.querySelectorAll('.idx-doer-cb'))
+      .filter(cb => { const r = cb.closest('.idx-multiselect-item'); return r && r.style.display !== 'none'; });
+    const visibleChecked = visibleCbs.filter(cb => cb.checked);
+    allCb.checked = visibleCbs.length > 0 && visibleChecked.length === visibleCbs.length;
+  }
+
+  const inputBox = document.getElementById('idxDoerMultiSelectInput');
+  if (!inputBox) return;
+  if (idxSelectedDoers.length === 0) inputBox.innerHTML = '<span class="ms-placeholder">Select doer(s)...</span>';
+  else if (idxSelectedDoers.length <= 2) inputBox.innerHTML = idxSelectedDoers.map(n => `<span class="ms-chip">${n}</span>`).join('');
+  else inputBox.innerHTML = `<span class="ms-chip">${idxSelectedDoers.length} doers selected</span>`;
+}
+
+function idxResetDoerMultiSelect() {
+  idxSelectedDoers = [];
+
+  const list = document.getElementById('idxDoerMultiSelectList');
+  if (list) {
+    list.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+
+    // Un-hide any rows the previous search had filtered out, so the next time
+    // the modal opens the full doer list is visible again.
+    list.querySelectorAll('.idx-multiselect-item').forEach(row => { row.style.display = ''; });
+
+    const noMatch = document.getElementById('idxDoerNoMatch');
+    if (noMatch) noMatch.style.display = 'none';
+
+    list.classList.remove('show');
+  }
+
+  const search = document.getElementById('idxDoerSearchInput');
+  if (search) search.value = '';
+
+  const inputBox = document.getElementById('idxDoerMultiSelectInput');
+  if (inputBox) inputBox.innerHTML = '<span class="ms-placeholder">Select doer(s)...</span>';
+}
+
+function idxSetupModal() {
+  const modal      = document.getElementById('idxTaskModal');
+  const openBtn    = document.getElementById('idxOpenModalBtn');
+  const closeBtn   = document.getElementById('idxCloseTaskModal');
+  const cancelBtn  = document.getElementById('idxCancelBtn');
+  const taskForm   = document.getElementById('idxTaskForm');
+  const successMsg = document.getElementById('idxSuccessMessage');
+  const errorMsg   = document.getElementById('idxErrorMessage');
+  const fileInput  = document.getElementById('idxFileAttachment');
+  const fileInfo   = document.getElementById('idxFileInfo');
+
+  const dueDateEl = document.getElementById('idxDueDate');
+  if (dueDateEl) idxSetDueMin_();
+
+  let selectedFiles = [];
+
+  openBtn.onclick  = () => {
+    // Belt-and-suspenders: force the overlay styling inline so the modal always
+    // renders as a proper centered dark-backdrop overlay regardless of any CSS
+    // class-matching state, instead of relying solely on toggling `display`.
+    modal.style.cssText = 'display:block !important; position:fixed; inset:0; z-index:1050; background:rgba(0,0,0,0.45); overflow-y:auto;';
+    successMsg.style.display = 'none';
+    errorMsg.style.display   = 'none';
+    idxResetRec();
+     idxResetDoerMultiSelect();
+    selectedFiles     = [];
+    fileInfo.innerHTML = '';
+
+    const userSessionData = <?!= includeUserData(); ?>;
+    const assignedByInput = document.getElementById('idxAssignedBy');
+    if (assignedByInput && userSessionData) assignedByInput.value = userSessionData.name.trim();
+  };
+  closeBtn.onclick = () => { modal.style.cssText = 'display:none;'; idxResetRec(); };
+  cancelBtn.onclick = () => { modal.style.cssText = 'display:none;'; idxResetRec(); };
+  window.addEventListener('click', e => {
+    if (e.target === modal) { modal.style.cssText = 'display:none;'; idxResetRec(); }
+  });
+
+  fileInput.onchange = () => {
+    fileInfo.innerHTML = '';
+    selectedFiles = Array.from(fileInput.files).map(f => ({ file: f, name: f.name, size: f.size, type: f.type }));
+    if (selectedFiles.length > 0) {
+      const ul = document.createElement('ul');
+      ul.className = 'file-list';
+      selectedFiles.forEach((fo, i) => {
+        const li = document.createElement('li');
+        li.className = 'file-item';
+        li.innerHTML = `<span>${fo.name} (${idxFmtSize(fo.size)})</span>`;
+        const rm = document.createElement('button');
+        rm.type = 'button'; rm.className = 'remove-file-btn'; rm.textContent = '×';
+        rm.onclick = () => { selectedFiles.splice(i, 1); li.remove(); if (!selectedFiles.length) fileInput.value = ''; };
+        li.appendChild(rm);
+        ul.appendChild(li);
+      });
+      fileInfo.appendChild(ul);
+    }
+  };
+
+  function idxFmtSize(b) {
+    if (b < 1024) return b + ' B';
+    if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+    return (b / 1048576).toFixed(1) + ' MB';
+  }
+
+  function onTaskSuccess(result) {
+    successMsg.style.display = 'block';
+    errorMsg.style.display   = 'none';
+    const submitBtn = document.querySelector('button[form="idxTaskForm"]');
+    submitBtn.textContent = 'Assign Task';
+    submitBtn.disabled    = false;
+    taskForm.reset();
+    idxResetRec();
+     idxResetDoerMultiSelect();
+    fileInfo.innerHTML = '';
+    selectedFiles = [];
+    setTimeout(() => {
+      modal.style.cssText = 'display:none;';
+      google.script.run.withSuccessHandler(idxInitializeData).withFailureHandler(idxShowError).getData();
+    }, 1000);
+  }
+
+  function onTaskError(err) {
+    const submitBtn = document.querySelector('button[form="idxTaskForm"]');
+    errorMsg.textContent     = 'Error: ' + (err.message || err);
+    errorMsg.style.display   = 'block';
+    successMsg.style.display = 'none';
+    submitBtn.textContent = 'Assign Task';
+    submitBtn.disabled    = false;
+  }
+
+  function processFormBg(td) {
+    if (idxVoiceNoteData) td.voiceNote = { data: idxVoiceNoteData.data, type: idxVoiceNoteData.type, name: idxVoiceNoteData.name };
+    processFilesBg(td);
+  }
+  function processFilesBg(td) {
+    if (!selectedFiles.length) { submitBg(td); return; }
+    let done = 0;
+    selectedFiles.forEach(fo => {
+      const r = new FileReader();
+      r.readAsDataURL(fo.file);
+      r.onloadend = () => {
+        td.attachments.push({ data: r.result.split(',')[1], type: fo.type, name: fo.name });
+        done++;
+        if (done === selectedFiles.length) submitBg(td);
+      };
+      r.onerror = () => { done++; if (done === selectedFiles.length) submitBg(td); };
+    });
+  }
+
+    taskForm.onsubmit = e => {
+    e.preventDefault();
+    const byWho  = document.getElementById('idxAssignedBy').value;
+    const desc   = document.getElementById('idxTaskDescription').value;
+    const due    = document.getElementById('idxDueDate').value;
+    const pri    = document.getElementById('idxPriority').value;
+    const evid   = document.getElementById('idxEvidenceRequired').value;
+
+    // Each non-blank line is a separate task. A single-line entry behaves
+    // exactly as before, so this is backwards-compatible.
+    const tasks = [desc.trim()].filter(Boolean);      // Enter = new line in the same task
+
+    const selectedDoer = document.getElementById('idxDoerName').value;
+
+    if (!selectedDoer || !byWho || !tasks.length || !pri || !evid || !due) {
+      errorMsg.textContent = !selectedDoer
+        ? 'Please select a doer'
+        : (!tasks.length ? 'Please enter at least one task'
+        : (!due ? 'Please select a due date' : 'Please fill in all required fields'));
+      errorMsg.style.display = 'block';
+      return;
+    }
+
+    const total = tasks.length;
+    if (total > 1 && !confirm('This will create ' + total + ' task(s) for ' + selectedDoer + '.\n\nContinue?')) {
+      return;
+    }
+
+    const submitBtn = document.querySelector('button[form="idxTaskForm"]');
+    submitBtn.textContent = 'Assigning...';
+    submitBtn.disabled    = true;
+
+    const baseTaskData = {
+      taskDescriptions: tasks, dueDate: due ? idxFormatDate(due) : '',
+      priority: pri, evidenceRequired: evid, assignedBy: byWho, attachments: []
+    };
+
+    processFormBg(baseTaskData);
+  };
+
+  function submitBg(td) {
+      const hasFiles = (td.attachments && td.attachments.length) || td.voiceNote;
+    if (hasFiles && !td._filesUploaded) {
+      const submitBtn0 = document.querySelector('button[form="idxTaskForm"]');
+      if (submitBtn0) submitBtn0.textContent = 'Uploading files...';
+      google.script.run
+        .withSuccessHandler(res => {
+          if (res && res.success) {
+            td.preUploadedFileUrls = res.fileUrls;
+            td.preUploadedVoiceUrl = res.voiceUrl;
+            td.attachments = [];
+            td.voiceNote = null;
+          }
+          td._filesUploaded = true;
+          submitBg(td);
+        })
+        .withFailureHandler(err => { td._filesUploaded = true; submitBg(td); })
+        .preUploadTaskFiles(td.attachments || [], td.voiceNote || null);
+      return;
+    }
+
+   const queue = [];
+    td.taskDescriptions.forEach(taskText => {
+      queue.push({ task: taskText, doer: document.getElementById('idxDoerName').value });
+    });
+
+    const total = queue.length;
+    let i = 0, ok = 0;
+    let lastResult = null;
+    const failures = [];
+    const submitBtn = document.querySelector('button[form="idxTaskForm"]');
+
+    function assignNext() {
+      if (i >= total) {
+        if (failures.length) {
+          onTaskError(ok + ' of ' + total + ' created. Failed: ' + failures.join('; '));
+        } else {
+          onTaskSuccess(lastResult || { success: true });
+        }
+        return;
+      }
+
+      if (submitBtn) submitBtn.textContent = 'Assigning ' + (i + 1) + ' of ' + total + '...';
+
+      const item = queue[i];
+      const rowData = Object.assign({}, td, {
+        doerName: item.doer,
+        taskDescription: item.task
+      });
+      delete rowData.taskDescriptions;   // server expects taskDescription only
+
+      google.script.run
+        .withSuccessHandler(r => {
+          if (r && r.success) { lastResult = r; ok++; }
+          else failures.push(item.doer + ' / "' + item.task.slice(0, 30) + '"');
+          i++; assignNext();
+        })
+        .withFailureHandler(err => {
+          failures.push(item.doer + ' / "' + item.task.slice(0, 30) + '" (' + err + ')');
+          i++; assignNext();
+        })
+        .assignTaskWithAttachments(rowData);
+    }
+
+    assignNext();
+  }
+}
+
+function idxSendReminderPing(btn, taskId) {
+  btn.disabled = true;
+  btn.style.opacity = '0.5';
+  google.script.run
+    .withSuccessHandler(() => {
+      btn.style.background = '#D1FAE5';
+      btn.style.color = '#059669';
+      btn.title = 'Reminder sent!';
+      setTimeout(() => { btn.disabled = false; btn.style.opacity = '1'; btn.style.background = '#ECFDF5'; }, 3000);
+    })
+    .withFailureHandler(err => { btn.disabled = false; btn.style.opacity = '1'; alert('Failed to send reminder: ' + err); })
+    .sendTaskReminderEmail(taskId);
+}
+
+function idxFormatDate(ds) {
+  if (!ds) return '';
+  try {
+    const d = new Date(ds);
+    if (isNaN(d.getTime())) return '';
+    return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
+  } catch(e) { return ''; }
+}
+
+function idxShowError(error) {
+  const el = document.getElementById('idxLoading');
+  el.innerHTML = 'Error loading data: ' + error;
+  el.style.color = '#DC2626';
+}
+
+function idxIsValidURL(str) { try { new URL(str); return true; } catch(e) { return false; } }
+
+function idxGetFilenameFromURL(url) {
+  try {
+    const u = new URL(url);
+    if (url.includes('drive.google.com')) return 'Google Drive File';
+    const p = u.pathname.split('/');
+    return p[p.length-1] || 'File';
+  } catch(e) { return 'File'; }
+}
+
+function idxOpenReassignModal(taskId, currentDoer) {
+  document.getElementById('idxReassignTaskId').textContent = taskId;
+  document.getElementById('idxCurrentDoerName').textContent = currentDoer;
+  document.getElementById('idxReassignSuccess').style.display = 'none';
+  document.getElementById('idxReassignError').style.display = 'none';
+
+  const sel = document.getElementById('idxNewAssignee');
+  sel.innerHTML = '<option value="">Select a new doer...</option>';
+const doers = idxAllDoerNames.filter(v => v && v !== currentDoer);
+  doers.forEach(d => { sel.innerHTML += `<option value="${d}">${d}</option>`; });
+
+  document.getElementById('idxReassignModal').style.display = 'block';
+}
+
+function idxSubmitReassignHandler_() {
+  const taskId = document.getElementById('idxReassignTaskId').textContent;
+  const newDoer = document.getElementById('idxNewAssignee').value;
+  const submitBtn = document.getElementById('idxSubmitReassignBtn');
+  if(!newDoer) {
+     const errEl = document.getElementById('idxReassignError');
+     errEl.textContent = "Please select a new doer.";
+     errEl.style.display = 'block';
+     return;
+  }
+
+  submitBtn.textContent = "Reassigning...";
+  submitBtn.disabled = true;
+  const userSessionData = <?!= includeUserData(); ?>;
+  const adminName = userSessionData ? userSessionData.name : 'Admin';
+
+  google.script.run
+    .withSuccessHandler(res => {
+       if(res.success) {
+         document.getElementById('idxReassignSuccess').style.display = 'block';
+         document.getElementById('idxReassignError').style.display = 'none';
+         setTimeout(() => {
+           document.getElementById('idxReassignModal').style.display = 'none';
+           document.getElementById('idxSubmitReassignBtn').textContent = "Reassign";
+           document.getElementById('idxSubmitReassignBtn').disabled = false;
+           const row = idxOriginalData.find(r => r[1] === taskId);
+           if (row) row[3] = newDoer;
+           idxApplyFilters();
+         }, 1500);
+       } else {
+         document.getElementById('idxReassignError').textContent = res.message;
+         document.getElementById('idxReassignError').style.display = 'block';
+         document.getElementById('idxSubmitReassignBtn').textContent = "Reassign";
+         document.getElementById('idxSubmitReassignBtn').disabled = false;
+       }
+    })
+    .withFailureHandler(err => {
+         document.getElementById('idxReassignError').textContent = "Error: " + err;
+         document.getElementById('idxReassignError').style.display = 'block';
+         document.getElementById('idxSubmitReassignBtn').textContent = "Reassign";
+         document.getElementById('idxSubmitReassignBtn').disabled = false;
+    })
+    .reassignTask(taskId, newDoer, adminName);
+}
+
+let idxCurrentOpenMenu = null;
+
+function idxToggleActionMenu(event, btn, taskId, doerName, taskName) {
+  event.stopPropagation();
+
+  if (idxCurrentOpenMenu) {
+    const wasSame = idxCurrentOpenMenu.launcher === btn;
+    idxCloseActionMenu_();
+    if (wasSame) return;
+  }
+
+  const menu = document.createElement('div');
+  menu.className = 'idx-action-menu';
+  menu.launcher = btn;
+  menu.innerHTML = `
+    <div class="idx-action-menu-item" data-act="view">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> View Details
+    </div>
+    <div class="idx-action-menu-item delete" data-act="delete">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Delete Task
+    </div>`;
+  /* click handlers (no inline JS, so quotes / new lines in remarks cannot break them) */
+  const remarksCell = btn.closest('tr').querySelector('[data-remarks]');
+  const remarks = remarksCell ? remarksCell.getAttribute('data-remarks') : '';
+  menu.querySelector('[data-act="view"]').onclick = (e) => { e.stopPropagation(); idxCloseActionMenu_(); idxShowRemarks(taskId, doerName, remarks || ''); };
+  menu.querySelector('[data-act="delete"]').onclick = (e) => { e.stopPropagation(); idxCloseActionMenu_(); idxDeleteTaskAction(taskId); };
+
+  /* position: right edge under the button, opens upward when there is no room below, always inside the screen.
+     Measured at (0,0) first, so page zoom / scaled parents cannot push it away from the button. */
+  menu.style.cssText = 'display:block; position:fixed; left:0; top:0; z-index:10001; visibility:hidden;';
+  document.body.appendChild(menu);
+  const base = menu.getBoundingClientRect();
+  const sc = menu.offsetWidth ? base.width / menu.offsetWidth : 1;
+  const b = btn.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+  let x = b.right - base.width;
+  x = Math.max(8, Math.min(x, vw - base.width - 8));
+  let y = b.bottom + 4;
+  if (y + base.height > vh - 8 && b.top - 4 - base.height > 8) y = b.top - 4 - base.height;
+  menu.style.left = ((x - base.left) / sc) + 'px';
+  menu.style.top  = ((y - base.top) / sc) + 'px';
+  menu.style.visibility = 'visible';
+
+  idxCurrentOpenMenu = menu;
+  setTimeout(() => {
+    document.addEventListener('click', idxCloseActionMenu_);
+    window.addEventListener('scroll', idxCloseActionMenu_, true);
+    window.addEventListener('resize', idxCloseActionMenu_);
+  }, 0);
+}
+
+function idxCloseActionMenu_() {
+  if (idxCurrentOpenMenu) { idxCurrentOpenMenu.remove(); idxCurrentOpenMenu = null; }
+  document.removeEventListener('click', idxCloseActionMenu_);
+  window.removeEventListener('scroll', idxCloseActionMenu_, true);
+  window.removeEventListener('resize', idxCloseActionMenu_);
+}
+
+function idxDeleteTaskAction(taskId) {
+  if (confirm(`Are you sure you want to delete task ${taskId}? This cannot be undone.`)) {
+    google.script.run
+      .withSuccessHandler(() => {
+        idxShowToast("Task deleted successfully.", "success");
+        idxOriginalData = idxOriginalData.filter(r => r[1] !== taskId);
+        idxApplyFilters();
+      })
+      .withFailureHandler(err => alert("Error deleting: " + err))
+      .deleteDelegatedTask(taskId);
+  }
+}
+
+function idxClearRangeAndFilter() {
+  document.getElementById('idxStartDate').value = '';
+  document.getElementById('idxEndDate').value = '';
+  idxApplyFilters();
+}
+
+function idxClearSpecificAndFilter() {
+  document.getElementById('idxSpecificDate').value = '';
+  idxApplyFilters();
+}
+
+/* ===== Hide / show filters (choice is remembered) ===== */
+const IDX_ICON_FILTER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>';
+
+function idxSetFiltersVisible(show) {
+  const card = document.getElementById('idxFilterCard');
+  const btn = document.getElementById('idxToggleFiltersBtn');
+  if (!card || !btn) return;
+  card.classList.toggle('collapsed', !show);
+  btn.innerHTML = IDX_ICON_FILTER + (show ? 'Hide filters' : 'Show filters');
+  try { localStorage.setItem('idx_filters_hidden', show ? '' : '1'); } catch (e) {}
+}
+function idxToggleFilters() {
+  idxSetFiltersVisible(document.getElementById('idxFilterCard').classList.contains('collapsed'));
+}
+(function idxInitFilterToggle() {
+  let hidden = false;
+  try { hidden = localStorage.getItem('idx_filters_hidden') === '1'; } catch (e) {}
+  idxSetFiltersVisible(!hidden);
+})();
+
+/* Due date cannot be in the past — built from local time, not UTC */
+function idxSetDueMin_() {
+  const el = document.getElementById('idxDueDate');
+  if (!el) return;
+  const n = new Date(), p = v => String(v).padStart(2, '0');
+  el.min = n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate()) + 'T' + p(n.getHours()) + ':' + p(n.getMinutes());
+}
+
+function idxFilterByStatus(status) {
+  const sel = document.getElementById('idxStatusFilter');
+  let matched = '';
+  Array.from(sel.options).forEach(o => { if (o.value.toLowerCase() === status.toLowerCase()) matched = o.value; });
+  if (!matched) sel.add(new Option(status, status));
+  sel.value = matched || status;
+  idxApplyFilters();
+}
+
+function idxResetFilters() {
+  window.idxNameDropdown && window.idxNameDropdown.reset();
+  window.idxTaskDropdown && window.idxTaskDropdown.reset();
+  document.getElementById('idxStatusFilter').value = '';
+  document.getElementById('idxFinalDateFilter').value = '';
+  document.getElementById('idxPriorityFilter').value = '';
+  document.getElementById('idxSpecificDate').value = '';
+  document.getElementById('idxStartDate').value = '';
+  document.getElementById('idxEndDate').value = '';
+
+  // NOTE: yahan "let" NAHI lagana. "let" ek naya local variable bana deta tha
+  // aur global idxCurrentFilters purane values ke saath waise ka waisa reh jata tha —
+  // isi wajah se Reset dabane par bhi date filter lagi rehti thi.
+  idxCurrentFilters = { name:'', task:'', status:'', priority:'', finalDate:'', specificDate:'', startDate:'', endDate:'' };
+
+  idxCurrentPage = 1;
+  idxCurrentFilteredData = idxOriginalData;
+  idxDisplayData(idxOriginalData);
+  idxUpdateDashboardTiles(idxOriginalData);
+}
+function idxApplyFilters() {
+  idxCurrentFilters.status       = document.getElementById('idxStatusFilter').value;
+  idxCurrentFilters.finalDate    = document.getElementById('idxFinalDateFilter').value;
+  idxCurrentFilters.priority     = document.getElementById('idxPriorityFilter').value;
+  idxCurrentFilters.specificDate = document.getElementById('idxSpecificDate').value;
+  idxCurrentFilters.startDate    = document.getElementById('idxStartDate').value;
+  idxCurrentFilters.endDate      = document.getElementById('idxEndDate').value;
+
+  const filtered = idxOriginalData.filter(row => {
+    if (idxCurrentFilters.name     && row[3] !== idxCurrentFilters.name)     return false;
+    if (idxCurrentFilters.task     && row[4] !== idxCurrentFilters.task)     return false;
+    if (idxCurrentFilters.priority && row[20] !== idxCurrentFilters.priority) return false;
+
+    if (idxCurrentFilters.finalDate) {
+      const dd = idxParseDate(row[8]);
+      if (!dd) return false;
+      const today = new Date(); today.setHours(0,0,0,0);
+      dd.setHours(0,0,0,0);
+      if (idxCurrentFilters.finalDate === 'passed'  && dd >= today) return false;
+      if (idxCurrentFilters.finalDate === 'future'  && dd <= today) return false;
+      if (idxCurrentFilters.finalDate === 'today'   && dd.getTime() !== today.getTime()) return false;
+    }
+
+         if (idxCurrentFilters.specificDate) {
+      const dd = idxParseDate(row[8]);
+      if (!dd) return false;
+      // "2026-08-26" ko manually todo — new Date("2026-08-26") UTC midnight
+      // deta hai, jo timezone ke hisaab se ek din aage-peeche kar sakta hai.
+      const [sy, sm, sd] = idxCurrentFilters.specificDate.split('-').map(Number);
+      const specific = new Date(sy, sm - 1, sd);
+      dd.setHours(0,0,0,0);
+      if (dd.getTime() !== specific.getTime()) return false;
+    }
+
+    if (idxCurrentFilters.startDate || idxCurrentFilters.endDate) {
+      const dd = idxParseDate(row[8]);
+      if (!dd) return false;
+      dd.setHours(0,0,0,0);
+           if (idxCurrentFilters.startDate) {
+        const [y,m,d] = idxCurrentFilters.startDate.split('-').map(Number);
+        const s = new Date(y, m-1, d);
+        if (dd < s) return false;
+      }
+      if (idxCurrentFilters.endDate) {
+        const [y,m,d] = idxCurrentFilters.endDate.split('-').map(Number);
+        const e = new Date(y, m-1, d); e.setHours(23,59,59,999);
+        if (dd > e) return false;
+      }
+    }
+
+    return true;
+  });
+
+  idxCurrentPage = 1;
+  const st = idxCurrentFilters.status;
+  idxDisplayData(st ? filtered.filter(r => r[10] === st) : filtered);
+  idxUpdateDashboardTiles(filtered);
+}
+
+  </script>

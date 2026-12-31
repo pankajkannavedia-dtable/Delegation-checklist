@@ -1,0 +1,1394 @@
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    .dd-scope *, .dd-scope *::before, .dd-scope *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    .dd-scope {
+      --dd-bg: #f5f6fa;
+      --dd-white: #ffffff;
+     --dd-navy: #262262;
+      --dd-navy-dim: #1C1740;
+      --dd-navy-light: #3B3480;
+      --dd-accent: #F5821F;
+      --dd-accent-soft: #FFF1E3;
+      --dd-text-primary: #1a1d2e;
+      --dd-text-secondary: #6b7280;
+      --dd-text-muted: #9ca3af;
+      --dd-border: #e5e7eb;
+      --dd-border-light: #f3f4f6;
+      --dd-red: #ef4444;
+      --dd-red-soft: #fef2f2;
+      --dd-green: #10b981;
+      --dd-green-soft: #ecfdf5;
+      --dd-amber: #f59e0b;
+      --dd-amber-soft: #fffbeb;
+      --dd-purple: #8b5cf6;
+      --dd-purple-soft: #f5f3ff;
+      --dd-radius: 12px;
+      --dd-radius-sm: 8px;
+      --dd-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+      --dd-shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+      font-family: 'Inter', sans-serif;
+      background-color: var(--dd-bg);
+      color: var(--dd-text-primary);
+      display: block;
+      min-height: 100%;
+    }
+
+    /* ── PAGE BODY ── */
+    .dd-scope .page-body { padding: 24px; flex: 1; }
+
+    /* ── FILTER CARD ── */
+    .dd-scope .filter-card {
+      background: var(--dd-white);
+      border-radius: var(--dd-radius);
+      border: 1px solid var(--dd-border);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--dd-shadow);
+    }
+
+    .dd-scope .filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .dd-scope .filter-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dd-scope .filter-header-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--dd-accent-soft);
+      border-radius: var(--dd-radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dd-accent);
+    }
+
+    .dd-scope .filter-title { font-size: 14px; font-weight: 600; color: var(--dd-text-primary); }
+    .dd-scope .filter-subtitle { font-size: 12px; color: var(--dd-text-muted); }
+
+    .dd-scope .clear-all-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: var(--dd-border-light);
+      border: 1px solid var(--dd-border);
+      border-radius: var(--dd-radius-sm);
+      color: var(--dd-text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .dd-scope .clear-all-btn:hover { background: var(--dd-border); color: var(--dd-text-primary); }
+
+    .dd-scope .filter-row { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+
+    .dd-scope .filter-group { flex: 1; min-width: 160px; display: flex; flex-direction: column; gap: 6px; }
+
+    .dd-scope .filter-group label { font-size: 12px; font-weight: 500; color: var(--dd-text-secondary); }
+
+    .dd-scope .filter-input-wrap { position: relative; }
+
+    .dd-scope .filter-input-wrap svg {
+      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+      color: var(--dd-text-muted); pointer-events: none;
+    }
+
+    .dd-scope .filter-input, .dd-scope .filter-select, .dd-scope .filter-date {
+      width: 100%;
+      padding: 9px 12px 9px 34px;
+      border: 1px solid var(--dd-border);
+      border-radius: var(--dd-radius-sm);
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      color: var(--dd-text-primary);
+      background: var(--dd-white);
+      transition: border-color 0.18s;
+      appearance: none;
+    }
+
+    .dd-scope .filter-input::placeholder { color: var(--dd-text-muted); }
+
+    .dd-scope .filter-input:focus, .dd-scope .filter-select:focus, .dd-scope .filter-date:focus {
+      outline: none; border-color: var(--dd-accent); box-shadow: 0 0 0 3px rgba(61,90,254,0.08);
+    }
+
+    .dd-scope .date-pair { display: flex; align-items: center; gap: 8px; }
+    .dd-scope .date-sep { color: var(--dd-text-muted); font-size: 12px; }
+
+    .dd-scope .filter-date-wrap { position: relative; flex: 1; }
+
+    .dd-scope .filter-date-wrap input {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--dd-border); border-radius: var(--dd-radius-sm);
+      font-size: 12px; font-family: 'Inter', sans-serif; color: var(--dd-text-primary); background: var(--dd-white);
+      transition: border-color 0.18s;
+    }
+
+    .dd-scope .filter-date-wrap input:focus { outline: none; border-color: var(--dd-accent); box-shadow: 0 0 0 3px rgba(61,90,254,0.08); }
+
+    .dd-scope .filter-btns { display: flex; gap: 10px; align-items: flex-end; flex-shrink: 0; flex-wrap: wrap; }
+
+    .dd-scope .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: var(--dd-radius-sm);
+      font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.18s; border: none;
+      font-family: 'Inter', sans-serif; white-space: nowrap;
+    }
+
+    .dd-scope .btn-amber { background: var(--dd-amber-soft); color: #92400e; border: 1px solid #fde68a; }
+    .dd-scope .btn-amber:hover { background: #fef3c7; border-color: var(--dd-amber); }
+    .dd-scope .btn-outline { background: var(--dd-white); color: var(--dd-text-secondary); border: 1px solid var(--dd-border); }
+    .dd-scope .btn-outline:hover { background: var(--dd-border-light); color: var(--dd-text-primary); }
+
+    /* ── STAT CARDS ── */
+    .dd-scope .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+
+    .dd-scope .stat-card {
+      background: var(--dd-white); border-radius: var(--dd-radius); border: 1px solid var(--dd-border);
+      padding: 20px; display: flex; align-items: center; gap: 16px; box-shadow: var(--dd-shadow);
+      transition: box-shadow 0.2s;
+    }
+
+    .dd-scope .stat-card:hover { box-shadow: var(--dd-shadow-md); }
+
+    .dd-scope .stat-icon-wrap { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .dd-scope .stat-icon-blue { background: #eff6ff; color: #2563eb; }
+    .dd-scope .stat-icon-purple { background: var(--dd-purple-soft); color: var(--dd-purple); }
+    .dd-scope .stat-icon-red { background: var(--dd-red-soft); color: var(--dd-red); }
+
+    .dd-scope .stat-value { font-size: 26px; font-weight: 700; color: var(--dd-text-primary); line-height: 1; margin-bottom: 4px; }
+    .dd-scope .stat-label { font-size: 12px; font-weight: 600; color: var(--dd-text-secondary); text-transform: uppercase; letter-spacing: 0.4px; }
+    .dd-scope .stat-desc { font-size: 11px; color: var(--dd-text-muted); margin-top: 2px; }
+
+    /* ── TABLE CARD ── */
+    .dd-scope .table-card { background: var(--dd-white); border-radius: var(--dd-radius); border: 1px solid var(--dd-border); box-shadow: var(--dd-shadow); overflow: hidden; }
+
+    .dd-scope .table-card-header { padding: 16px 20px; border-bottom: 1px solid var(--dd-border); display: flex; align-items: center; justify-content: space-between; }
+    .dd-scope .table-card-title { font-size: 14px; font-weight: 600; color: var(--dd-text-primary); }
+    .dd-scope .table-card-sub { font-size: 12px; color: var(--dd-text-muted); margin-top: 1px; }
+
+    .dd-scope .refresh-btn {
+      display: flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid var(--dd-border);
+      border-radius: var(--dd-radius-sm); background: var(--dd-white); color: var(--dd-text-secondary);
+      font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.18s; font-family: 'Inter', sans-serif;
+    }
+    .dd-scope .refresh-btn:hover { background: var(--dd-border-light); color: var(--dd-text-primary); }
+
+    .dd-scope .table-wrapper { overflow-x: auto; max-height: 600px; overflow-y: auto; }
+
+    .dd-scope table { width: 100%; border-collapse: collapse; }
+
+    .dd-scope thead th {
+      background: var(--dd-border-light); color: var(--dd-text-secondary); font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.5px; padding: 11px 14px; text-align: left; white-space: nowrap;
+      position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--dd-border);
+    }
+
+    .dd-scope tbody td { padding: 12px 14px; font-size: 13px; color: var(--dd-text-primary); border-bottom: 1px solid var(--dd-border-light); vertical-align: middle; }
+    .dd-scope tbody tr:last-child td { border-bottom: none; }
+    .dd-scope tbody tr:hover { background: #fafbff; }
+
+    .dd-scope th:nth-child(13), .dd-scope td:nth-child(13) { display: none; }
+
+    /* ── EXPAND ROW ── */
+    .dd-scope .expand-btn {
+      width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--dd-border); background: var(--dd-white);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--dd-text-secondary);
+      transition: all 0.18s; flex-shrink: 0;
+    }
+    .dd-scope .expand-btn:hover { background: var(--dd-accent-soft); border-color: var(--dd-accent); color: var(--dd-accent); }
+    .dd-scope .expand-btn.open { background: var(--dd-navy); border-color: var(--dd-navy); color: white; }
+
+    .dd-scope .action-row td { padding: 0; background: #f8f9ff; border-bottom: 2px solid var(--dd-accent-soft); }
+
+    .dd-scope .action-panel { padding: 20px 24px; display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 20px; align-items: end; }
+
+    .dd-scope .action-field { display: flex; flex-direction: column; gap: 6px; }
+    .dd-scope .action-field label { font-size: 12px; font-weight: 500; color: var(--dd-text-secondary); }
+    .dd-scope .action-field label .req { color: var(--dd-red); margin-left: 2px; }
+
+    .dd-scope .action-input, .dd-scope .action-textarea, .dd-scope .action-select {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--dd-border); border-radius: var(--dd-radius-sm);
+      font-size: 13px; font-family: 'Inter', sans-serif; color: var(--dd-text-primary); background: var(--dd-white);
+      transition: border-color 0.18s;
+    }
+    .dd-scope .action-input:focus, .dd-scope .action-textarea:focus, .dd-scope .action-select:focus {
+      outline: none; border-color: var(--dd-accent); box-shadow: 0 0 0 3px rgba(61,90,254,0.08);
+    }
+    .dd-scope .action-textarea { resize: vertical; min-height: 70px; }
+
+    .dd-scope .upload-area {
+      border: 1.5px dashed var(--dd-border); border-radius: var(--dd-radius-sm); padding: 12px; text-align: center;
+      cursor: pointer; transition: all 0.18s; background: var(--dd-white);
+    }
+    .dd-scope .upload-area:hover { border-color: var(--dd-accent); background: var(--dd-accent-soft); }
+    .dd-scope .upload-icon { color: var(--dd-text-muted); margin-bottom: 4px; }
+    .dd-scope .upload-label { font-size: 12px; font-weight: 500; color: var(--dd-accent); }
+    .dd-scope .upload-hint { font-size: 10px; color: var(--dd-text-muted); }
+
+    .dd-scope .action-btns-row { display: flex; gap: 8px; }
+
+    /* ── ACTION PANEL: 4 equal fields in one line, buttons below on the right ── */
+    .dd-scope .action-panel { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 16px 20px; }
+    .dd-scope .action-panel > .action-field:last-child { grid-column: 1 / -1; flex-direction: row; justify-content: flex-end; align-items: center; gap: 12px; }
+    .dd-scope .action-panel > .action-field:last-child .action-btns-row { width: auto; }
+    .dd-scope .action-panel > .action-field:last-child .btn { flex: 0 0 auto; min-width: 110px; justify-content: center; }
+    .dd-scope .action-field label { min-height: 18px; line-height: 18px; }
+    .dd-scope .action-panel .action-input,
+    .dd-scope .action-panel .action-textarea,
+    .dd-scope .action-panel .upload-area { height: 76px; min-height: 76px; }
+    .dd-scope .action-panel .action-textarea { resize: none; }
+    .dd-scope .action-panel .upload-area { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; }
+    @media (max-width: 768px) { .dd-scope .action-panel .action-input { height: 42px; min-height: 42px; } }
+    .dd-scope .btn-cancel { background: var(--dd-white); color: var(--dd-text-secondary); border: 1px solid var(--dd-border); }
+    .dd-scope .btn-cancel:hover { background: var(--dd-border-light); }
+    .dd-scope .btn-update { background: var(--dd-navy); color: white; border: 1px solid var(--dd-navy); flex: 1; }
+    .dd-scope .btn-update:hover { background: var(--dd-navy-light); }
+    .dd-scope .btn-complete { background: var(--dd-green-soft); color: #065f46; border: 1px solid #a7f3d0; flex: 1; }
+    .dd-scope .btn-complete:hover { background: #d1fae5; }
+
+    /* ── BADGES ── */
+    .dd-scope .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+    .dd-scope .badge-yes { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .dd-scope .badge-no { background: var(--dd-green-soft); color: #059669; border: 1px solid #a7f3d0; }
+    .dd-scope .badge-high { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .dd-scope .badge-medium { background: var(--dd-amber-soft); color: #92400e; border: 1px solid #fde68a; }
+    .dd-scope .badge-low { background: var(--dd-green-soft); color: #065f46; border: 1px solid #a7f3d0; }
+    .dd-scope .badge-revisions { background: var(--dd-purple-soft); color: var(--dd-purple); border: 1px solid #ddd6fe; min-width: 24px; justify-content: center; }
+
+    /* ── ICON LINKS ── */
+    .dd-scope .icon-link {
+      display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px;
+      background: var(--dd-border-light); color: var(--dd-text-secondary); text-decoration: none; border: 1px solid var(--dd-border);
+      transition: all 0.18s; position: relative; cursor: pointer;
+    }
+    .dd-scope .icon-link:hover { background: var(--dd-accent-soft); color: var(--dd-accent); border-color: var(--dd-accent); }
+    .dd-scope .icon-link.has-content { background: var(--dd-accent-soft); color: var(--dd-accent); border-color: #c7d2fe; }
+    .dd-scope .icon-link.md-type { background: var(--dd-green-soft); color: #059669; border-color: #a7f3d0; }
+    .dd-scope .icon-link.ea-type { background: var(--dd-amber-soft); color: #92400e; border-color: #fde68a; }
+
+    .dd-scope .icon-link .tooltip-text {
+      visibility: hidden; background: #1a1d2e; color: white; font-size: 11px; padding: 5px 10px; border-radius: 6px;
+      position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%); white-space: nowrap; opacity: 0;
+      transition: opacity 0.2s; pointer-events: none; z-index: 100;
+    }
+    .dd-scope .icon-link:hover .tooltip-text { visibility: visible; opacity: 1; }
+
+    /* ── LOADING ── */
+    .dd-scope .loading { text-align: center; padding: 48px; color: var(--dd-text-muted); font-size: 14px; }
+
+    /* ── TABLE FOOTER ── */
+    .dd-scope .table-footer { padding: 12px 20px; border-top: 1px solid var(--dd-border); display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--dd-text-muted); }
+    .dd-scope .pagination { display: flex; align-items: center; gap: 6px; }
+    .dd-scope .page-btn {
+      width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--dd-border); background: var(--dd-white);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--dd-text-secondary);
+      font-size: 12px; font-weight: 500; transition: all 0.18s;
+    }
+    .dd-scope .page-btn:hover { background: var(--dd-border-light); }
+    .dd-scope .page-btn.active { background: var(--dd-navy); border-color: var(--dd-navy); color: white; }
+    .dd-scope .rows-select { border: 1px solid var(--dd-border); border-radius: 6px; padding: 4px 8px; font-size: 12px; font-family: 'Inter', sans-serif; color: var(--dd-text-secondary); background: var(--dd-white); }
+    .dd-scope .rows-select:focus { outline: none; border-color: var(--dd-accent); }
+
+    /* ── MODALS ── */
+    .dd-scope .modal-overlay, .modal-overlay.dd-scope {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); backdrop-filter: blur(4px);
+      z-index: 200; align-items: center; justify-content: center;
+    }
+    .dd-scope .modal-overlay.open, .modal-overlay.dd-scope.open { display: flex; }
+    .dd-scope .modal { background: var(--dd-white); border-radius: var(--dd-radius); width: 90%; max-width: 520px; box-shadow: 0 20px 60px rgba(0,0,0,0.18); animation: ddModalIn 0.22s ease; }
+    @keyframes ddModalIn { from { opacity: 0; transform: translateY(-20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .dd-scope .modal-header { background: var(--dd-navy); color: white; padding: 18px 22px; border-radius: var(--dd-radius) var(--dd-radius) 0 0; display: flex; align-items: center; justify-content: space-between; }
+    .dd-scope .modal-header h3 { font-size: 15px; font-weight: 600; }
+    .dd-scope .modal-close {
+      width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.15); border: none; color: white;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: background 0.18s;
+    }
+    .dd-scope .modal-close:hover { background: rgba(255,255,255,0.25); }
+    .dd-scope .modal-body { padding: 22px; max-height: 55vh; overflow-y: auto; }
+    .dd-scope .remark-block { background: var(--dd-border-light); border-radius: var(--dd-radius-sm); padding: 14px 16px; font-size: 13px; line-height: 1.6; color: var(--dd-text-primary); border-left: 3px solid var(--dd-accent); white-space: pre-wrap; }
+    .dd-scope .remark-block.md { border-left-color: var(--dd-green); }
+    .dd-scope .remark-block.ea { border-left-color: var(--dd-amber); }
+    .dd-scope .remark-block.reason { border-left-color: var(--dd-navy); }
+
+    .dd-scope .err-msg { font-size: 11px; color: var(--dd-red); margin-top: 4px; }
+    .dd-scope .ok-msg { font-size: 11px; color: var(--dd-green); margin-top: 4px; }
+    .dd-scope .info-msg { font-size: 11px; color: var(--dd-accent); margin-top: 4px; }
+
+    .dd-scope .active-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .dd-scope .filter-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--dd-accent-soft); color: var(--dd-accent); border: 1px solid #c7d2fe; border-radius: 20px; padding: 4px 10px; font-size: 12px; font-weight: 500; }
+    .dd-scope .filter-chip-x { cursor: pointer; font-weight: 700; color: var(--dd-accent); font-size: 14px; line-height: 1; }
+    .dd-scope .filter-chip-x:hover { color: var(--dd-navy); }
+
+    @media (max-width: 768px) {
+      .dd-scope .page-body { padding: 12px !important; }
+      .dd-scope .stats-row { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+      .dd-scope .filter-row { flex-direction: column !important; }
+      .dd-scope .filter-group { min-width: unset !important; width: 100% !important; }
+      .dd-scope .date-filter-group { grid-column: unset !important; }
+      .dd-scope .action-panel { grid-template-columns: 1fr !important; padding: 14px !important; gap: 12px !important; }
+      .dd-scope .action-btns-row { flex-direction: column !important; }
+      .dd-scope .table-wrapper { max-height: 55vh !important; }
+      .dd-scope table { min-width: 700px; }
+      .dd-scope .table-footer { flex-direction: column !important; gap: 10px !important; align-items: flex-start !important; }
+      .dd-scope .modal { width: 95% !important; margin: 10px auto !important; }
+    }
+  
+    /* ── 3 BROTHERS: less empty space + aligned update form ── */
+    #tabs .dd-scope .page-body { padding: 14px 16px; }
+    #tabs .dd-scope .filter-header { display: none; }
+    #tabs .dd-scope .filter-card { padding: 10px 14px; margin-bottom: 12px; }
+    #tabs .dd-scope .filter-row { gap: 10px; }
+    #tabs .dd-scope .filter-group { gap: 4px; }
+    #tabs .dd-scope .filter-input-wrap, #tabs .dd-scope .filter-input, #tabs .dd-scope .filter-date-wrap input, #tabs .dd-scope .filter-btns .btn { height: 34px; padding-top: 0; padding-bottom: 0; }
+    #tabs .dd-scope .active-filters { margin-top: 8px; }
+    #tabs .dd-scope .active-filters:empty { display: none; }
+    #tabs .dd-scope .stats-row { gap: 12px; margin-bottom: 12px; }
+    #tabs .dd-scope .stat-card { padding: 10px 14px; gap: 12px; }
+    #tabs .dd-scope .stat-icon-wrap { width: 38px; height: 38px; }
+    #tabs .dd-scope .stat-icon-wrap svg { width: 19px; height: 19px; }
+    #tabs .dd-scope .stat-value { font-size: 21px; margin-bottom: 2px; }
+    #tabs .dd-scope .stat-desc { display: none; }
+    #tabs .dd-scope .table-card-header { padding: 10px 14px; }
+    #tabs .dd-scope .table-footer { padding: 8px 14px; }
+
+    #tabs .dd-scope .action-panel { padding: 14px; gap: 14px; align-items: start; }
+    #tabs .dd-scope .action-field { gap: 5px; min-width: 0; justify-content: flex-start !important; }
+    #tabs .dd-scope .action-field label { height: 16px; line-height: 16px; white-space: nowrap; }
+    #tabs .dd-scope .action-input { height: 38px; padding: 0 10px; }
+    #tabs .dd-scope .action-textarea { height: 64px; min-height: 64px; }
+    #tabs .dd-scope .upload-area { height: 64px; padding: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #tabs .dd-scope .upload-icon { height: 18px; margin: 0; }
+    #tabs .dd-scope .upload-icon svg { width: 16px; height: 16px; }
+    #tabs .dd-scope .action-btns-row .btn { height: 38px; padding: 0 14px; justify-content: center; }
+    @media (min-width: 1100px) {
+      #tabs .dd-scope .action-panel { grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr) 170px 270px; }
+      #tabs .dd-scope .action-field:last-child { padding-top: 21px; }
+    }
+    @media (min-width: 769px) and (max-width: 1099px) {
+      #tabs .dd-scope .action-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1099px) {
+      #tabs .dd-scope .action-panel { position: sticky; left: 0; width: calc(100vw - 48px); }
+    }
+    @media (max-width: 768px) {
+      #tabs .dd-scope .action-btns-row .btn { flex: none; }
+      #tabs .dd-scope .action-btns-row .btn-cancel { order: 1; }
+    }
+</style>
+
+<div class="dd-scope">
+  <!-- PAGE BODY -->
+  <div class="page-body">
+
+    <!-- FILTER CARD -->
+    <div class="filter-card">
+      <div class="filter-header">
+        <div class="filter-header-left">
+          <div class="filter-header-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          </div>
+          <div>
+            <div class="filter-title">Filter Tasks</div>
+            <div class="filter-subtitle">Find tasks based on your preferences</div>
+          </div>
+        </div>
+        <button class="clear-all-btn" onclick="ddResetFilters()">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c-4.97 0-9-4.03-9-9"/></svg>
+          Clear All
+        </button>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-group">
+          <label>Name</label>
+          <div class="filter-input-wrap">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <select id="ddNameFilter" class="filter-input" style="padding-left:34px" onchange="ddApplyFilters()">
+              <option value="">Search by name...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>Task</label>
+          <div class="filter-input-wrap">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <select id="ddTaskFilter" class="filter-input" style="padding-left:34px" onchange="ddApplyFilters()">
+              <option value="">Search by task...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-group" style="flex:1.5">
+          <label>Planned Date Range</label>
+          <div class="date-pair">
+            <div class="filter-date-wrap">
+              <input type="date" id="ddStartDate" onchange="ddApplyFilters()" placeholder="dd-mm-yyyy">
+            </div>
+            <span class="date-sep">to</span>
+            <div class="filter-date-wrap">
+              <input type="date" id="ddEndDate" onchange="ddApplyFilters()" placeholder="dd-mm-yyyy">
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-btns">
+          <button class="btn btn-amber" onclick="ddFilterPastDue()">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Past Due Tasks
+          </button>
+          <button class="btn btn-outline" onclick="ddResetFilters()">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3"/></svg>
+            Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <div class="active-filters" id="ddActiveFilters"></div>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-blue">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11.5h6m-6 4h6m2 5.5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2z"/></svg>
+        </div>
+        <div class="stat-text">
+          <div class="stat-value" id="ddTotalTasks">0</div>
+          <div class="stat-label">Current &amp; Past Tasks</div>
+          <div class="stat-desc">Tasks assigned to you</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-purple">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+        </div>
+        <div class="stat-text">
+          <div class="stat-value" id="ddTotalRevisions">0</div>
+          <div class="stat-label">Total Revisions</div>
+          <div class="stat-desc">Revisions for your tasks</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-red">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="stat-text">
+          <div class="stat-value" id="ddOverdueCount">0</div>
+          <div class="stat-label">Overdue Tasks</div>
+          <div class="stat-desc">Past due or pending tasks</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE CARD -->
+    <div class="table-card">
+      <div class="table-card-header">
+        <div>
+          <div class="table-card-title">Your Assigned Tasks</div>
+          <div class="table-card-sub">View and update task details</div>
+        </div>
+        <button class="refresh-btn" onclick="ddLoadData()">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+          Refresh
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <div id="ddLoading" class="loading">Loading data...</div>
+        <table id="ddDoerTable" style="display:none">
+          <thead>
+            <tr>
+              <th>Action</th>
+              <th>Task ID</th>
+              <th>Assigned By</th>
+              <th>Assigned To</th>
+              <th>Task</th>
+              <th>Planned Date</th>
+              <th>Revisions</th>
+              <th>Voice Note</th>
+              <th>Attachment</th>
+              <th>Proof Required</th>
+              <th>Reason</th>
+         <th>Remark</th>
+              <th>EA Remark</th>
+            </tr>
+          </thead>
+          <tbody id="ddTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        <span id="ddRowsInfo">Showing 0 tasks</span>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="pagination" id="ddPagination"></div>
+          <div style="display:flex;align-items:center;gap:6px;color:var(--dd-text-muted)">
+            Rows per page
+            <select class="rows-select" id="ddRowsPerPage" onchange="ddRenderPage(1)">
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /page-body -->
+</div><!-- /dd-scope -->
+
+<!-- ══ MODALS ══ -->
+<div class="dd-scope modal-overlay" id="ddReasonModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="ddReasonModalTitle">Reason Details</h3>
+      <button class="modal-close" onclick="ddCloseModal('ddReasonModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="remark-block reason" id="ddReasonContent"></div>
+    </div>
+  </div>
+</div>
+
+<div class="dd-scope modal-overlay" id="ddMdRemarkModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="ddMdModalTitle">MD Remarks</h3>
+      <button class="modal-close" onclick="ddCloseModal('ddMdRemarkModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="remark-block md" id="ddMdRemarkContent"></div>
+    </div>
+  </div>
+</div>
+
+<div class="dd-scope modal-overlay" id="ddEaRemarkModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="ddEaModalTitle">EA Remarks</h3>
+      <button class="modal-close" onclick="ddCloseModal('ddEaRemarkModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="remark-block ea" id="ddEaRemarkContent"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ═══════════════════════════════════════════════
+     STATE (Doer Dashboard tab — all identifiers prefixed dd)
+  ═══════════════════════════════════════════════ */
+  let ddOriginalData = [];
+  let ddFilteredData = [];
+  let ddCurrentPage = 1;
+  let ddOpenRow = null;
+
+  (function ddBoot() {
+    const userData = <?!= includeUserData(); ?>;
+    if (!userData) return;
+    ddLoadData();
+  })();
+
+  /* close modals on overlay click / ESC */
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) ddCloseModal(this.id);
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+  });
+
+  /* ═══════════════════════════════════════════════
+     DATA LOADING
+  ═══════════════════════════════════════════════ */
+  function ddLoadData() {
+    document.getElementById('ddLoading').style.display = 'block';
+    document.getElementById('ddDoerTable').style.display = 'none';
+    google.script.run
+      .withSuccessHandler(ddInitializeData)
+      .withFailureHandler(ddShowError)
+      .getDoerData();
+  }
+
+  function ddInitializeData(data) {
+    ddOriginalData = data;
+    ddFilteredData = data;
+    ddPopulateFilterOptions(data);
+    ddUpdateSummaryStats(data);
+    ddRenderPage(1);
+  }
+
+  function ddShowError(error) {
+    const l = document.getElementById('ddLoading');
+    l.innerHTML = 'Error loading data: ' + error;
+    l.style.color = 'var(--dd-red)';
+  }
+
+  /* ═══════════════════════════════════════════════
+     FILTERS
+  ═══════════════════════════════════════════════ */
+  function ddPopulateFilterOptions(data) {
+    const names = new Set(), tasks = new Set();
+    data.forEach(row => {
+      if (row[2]) names.add(row[2]);
+      if (row[3]) tasks.add(row[3]);
+    });
+    const nf = document.getElementById('ddNameFilter');
+    nf.innerHTML = '<option value="">Search by name...</option>';
+    Array.from(names).sort().forEach(n => {
+      const o = document.createElement('option'); o.value = n; o.textContent = n; nf.appendChild(o);
+    });
+    const tf = document.getElementById('ddTaskFilter');
+    tf.innerHTML = '<option value="">Search by task...</option>';
+    Array.from(tasks).sort().forEach(t => {
+      const o = document.createElement('option'); o.value = t; o.textContent = t; tf.appendChild(o);
+    });
+  }
+
+    function ddApplyFilters() {
+    const name = document.getElementById('ddNameFilter').value;
+    const task = document.getElementById('ddTaskFilter').value;
+    const start = document.getElementById('ddStartDate').value;
+    const end = document.getElementById('ddEndDate').value;
+
+    ddFilteredData = ddOriginalData.filter(row => {
+      if (name && row[2] !== name) return false;
+      if (task && row[3] !== task) return false;
+
+      if (start || end) {
+        const pd = ddParseDate(row[4]);
+        if (!pd) return false;
+        pd.setHours(0,0,0,0);
+
+        // "2026-08-24" ko manually todo — new Date("2026-08-24") UTC midnight deta
+        // hai, jo IST mein 5:30 AM ban jata hai aur us din ke saare tasks ko
+        // galat tarike se range se bahar kar deta hai.
+        if (start) {
+          const [y,m,d] = start.split('-').map(Number);
+          const s = new Date(y, m-1, d); s.setHours(0,0,0,0);
+          if (pd < s) return false;
+        }
+        if (end) {
+          const [y,m,d] = end.split('-').map(Number);
+          const ed = new Date(y, m-1, d); ed.setHours(23,59,59,999);
+          if (pd > ed) return false;
+        }
+      }
+
+      return true;
+    });
+
+    ddUpdateSummaryStats(ddFilteredData);
+    ddRenderPage(1);
+    ddUpdateActiveFilters();
+  }
+
+  function ddFilterPastDue() {
+    const today = new Date(); today.setHours(0,0,0,0);
+    ddFilteredData = ddOriginalData.filter(row => {
+      const pd = ddParseDate(row[4]);
+      return pd && pd <= today;
+    });
+    document.getElementById('ddNameFilter').value = '';
+    document.getElementById('ddTaskFilter').value = '';
+    document.getElementById('ddStartDate').value = '';
+    document.getElementById('ddEndDate').value = '';
+    ddUpdateSummaryStats(ddFilteredData);
+    ddRenderPage(1);
+    const af = document.getElementById('ddActiveFilters');
+    af.innerHTML = '';
+    const chip = document.createElement('div');
+    chip.className = 'filter-chip';
+    chip.innerHTML = 'Past Due Tasks <span class="filter-chip-x" onclick="ddResetFilters()">&times;</span>';
+    af.appendChild(chip);
+  }
+
+  function ddResetFilters() {
+    document.getElementById('ddNameFilter').value = '';
+    document.getElementById('ddTaskFilter').value = '';
+    document.getElementById('ddStartDate').value = '';
+    document.getElementById('ddEndDate').value = '';
+    document.getElementById('ddActiveFilters').innerHTML = '';
+    ddFilteredData = ddOriginalData;
+    ddUpdateSummaryStats(ddFilteredData);
+    ddRenderPage(1);
+  }
+
+  /* Cards: click to see those tasks */
+  function ddCardFilter(label, test) {
+    ddResetFilters();
+    ddFilteredData = ddOriginalData.filter(test);
+    ddRenderPage(1);
+    ddAddChip(document.getElementById('ddActiveFilters'), label, 'ddDateRange');
+  }
+  [['ddTotalTasks', () => ddResetFilters()],
+   ['ddTotalRevisions', () => ddCardFilter('Revised tasks', r => parseInt(r[5]) > 0)],
+   ['ddOverdueCount', () => ddCardFilter('Overdue tasks', r => { const d = ddParseDate(r[4]), t = new Date(); t.setHours(0,0,0,0); return d && d < t; })]
+  ].forEach(([id, fn]) => { document.getElementById(id).closest('.stat-card').onclick = fn; });
+
+  function ddUpdateActiveFilters() {
+    const af = document.getElementById('ddActiveFilters');
+    af.innerHTML = '';
+    const name = document.getElementById('ddNameFilter').value;
+    const task = document.getElementById('ddTaskFilter').value;
+    const start = document.getElementById('ddStartDate').value;
+    const end = document.getElementById('ddEndDate').value;
+    if (name) ddAddChip(af, 'Name: ' + name, 'ddNameFilter');
+    if (task) ddAddChip(af, 'Task: ' + task, 'ddTaskFilter');
+    if (start || end) {
+      let txt = 'Date: ';
+      if (start) txt += start;
+      if (start && end) txt += ' → ';
+      if (end) txt += end;
+      ddAddChip(af, txt, 'ddDateRange');
+    }
+  }
+
+  function ddAddChip(container, text, filterId) {
+    const chip = document.createElement('div');
+    chip.className = 'filter-chip';
+    chip.innerHTML = text + '<span class="filter-chip-x" data-id="' + filterId + '">&times;</span>';
+    chip.querySelector('.filter-chip-x').onclick = function() { ddRemoveFilter(this.dataset.id); };
+    container.appendChild(chip);
+  }
+
+  function ddRemoveFilter(id) {
+    if (id === 'ddDateRange') {
+      document.getElementById('ddStartDate').value = '';
+      document.getElementById('ddEndDate').value = '';
+    } else {
+      document.getElementById(id).value = '';
+    }
+    ddApplyFilters();
+  }
+
+  /* ═══════════════════════════════════════════════
+     STATS
+  ═══════════════════════════════════════════════ */
+  function ddUpdateSummaryStats(data) {
+    document.getElementById('ddTotalTasks').textContent = data.length;
+    const rev = data.reduce((s, r) => s + (parseInt(r[5]) || 0), 0);
+    document.getElementById('ddTotalRevisions').textContent = rev;
+    const today = new Date(); today.setHours(0,0,0,0);
+    const ov = data.filter(row => { const pd = ddParseDate(row[4]); return pd && pd < today; }).length;
+    document.getElementById('ddOverdueCount').textContent = ov;
+  }
+
+  /* ═══════════════════════════════════════════════
+     PAGINATION + RENDER
+  ═══════════════════════════════════════════════ */
+  function ddRenderPage(page) {
+    ddCurrentPage = page;
+    const rpp = parseInt(document.getElementById('ddRowsPerPage').value);
+    const start = (page - 1) * rpp;
+    const pageData = ddFilteredData.slice(start, start + rpp);
+    ddDisplayData(pageData, start);
+    ddRenderPagination(rpp);
+  }
+
+  function ddRenderPagination(rpp) {
+    const total = ddFilteredData.length;
+    const pages = Math.max(1, Math.ceil(total / rpp));
+    const pag = document.getElementById('ddPagination');
+    pag.innerHTML = '';
+
+    const prev = ddMakePageBtn('‹', ddCurrentPage > 1, () => ddRenderPage(ddCurrentPage - 1));
+    pag.appendChild(prev);
+
+    for (let i = 1; i <= pages; i++) {
+      const btn = ddMakePageBtn(i, true, () => ddRenderPage(i));
+      if (i === ddCurrentPage) btn.classList.add('active');
+      pag.appendChild(btn);
+    }
+
+    const next = ddMakePageBtn('›', ddCurrentPage < pages, () => ddRenderPage(ddCurrentPage + 1));
+    pag.appendChild(next);
+
+    const rpp2 = parseInt(document.getElementById('ddRowsPerPage').value);
+    const s = (ddCurrentPage - 1) * rpp2 + 1;
+    const e = Math.min(ddCurrentPage * rpp2, total);
+    document.getElementById('ddRowsInfo').textContent = total === 0 ? 'Showing 0 tasks' : `Showing ${s} to ${e} of ${total} tasks`;
+  }
+
+  function ddMakePageBtn(label, enabled, cb) {
+    const b = document.createElement('button');
+    b.className = 'page-btn';
+    b.textContent = label;
+    b.disabled = !enabled;
+    if (enabled) b.onclick = cb;
+    return b;
+  }
+
+  /* ═══════════════════════════════════════════════
+     DISPLAY DATA
+  ═══════════════════════════════════════════════ */
+  function ddDisplayData(data, offset) {
+    const tbody = document.getElementById('ddTableBody');
+    const loading = document.getElementById('ddLoading');
+    const table = document.getElementById('ddDoerTable');
+
+    tbody.innerHTML = '';
+    ddOpenRow = null;
+
+    data.forEach((row, localIdx) => {
+      const globalIdx = offset + localIdx;
+      const plannedDate = ddParseDate(row[4]);
+      const isEmptyDate = !plannedDate;
+      const today = new Date(); today.setHours(0,0,0,0);
+      const revisions = parseInt(row[5]) || 0;
+
+      let minDate;
+      if (revisions >= 2) {
+        const base = plannedDate && plannedDate < today ? today : (plannedDate || today);
+        minDate = ddGetNextMondayFromDate(base);
+      } else {
+        minDate = plannedDate && plannedDate < today ? today : (plannedDate || today);
+      }
+
+      const formattedMin = minDate.toISOString().slice(0, 16);
+      const isProofRequired = row[8] === 'Yes';
+
+      const tr = document.createElement('tr');
+      tr.id = 'ddRow_' + globalIdx;
+
+      const expandTd = document.createElement('td');
+      const expandBtn = document.createElement('button');
+      expandBtn.className = 'expand-btn';
+      expandBtn.id = 'ddExpandBtn_' + globalIdx;
+      expandBtn.innerHTML = '<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>';
+      expandBtn.onclick = () => ddToggleExpand(globalIdx, row, formattedMin, revisions, isEmptyDate, isProofRequired);
+      expandTd.appendChild(expandBtn);
+      tr.appendChild(expandTd);
+
+      ddAppendTd(tr, row[0] || '');
+      const byTd = document.createElement('td'); byTd.innerHTML = ddAvatarSpan(row[1]); tr.appendChild(byTd);
+      const toTd = document.createElement('td'); toTd.innerHTML = ddAvatarSpan(row[2]); tr.appendChild(toTd);
+      ddAppendTd(tr, row[3] || '');
+
+      const dateTd = document.createElement('td');
+      if (isEmptyDate) dateTd.innerHTML = '<span style="color:var(--dd-red);font-style:italic;font-size:12px">Not set</span>';
+      else dateTd.textContent = row[4];
+      tr.appendChild(dateTd);
+
+      const revTd = document.createElement('td');
+      revTd.innerHTML = '<span class="badge badge-revisions">' + revisions + '</span>';
+      tr.appendChild(revTd);
+
+      const voiceTd = document.createElement('td');
+      if (row[6] && ddIsValidURL(row[6])) {
+        voiceTd.innerHTML = ddIconLink(row[6], 'Voice Note', '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>');
+      } else { voiceTd.textContent = ''; }
+      tr.appendChild(voiceTd);
+
+      const attTd = document.createElement('td');
+      if (row[7] && ddIsValidURL(row[7])) {
+        attTd.innerHTML = ddIconLink(row[7], 'Attachment', '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>');
+      } else { attTd.textContent = ''; }
+      tr.appendChild(attTd);
+
+      const proofTd = document.createElement('td');
+      if (row[8] === 'Yes') proofTd.innerHTML = '<span class="badge badge-yes">Yes</span>';
+      else if (row[8] === 'No') proofTd.innerHTML = '<span class="badge badge-no">No</span>';
+      else proofTd.textContent = row[8] || '-';
+      tr.appendChild(proofTd);
+
+      const reasonTd = document.createElement('td');
+      if (row[9] && row[9].trim()) {
+        const div = document.createElement('div');
+        const ic = ddRemarkIcon('has-content', 'View Reason', () => ddShowReason(row[9], row[0]));
+        div.appendChild(ic);
+        reasonTd.appendChild(div);
+      } else { reasonTd.textContent = '-'; }
+      tr.appendChild(reasonTd);
+
+      const mdTd = document.createElement('td');
+      if (row[10] && row[10].trim()) {
+        if (row[10] === 'Yes' || row[10] === 'No') {
+          mdTd.innerHTML = row[10] === 'Yes' ? '<span class="badge badge-yes">Yes</span>' : row[10];
+        } else {
+          const div = document.createElement('div');
+          div.appendChild(ddRemarkIcon('md-type has-content', 'View MD Remarks', () => ddShowMDRemark(row[10], row[0])));
+          mdTd.appendChild(div);
+        }
+      } else { mdTd.textContent = row[10] || 'No'; }
+      tr.appendChild(mdTd);
+
+      const eaTd = document.createElement('td');
+      if (row[11] && row[11].trim() && row[11] !== 'No') {
+        const div = document.createElement('div');
+        div.appendChild(ddRemarkIcon('ea-type has-content', 'View EA Remarks', () => ddShowEARemark(row[11], row[0])));
+        eaTd.appendChild(div);
+        const priBadge = document.createElement('span');
+        const pri = row[11].toLowerCase();
+        let cls = 'badge-medium';
+        if (pri === 'high') cls = 'badge-high'; else if (pri === 'low') cls = 'badge-low';
+        priBadge.className = 'badge ' + cls;
+        priBadge.style.marginTop = '4px';
+        priBadge.textContent = row[11];
+        eaTd.style.display = 'flex'; eaTd.style.flexDirection = 'column'; eaTd.style.gap = '4px';
+        eaTd.appendChild(priBadge);
+      } else { eaTd.textContent = row[11] || 'No'; }
+      tr.appendChild(eaTd);
+
+      tbody.appendChild(tr);
+
+      const expandTr = document.createElement('tr');
+      expandTr.className = 'action-row';
+      expandTr.id = 'ddExpand_' + globalIdx;
+      expandTr.style.display = 'none';
+      const expandCell = document.createElement('td');
+      expandCell.colSpan = 13;
+      expandCell.innerHTML = ddBuildActionPanel(globalIdx, row, formattedMin, revisions, isEmptyDate, isProofRequired);
+      expandTr.appendChild(expandCell);
+      tbody.appendChild(expandTr);
+    });
+
+    loading.style.display = 'none';
+    table.style.display = 'table';
+  }
+
+  /* ═══════════════════════════════════════════════
+     ACTION PANEL HTML
+  ═══════════════════════════════════════════════ */
+  function ddBuildActionPanel(idx, row, formattedMin, revisions, isEmptyDate, isProofRequired) {
+    const proofNote = isProofRequired
+      ? '<span style="color:var(--dd-red);font-size:11px;margin-top:4px;display:block">* Proof required to complete</span>'
+      : '<span style="color:var(--dd-text-muted);font-size:11px;margin-top:4px;display:block">* Proof optional</span>';
+
+    return `
+      <div class="action-panel">
+        <div class="action-field">
+          <label>Due Date</label>
+          <input type="datetime-local"
+            class="action-input"
+            id="ddNextDate_${idx}"
+            min="${formattedMin}"
+            onchange="ddCheckDateAndUpdateUI(${idx})"
+            ${revisions >= 2 ? 'data-has-max-revisions="true"' : ''}
+            ${isEmptyDate ? 'data-first-date="true"' : ''}
+          >
+          <div class="info-msg" id="ddShiftedIndicator_${idx}" style="display:none"></div>
+          <div class="err-msg" id="ddDateError_${idx}" style="display:none"></div>
+        </div>
+
+        <div class="action-field">
+          <label>* Reason</label>
+          <textarea class="action-textarea" id="ddReason_${idx}" placeholder="${isEmptyDate ? 'Reason (optional)' : 'Enter reason...'}"></textarea>
+          <div class="err-msg" id="ddReasonError_${idx}" style="display:none"></div>
+        </div>
+
+        <div class="action-field">
+          <label>MD Remark</label>
+          <textarea class="action-textarea" id="ddMdRemark_${idx}" placeholder="Enter MD remark..."></textarea>
+        </div>
+
+        <div class="action-field">
+          <label>Upload Image (if any)</label>
+          <div class="upload-area" onclick="document.getElementById('ddImageUpload_${idx}').click()">
+            <div class="upload-icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="upload-label">Upload</div>
+            <div class="upload-hint">JPG, PNG up to 5MB</div>
+          </div>
+          <input type="file" id="ddImageUpload_${idx}" accept="image/*" style="display:none" onchange="ddHandleImageSelection(${idx})">
+          ${proofNote}
+          <div class="err-msg" id="ddUploadStatus_${idx}"></div>
+          <img id="ddImagePreview_${idx}" style="display:none;max-width:80px;max-height:80px;border-radius:6px;margin-top:6px;border:1px solid var(--dd-border)" alt="Preview">
+        </div>
+
+        <div class="action-field" style="justify-content:flex-end">
+          <div class="action-btns-row" style="justify-content:flex-end">
+            <button class="btn btn-cancel" onclick="ddToggleExpand(${idx})">Cancel</button>
+            <button class="btn btn-update" id="ddUpdateBtn_${idx}" onclick="ddUpdateTask(${idx}, '${row[0]}', 'shifted')">Update</button>
+            <button class="btn btn-complete" id="ddCompleteBtn_${idx}" onclick="ddUpdateTask(${idx}, '${row[0]}', 'completed')">Complete</button>
+          </div>
+          <div class="ok-msg" id="ddSuccess_${idx}" style="display:none;text-align:right"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ═══════════════════════════════════════════════
+     EXPAND TOGGLE
+  ═══════════════════════════════════════════════ */
+  function ddToggleExpand(idx) {
+    const expandTr = document.getElementById('ddExpand_' + idx);
+    const btn = document.getElementById('ddExpandBtn_' + idx);
+
+    if (ddOpenRow !== null && ddOpenRow !== idx) {
+      const prev = document.getElementById('ddExpand_' + ddOpenRow);
+      const prevBtn = document.getElementById('ddExpandBtn_' + ddOpenRow);
+      if (prev) prev.style.display = 'none';
+      if (prevBtn) { prevBtn.classList.remove('open'); prevBtn.innerHTML = '<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>'; }
+    }
+
+    const isOpen = expandTr.style.display !== 'none';
+    if (isOpen) {
+      expandTr.style.display = 'none';
+      btn.classList.remove('open');
+      btn.innerHTML = '<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>';
+      ddOpenRow = null;
+    } else {
+      expandTr.style.display = '';
+      btn.classList.add('open');
+      btn.innerHTML = '<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>';
+      ddOpenRow = idx;
+    }
+  }
+
+  /* ═══════════════════════════════════════════════
+     DATE CHECK
+  ═══════════════════════════════════════════════ */
+  function ddCheckDateAndUpdateUI(index) {
+    const dateInput = document.getElementById(`ddNextDate_${index}`);
+    const indicator = document.getElementById(`ddShiftedIndicator_${index}`);
+    const dateError = document.getElementById(`ddDateError_${index}`);
+    const reasonInput = document.getElementById(`ddReason_${index}`);
+    const reasonError = document.getElementById(`ddReasonError_${index}`);
+    const isFirstDate = dateInput.getAttribute('data-first-date') === 'true';
+    const hasMaxRevisions = dateInput.getAttribute('data-has-max-revisions') === 'true';
+
+    if (!dateInput.value) { indicator.style.display = 'none'; dateError.style.display = 'none'; return; }
+
+    const selectedDate = new Date(dateInput.value);
+    selectedDate.setHours(0,0,0,0);
+
+    if (isFirstDate) {
+      indicator.style.display = 'block'; indicator.style.color = 'var(--dd-green)';
+      indicator.textContent = 'Setting date for the first time';
+      dateError.style.display = 'none'; return;
+    }
+
+    const row = document.getElementById('ddRow_' + index);
+    if (!row) return;
+    const plannedDateText = row.children[5].textContent.trim();
+    if (!plannedDateText || plannedDateText === 'Not set') {
+      indicator.style.display = 'block'; indicator.style.color = 'var(--dd-green)';
+      indicator.textContent = 'Setting initial date';
+      return;
+    }
+
+    let plannedDate;
+    try { plannedDate = ddParseDateFromText(plannedDateText); } catch(e) { return; }
+
+    const today = new Date(); today.setHours(0,0,0,0);
+
+    if (hasMaxRevisions) {
+      const base = plannedDate < today ? today : plannedDate;
+      const nextMon = ddGetNextMondayFromDate(base);
+      if (selectedDate < nextMon) {
+        dateError.textContent = `Max revisions reached. Select a date from Monday ${nextMon.toLocaleDateString()} onwards.`;
+        dateError.style.display = 'block'; dateInput.value = ''; indicator.style.display = 'none'; return;
+      }
+    } else {
+      const minDate = plannedDate < today ? today : plannedDate;
+      if (selectedDate < minDate) {
+        dateError.textContent = `Date cannot be earlier than ${minDate.toLocaleDateString()}`;
+        dateError.style.display = 'block'; dateInput.value = ''; indicator.style.display = 'none'; return;
+      }
+    }
+
+    dateError.style.display = 'none';
+    const sameWeek = ddAreInSameWeek(selectedDate, plannedDate);
+    indicator.style.display = 'block';
+    if (sameWeek) {
+      indicator.style.color = 'var(--dd-green)';
+      indicator.textContent = 'Date is within the same week (No Shift)';
+      reasonInput.placeholder = 'Reason (optional)';
+      reasonError.style.display = 'none';
+    } else {
+      indicator.style.color = 'var(--dd-red)';
+      indicator.textContent = 'Different week — will be counted as Shifted';
+      reasonInput.placeholder = 'Enter reason (required for shift)';
+    }
+  }
+
+  /* ═══════════════════════════════════════════════
+     UPDATE / COMPLETE TASK
+  ═══════════════════════════════════════════════ */
+  function ddUpdateTask(index, taskId, action) {
+    const updateBtn = document.getElementById(`ddUpdateBtn_${index}`);
+    const completeBtn = document.getElementById(`ddCompleteBtn_${index}`);
+    let hasError = false;
+
+    document.getElementById(`ddDateError_${index}`).style.display = 'none';
+    document.getElementById(`ddReasonError_${index}`).style.display = 'none';
+    document.getElementById(`ddSuccess_${index}`).style.display = 'none';
+
+    let nextDate = '', reason = '', isShifted = false;
+    const dateInput = document.getElementById(`ddNextDate_${index}`);
+    const isFirstDate = dateInput.getAttribute('data-first-date') === 'true';
+    const row = document.getElementById('ddRow_' + index);
+    const isProofRequired = row && row.children[9] && row.children[9].textContent.includes('Yes');
+    const plannedDateStr = row ? row.children[5].textContent.trim() : '';
+    const isEmptyPlannedDate = !plannedDateStr || plannedDateStr === 'Not set';
+
+    if (action === 'completed') {
+      if (!isEmptyPlannedDate) {
+        try {
+          const pd = ddParseDateFromText(plannedDateStr);
+          const today = new Date(); today.setHours(0,0,0,0);
+          if (pd < today) {
+            document.getElementById(`ddDateError_${index}`).textContent = 'Cannot complete: task date has already passed. Update date first.';
+            document.getElementById(`ddDateError_${index}`).style.display = 'block';
+            return;
+          }
+        } catch(e) {}
+      }
+      const fi = document.getElementById(`ddImageUpload_${index}`);
+      if (isProofRequired && !(fi.files && fi.files.length > 0)) {
+        document.getElementById(`ddUploadStatus_${index}`).textContent = 'Proof required. Please upload an image.';
+        document.getElementById(`ddUploadStatus_${index}`).style.color = 'var(--dd-red)';
+        return;
+      }
+    }
+
+    if (action === 'shifted') {
+      nextDate = dateInput.value;
+      reason = document.getElementById(`ddReason_${index}`).value.trim();
+      if (!nextDate) {
+        document.getElementById(`ddDateError_${index}`).textContent = 'Please select a date';
+        document.getElementById(`ddDateError_${index}`).style.display = 'block';
+        hasError = true;
+      }
+      if (!isFirstDate && nextDate && !isEmptyPlannedDate) {
+        try {
+          const pd = ddParseDateFromText(plannedDateStr);
+          const sd = new Date(nextDate); sd.setHours(0,0,0,0);
+          isShifted = !ddAreInSameWeek(sd, pd);
+          if (isShifted && !reason) {
+            document.getElementById(`ddReasonError_${index}`).textContent = 'Reason required when shifting to a different week';
+            document.getElementById(`ddReasonError_${index}`).style.display = 'block';
+            hasError = true;
+          }
+        } catch(e) {}
+      }
+    }
+
+    if (hasError) return;
+
+    updateBtn.disabled = true; completeBtn.disabled = true;
+    updateBtn.textContent = action === 'shifted' ? 'Updating…' : 'Update';
+    completeBtn.textContent = action === 'completed' ? 'Completing…' : 'Complete';
+
+    const fi = document.getElementById(`ddImageUpload_${index}`);
+    if (fi.files && fi.files[0]) {
+      const st = document.getElementById(`ddUploadStatus_${index}`);
+      st.textContent = 'Uploading image…'; st.style.color = 'var(--dd-text-secondary)';
+      const fr = new FileReader();
+      fr.onload = function(e) {
+        const b64 = e.target.result.split(',')[1];
+        google.script.run
+          .withSuccessHandler(url => {
+            st.textContent = 'Image uploaded!'; st.style.color = 'var(--dd-green)';
+            ddCompleteTaskUpdate(index, taskId, action, nextDate, reason, isShifted, url);
+          })
+          .withFailureHandler(err => {
+            st.textContent = 'Upload failed: ' + err; st.style.color = 'var(--dd-red)';
+            updateBtn.disabled = false; completeBtn.disabled = false;
+            updateBtn.textContent = 'Update'; completeBtn.textContent = 'Complete';
+          })
+          .uploadImageToDrive(fi.files[0].name, b64, fi.files[0].type);
+      };
+      fr.readAsDataURL(fi.files[0]);
+    } else {
+      ddCompleteTaskUpdate(index, taskId, action, nextDate, reason, isShifted, null);
+    }
+  }
+
+  function ddCompleteTaskUpdate(index, taskId, action, nextDate, reason, isShifted, imageUrl) {
+    google.script.run
+      .withSuccessHandler(function() {
+        const suc = document.getElementById(`ddSuccess_${index}`);
+        if(suc) {
+          suc.textContent = action === 'shifted'
+            ? (isShifted ? 'Updated and marked as shifted!' : 'Updated successfully!')
+            : 'Marked as completed!';
+          if (imageUrl) suc.textContent += ' Image attached.';
+          suc.style.display = 'block';
+        }
+
+        if (action === 'shifted') {
+          const nd = document.getElementById(`ddNextDate_${index}`);
+          const rs = document.getElementById(`ddReason_${index}`);
+          const ind = document.getElementById(`ddShiftedIndicator_${index}`);
+          if(nd) nd.value = '';
+          if(rs) rs.value = '';
+          if (ind) ind.style.display = 'none';
+        }
+
+        const iu = document.getElementById(`ddImageUpload_${index}`);
+        const ip = document.getElementById(`ddImagePreview_${index}`);
+        const us = document.getElementById(`ddUploadStatus_${index}`);
+        if(iu) iu.value = '';
+        if(ip) ip.style.display = 'none';
+        if(us) us.textContent = '';
+
+        const ub = document.getElementById(`ddUpdateBtn_${index}`);
+        const cb = document.getElementById(`ddCompleteBtn_${index}`);
+        if (ub) { ub.disabled = false; ub.textContent = 'Update'; }
+        if (cb) { cb.disabled = false; cb.textContent = 'Complete'; }
+
+        setTimeout(() => { if (suc) suc.style.display = 'none'; }, 3000);
+
+        if (action === 'completed') {
+            ddOriginalData = ddOriginalData.filter(r => r[0] !== taskId);
+        } else if (action === 'shifted') {
+            if (isShifted) {
+                ddOriginalData = ddOriginalData.filter(r => r[0] !== taskId);
+            } else {
+                const row = ddOriginalData.find(r => r[0] === taskId);
+                if (row) row[4] = nextDate;
+            }
+        }
+
+        ddApplyFilters();
+      })
+      .withFailureHandler(function(err) {
+        const de = document.getElementById(`ddDateError_${index}`);
+        if(de) { de.textContent = 'Operation failed. Please try again.'; de.style.display = 'block'; }
+        const ub = document.getElementById(`ddUpdateBtn_${index}`);
+        const cb = document.getElementById(`ddCompleteBtn_${index}`);
+        if (ub) { ub.disabled = false; ub.textContent = 'Update'; }
+        if (cb) { cb.disabled = false; cb.textContent = 'Complete'; }
+      })
+      .updateTaskDateWithImage(taskId, nextDate, reason, action, isShifted, imageUrl);
+  }
+
+  /* ═══════════════════════════════════════════════
+     IMAGE HANDLING
+  ═══════════════════════════════════════════════ */
+  function ddHandleImageSelection(index) {
+    const fi = document.getElementById(`ddImageUpload_${index}`);
+    const st = document.getElementById(`ddUploadStatus_${index}`);
+    const prev = document.getElementById(`ddImagePreview_${index}`);
+    if (!fi.files || !fi.files[0]) return;
+    const file = fi.files[0];
+    if (file.size > 5 * 1024 * 1024) { st.textContent = 'File too large (max 5MB).'; st.style.color = 'var(--dd-red)'; return; }
+    if (!file.type.match('image.*')) { st.textContent = 'Please select an image.'; st.style.color = 'var(--dd-red)'; return; }
+    const fr = new FileReader();
+    fr.onload = e => { prev.src = e.target.result; prev.style.display = 'block'; };
+    fr.readAsDataURL(file);
+    st.textContent = 'Ready to upload on task update.'; st.style.color = 'var(--dd-text-secondary)';
+  }
+
+  /* ═══════════════════════════════════════════════
+     MODALS
+  ═══════════════════════════════════════════════ */
+  function ddShowReason(reason, taskId) {
+    document.getElementById('ddReasonModalTitle').textContent = 'Reason – Task ' + taskId;
+    document.getElementById('ddReasonContent').textContent = reason || 'No reason provided.';
+    document.getElementById('ddReasonModal').classList.add('open');
+  }
+
+  function ddShowMDRemark(remark, taskId) {
+    document.getElementById('ddMdModalTitle').textContent = 'MD Remarks – Task ' + taskId;
+    document.getElementById('ddMdRemarkContent').textContent = remark || 'No MD remarks.';
+    document.getElementById('ddMdRemarkModal').classList.add('open');
+  }
+
+  function ddShowEARemark(remark, taskId) {
+    document.getElementById('ddEaModalTitle').textContent = 'EA Remarks – Task ' + taskId;
+    document.getElementById('ddEaRemarkContent').textContent = remark || 'No EA remarks.';
+    document.getElementById('ddEaRemarkModal').classList.add('open');
+  }
+
+  function ddCloseModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  /* ═══════════════════════════════════════════════
+     HELPERS
+  ═══════════════════════════════════════════════ */
+  function ddParseDate(str) {
+    if (!str || str.trim() === '') return null;
+    const s = str.trim();
+    try {
+      if (s.includes(' ')) {
+        const [d] = s.split(' ');
+        const [day, month, year] = d.split('/');
+        const dt = new Date(+year, +month - 1, +day);
+        return isNaN(dt) ? null : dt;
+      } else {
+        const [day, month, year] = s.split('/');
+        const dt = new Date(+year, +month - 1, +day);
+        return isNaN(dt) ? null : dt;
+      }
+    } catch(e) { return null; }
+  }
+
+  function ddParseDateFromText(text) {
+    const d = ddParseDate(text);
+    if (!d) throw new Error('invalid');
+    d.setHours(0,0,0,0);
+    return d;
+  }
+
+  function ddGetNextMondayFromDate(date) {
+    const d = new Date(date);
+    const days = (8 - d.getDay()) % 7 || 7;
+    d.setDate(d.getDate() + days);
+    return d;
+  }
+
+  function ddAreInSameWeek(d1, d2) {
+    const getMonday = d => {
+      const x = new Date(d);
+      const day = x.getDay();
+      x.setDate(x.getDate() - (day === 0 ? 6 : day - 1));
+      x.setHours(0,0,0,0);
+      return x;
+    };
+    return getMonday(d1).getTime() === getMonday(d2).getTime();
+  }
+
+  function ddIsValidURL(str) {
+    try { new URL(str); return true; } catch(e) { return false; }
+  }
+
+  function ddAppendTd(tr, text) {
+    const td = document.createElement('td');
+    td.textContent = text;
+    tr.appendChild(td);
+    return td;
+  }
+
+  function ddAvatarSpan(name) {
+    if (!name) return '';
+    const initial = name.charAt(0).toUpperCase();
+    const colors = ['#3b82f6','#8b5cf6','#10b981','#f59e0b','#ef4444','#06b6d4'];
+    const c = colors[initial.charCodeAt(0) % colors.length];
+    return `<div style="display:flex;align-items:center;gap:8px">
+      <div style="width:26px;height:26px;border-radius:50%;background:${c};color:white;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0">${initial}</div>
+      <span style="font-size:13px">${name}</span>
+    </div>`;
+  }
+
+  function ddIconLink(href, tooltip, svgInner) {
+    return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="icon-link">
+      ${svgInner}
+      <span class="tooltip-text">${tooltip}</span>
+    </a>`;
+  }
+
+  function ddRemarkIcon(extraClass, title, onClick) {
+    const div = document.createElement('div');
+    div.className = 'icon-link ' + extraClass;
+    div.title = title;
+    div.innerHTML = '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+    div.onclick = onClick;
+    return div;
+  }
+</script>

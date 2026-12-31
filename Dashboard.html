@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #E2DED9;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      color: #333;
+    }
+    
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .nav-menu {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: nowrap;
+      width: 100%;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .nav-logo img {
+      height: 40px;
+      max-height: 40px;
+      object-fit: contain;
+    }
+    
+.nav-link {
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: white;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  font-size: 13px;
+  margin-right: 4px;
+}
+
+.nav-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Individual nav button colors */
+.nav-link:nth-child(2) { /* Delegation */
+  background-color: #E74C3C; /* Red */
+}
+
+.nav-link:nth-child(2):hover {
+  background-color: #C0392B;
+}
+
+.nav-link:nth-child(3) { /* Doer Dashboard */
+  background-color: #3498DB; /* Blue */
+}
+
+.nav-link:nth-child(3):hover {
+  background-color: #2980B9;
+}
+
+.nav-link:nth-child(4) { /* Score Card */
+  background-color: #2ECC71; /* Green */
+}
+
+.nav-link:nth-child(4):hover {
+  background-color: #27AE60;
+}
+
+.nav-link:nth-child(5) { /* Checklist */
+  background-color: #9B59B6; /* Purple */
+}
+
+.nav-link:nth-child(5):hover {
+  background-color: #8E44AD;
+}
+
+.nav-link:nth-child(6) { /* Dashboard */
+  background-color: #F39C12; /* Orange */
+}
+
+.nav-link:nth-child(6):hover {
+  background-color: #E67E22;
+}
+
+.nav-link:nth-child(7) { /* Doer List */
+  background-color: #1ABC9C; /* Teal */
+}
+
+.nav-link:nth-child(7):hover {
+  background-color: #16A085;
+}
+
+.nav-link:nth-child(8) { /* Tasksheet */
+  background-color: #34495E; /* Dark Gray */
+}
+
+.nav-link:nth-child(8):hover {
+  background-color: #2C3E50;
+}
+
+/* Active state for all nav links */
+.nav-link.active {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+}
+    
+    .user-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .user-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: #1C2657;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(28, 38, 87, 0.2);
+    }
+    
+    .user-name {
+      font-weight: 600;
+      color: #1C2657;
+      font-size: 13px;
+    }
+    
+    .user-role {
+      color: #888;
+      font-size: 11px;
+      display: block;
+      margin-top: 1px;
+    }
+    
+    .logout-btn {
+      background-color: #D3B99B;
+      color: #1C2657;
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(211, 185, 155, 0.3);
+    }
+    
+    .logout-btn:hover {
+      background-color: #c5a688;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(211, 185, 155, 0.4);
+    }
+
+    /* Enhanced Filters Container */
+    .filters-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 20px;
+      padding: 20px;
+    }
+
+    .filters-row {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 200px;
+      flex: 1;
+    }
+
+    .filter-label {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1C2657;
+      font-size: 14px;
+    }
+
+    .filter-select {
+      padding: 12px 16px;
+      border: 2px solid rgba(211, 185, 155, 0.4);
+      border-radius: 8px;
+      background-color: white;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .filter-select:focus {
+      border-color: #1C2657;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(28, 38, 87, 0.1);
+    }
+
+    .clear-filters-btn {
+      background-color: #D3B99B;
+      color: #1C2657;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+      margin-right: 10px;
+      font-family: 'Poppins', sans-serif;
+      box-shadow: 0 4px 12px rgba(211, 185, 155, 0.3);
+    }
+
+    .clear-filters-btn:hover {
+      background-color: #c5a688;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(211, 185, 155, 0.4);
+    }
+
+    #submitBtn {
+      background-color: #1C2657;
+      color: white;
+      box-shadow: 0 4px 12px rgba(28, 38, 87, 0.2);
+    }
+
+    #submitBtn:hover {
+      background-color: #151f45;
+      box-shadow: 0 6px 16px rgba(28, 38, 87, 0.3);
+    }
+
+    #submitBtn:disabled {
+      background-color: #888;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Table Container */
+    .table-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+    }
+    
+    th, td {
+      padding: 15px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(211, 185, 155, 0.3);
+      font-size: 13px;
+    }
+    
+    th {
+      background: rgba(28, 38, 87, 0.05);
+      color: #1C2657;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    /* Enhanced Color Coding for Columns */
+    /* Green column headers and cells */
+    th:nth-child(3), th:nth-child(6), th:nth-child(9) {
+      background: rgba(28, 140, 84, 0.1) !important;
+      color: #1C8C54;
+      border-left: 4px solid #1C8C54;
+    }
+
+    td:nth-child(3), td:nth-child(6), td:nth-child(9) {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(28, 140, 84, 0.05) 100%);
+      border-left: 3px solid #1C8C54;
+    }
+
+    /* Yellow column headers and cells */
+    th:nth-child(4), th:nth-child(7), th:nth-child(10) {
+      background: rgba(211, 185, 155, 0.2) !important;
+      color: #8B6914;
+      border-left: 4px solid #D3B99B;
+    }
+
+    td:nth-child(4), td:nth-child(7), td:nth-child(10) {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(211, 185, 155, 0.1) 100%);
+      border-left: 3px solid #D3B99B;
+    }
+
+    /* Red column headers and cells */
+    th:nth-child(5), th:nth-child(8), th:nth-child(11) {
+      background: rgba(229, 77, 77, 0.1) !important;
+      color: #E54D4D;
+      border-left: 4px solid #E54D4D;
+    }
+
+    td:nth-child(5), td:nth-child(8), td:nth-child(11) {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(229, 77, 77, 0.05) 100%);
+      border-left: 3px solid #E54D4D;
+    }
+
+    /* Name and Week columns - neutral styling */
+    th:nth-child(1), th:nth-child(2) {
+      background: rgba(28, 38, 87, 0.05) !important;
+      color: #1C2657;
+      border-left: 4px solid #1C2657;
+    }
+
+    td:nth-child(1), td:nth-child(2) {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(28, 38, 87, 0.05) 100%);
+      font-weight: 500;
+      border-left: 3px solid #1C2657;
+    }
+
+    /* Enhanced Hover effects for rows */
+    tr:hover td:nth-child(3), tr:hover td:nth-child(6), tr:hover td:nth-child(9) {
+      background: rgba(28, 140, 84, 0.15);
+      transform: translateY(-1px);
+    }
+
+    tr:hover td:nth-child(4), tr:hover td:nth-child(7), tr:hover td:nth-child(10) {
+      background: rgba(211, 185, 155, 0.25);
+      transform: translateY(-1px);
+    }
+
+    tr:hover td:nth-child(5), tr:hover td:nth-child(8), tr:hover td:nth-child(11) {
+      background: rgba(229, 77, 77, 0.15);
+      transform: translateY(-1px);
+    }
+
+    tr:hover td:nth-child(1), tr:hover td:nth-child(2) {
+      background: rgba(28, 38, 87, 0.1);
+      transform: translateY(-1px);
+    }
+
+    tr:hover {
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #666;
+      font-size: 16px;
+    }
+
+    /* Enhanced Input Cells */
+    .input-cell {
+      padding: 8px 12px;
+      border: 2px solid rgba(211, 185, 155, 0.4);
+      border-radius: 8px;
+      width: 70px;
+      text-align: center;
+      font-size: 14px;
+      background-color: white;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+    }
+
+    /* Green input cells */
+    td:nth-child(9) .input-cell {
+      border-color: #1C8C54;
+      background: linear-gradient(135deg, rgba(28, 140, 84, 0.05) 0%, rgba(28, 140, 84, 0.02) 100%);
+    }
+
+    td:nth-child(9) .input-cell:focus {
+      border-color: #1C8C54;
+      box-shadow: 0 0 0 4px rgba(28, 140, 84, 0.1);
+      transform: scale(1.05);
+    }
+
+    /* Yellow input cells */
+    td:nth-child(10) .input-cell {
+      border-color: #D3B99B;
+      background: linear-gradient(135deg, rgba(211, 185, 155, 0.1) 0%, rgba(211, 185, 155, 0.05) 100%);
+    }
+
+    td:nth-child(10) .input-cell:focus {
+      border-color: #D3B99B;
+      box-shadow: 0 0 0 4px rgba(211, 185, 155, 0.2);
+      transform: scale(1.05);
+    }
+
+    /* Red input cells */
+    td:nth-child(11) .input-cell {
+      border-color: #E54D4D;
+      background: linear-gradient(135deg, rgba(229, 77, 77, 0.05) 0%, rgba(229, 77, 77, 0.02) 100%);
+    }
+
+    td:nth-child(11) .input-cell:focus {
+      border-color: #E54D4D;
+      box-shadow: 0 0 0 4px rgba(229, 77, 77, 0.1);
+      transform: scale(1.05);
+    }
+
+    .input-cell:focus {
+      outline: none;
+    }
+
+    /* Messages */
+    .saving-message {
+      margin-top: 15px;
+      color: #666;
+      font-style: italic;
+      font-size: 14px;
+    }
+
+    .success-message {
+      color: #1C8C54;
+      font-weight: 600;
+    }
+
+    .error-message {
+      color: #E54D4D;
+      font-weight: 600;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .nav-left {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .nav-logo {
+        margin-right: 5px;
+      }
+
+      .nav-logo img {
+        height: 35px;
+        max-height: 35px;
+      }
+      
+      .user-container {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 10px;
+      }
+
+      .filters-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .filter-group {
+        width: 100%;
+        min-width: auto;
+      }
+
+      .clear-filters-btn {
+        width: 100%;
+        margin-top: 15px;
+        margin-right: 0;
+      }
+
+      th, td {
+        padding: 10px 8px;
+        font-size: 12px;
+      }
+
+      .input-cell {
+        width: 60px;
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 15px;
+      }
+
+      .nav-left {
+        width: 100%;
+        justify-content: flex-start;
+        margin-bottom: 10px;
+      }
+
+      .nav-logo img {
+        height: 30px;
+        max-height: 30px;
+      }
+
+      .filters-container, .table-container {
+        border-radius: 12px;
+      }
+
+      .nav-menu {
+        border-radius: 12px;
+      }
+    }
+
+    /* Additional styles for the multi-level header */
+    table th {
+      border: 1px solid rgba(211, 185, 155, 0.3);
+    }
+
+    /* Upper header styling */
+    th[colspan="3"] {
+      background: rgba(28, 38, 87, 0.05) !important;
+      color: #1C2657 !important;
+      font-weight: bold;
+      text-align: center;
+      border-bottom: 2px solid rgba(211, 185, 155, 0.5);
+    }
+
+    /* Ensure rowspan headers are properly styled */
+    th[rowspan="2"] {
+      vertical-align: middle;
+      background: rgba(28, 38, 87, 0.05) !important;
+      color: #1C2657 !important;
+      border-left: 4px solid #1C2657;
+    }
+
+    /* Lower header row - keep existing color coding but adjust for second row */
+    thead tr:nth-child(2) th:nth-child(1), /* Green columns */
+    thead tr:nth-child(2) th:nth-child(4),
+    thead tr:nth-child(2) th:nth-child(7) {
+      background: rgba(28, 140, 84, 0.1) !important;
+      color: #1C8C54;
+      border-left: 4px solid #1C8C54;
+    }
+
+    thead tr:nth-child(2) th:nth-child(2), /* Yellow columns */
+    thead tr:nth-child(2) th:nth-child(5),
+    thead tr:nth-child(2) th:nth-child(8) {
+      background: rgba(211, 185, 155, 0.2) !important;
+      color: #8B6914;
+      border-left: 4px solid #D3B99B;
+    }
+
+    thead tr:nth-child(2) th:nth-child(3), /* Red columns */
+    thead tr:nth-child(2) th:nth-child(6),
+    thead tr:nth-child(2) th:nth-child(9) {
+      background: rgba(229, 77, 77, 0.1) !important;
+      color: #E54D4D;
+      border-left: 4px solid #E54D4D;
+    }
+    /* ===== MOBILE RESPONSIVE - ADD TO ALL FILES ===== */
+@media (max-width: 768px) {
+  /* Hide sidebar, full-width main */
+  .sidebar, aside.sidebar { display: none !important; }
+  .main, .main-content, div.main { margin-left: 0 !important; width: 100% !important; }
+
+  /* Mobile top nav bar */
+  .topbar, header.topbar, header.top-header {
+    padding: 0 12px !important;
+    height: auto !important;
+    min-height: 56px !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+  }
+
+  /* Hide nav pills on mobile (topbar) */
+  .topbar .nav-pill { display: none !important; }
+
+  /* Page content padding */
+  .content, .page-content, .page-body, .page, div.container { padding: 12px !important; }
+
+  /* Stat tiles/cards - 2 columns on mobile */
+  .tiles-grid, .stats-grid, .stats-row, .summary-strip,
+  .doer-stats-container, .leaderboard-section {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    display: grid !important;
+  }
+
+  /* Tile font sizes */
+  .tile-value, .stat-value, .ms-val { font-size: 20px !important; }
+  .tile-label, .stat-label, .ms-label { font-size: 12px !important; }
+  .tile-sub, .stat-sub, .ms-sub { font-size: 10px !important; }
+  .tile { padding: 12px 14px !important; gap: 10px !important; }
+  .tile-icon, .stat-icon, .stat-icon-wrap, .ms-icon {
+    width: 34px !important; height: 34px !important;
+  }
+  .tile-icon svg, .stat-icon svg { width: 16px !important; height: 16px !important; }
+
+  /* Filters */
+  .filters-row, .filter-row, .filter-fields, .filter-grid,
+  .filters-row, div.filters-row {
+    flex-direction: column !important;
+    display: flex !important;
+    gap: 10px !important;
+  }
+  .filter-group, .ff-group, .filter-group.date-filter-group {
+    width: 100% !important;
+    min-width: unset !important;
+    max-width: none !important;
+    flex: unset !important;
+  }
+  .date-range-row, .date-pair, .date-inputs {
+    flex-direction: row !important;
+    gap: 6px !important;
+  }
+  .date-range-row input[type="date"], .filter-date-wrap input,
+  .ff-date { font-size: 12px !important; padding: 8px 8px !important; }
+
+  /* Filter action buttons row */
+  .filters-actions, .filter-btns, .hero-actions {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    margin-top: 10px !important;
+    width: 100% !important;
+  }
+  .filters-actions .btn, .filter-btns .btn, .hero-actions .btn,
+  .btn-export, .btn-assign, .btn-outline, .btn-primary,
+  .btn-success, .btn-amber, .btn-warning, .btn-gold {
+    width: 100% !important;
+    justify-content: center !important;
+    font-size: 13px !important;
+    padding: 10px 14px !important;
+  }
+
+  /* Page hero header */
+  .page-header, .page-hero {
+    flex-direction: column !important;
+    gap: 14px !important;
+    padding: 18px !important;
+  }
+  .page-header h1, .hero-text h1 { font-size: 18px !important; }
+  .page-header p, .hero-text p { font-size: 12px !important; }
+  .add-new-btn { width: 100% !important; justify-content: center !important; }
+
+  /* Filter cards */
+  .filter-card, .filters-card, .filter-section { padding: 14px !important; }
+  .filter-header, .filters-header, .filter-top {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+  .clear-all-btn, .btn-clear, .reset-btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Summary strip - single column for overall card */
+  .summary-strip { grid-template-columns: 1fr 1fr !important; }
+  .overall-card { grid-column: 1 / -1 !important; }
+
+  /* Table card header */
+  .tasklist-header, .table-card-header, .tc-header,
+  .table-section-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    padding: 14px !important;
+  }
+  .tasklist-actions, .tc-actions { width: 100% !important; }
+  .search-wrap { max-width: none !important; width: 100% !important; }
+
+  /* Table wrapper - horizontal scroll */
+  .table-wrapper, .table-wrap {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    max-height: 55vh !important;
+  }
+  table { min-width: 700px; }
+  thead th, tbody td { padding: 9px 10px !important; font-size: 12px !important; }
+
+  /* Table footer */
+  .table-footer, .tc-footer {
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding: 12px !important;
+    align-items: flex-start !important;
+  }
+  .rows-select, .pagination { width: 100% !important; justify-content: center !important; }
+
+  /* Modals */
+  .modal-content, .modal-content.remarks-modal-content {
+    width: 95% !important;
+    margin: 10px auto !important;
+    max-height: 92vh !important;
+  }
+  .modal-header h2 { font-size: 14px !important; }
+  .modal-body { padding: 14px !important; max-height: 65vh !important; }
+  .modal-footer, .form-actions { padding: 12px 14px !important; gap: 8px !important; }
+  .btn-modal-submit, .btn-modal-cancel, .submit-btn, .cancel-btn, .delete-btn, .update-btn {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+  .modal-actions { flex-direction: column !important; }
+
+  /* Doer action panel (expand row) */
+  .action-panel {
+    grid-template-columns: 1fr !important;
+    padding: 14px !important;
+    gap: 12px !important;
+  }
+  .action-btns-row { flex-direction: column !important; gap: 8px !important; }
+  .btn-update, .btn-complete, .btn-cancel { width: 100% !important; }
+
+  /* Doer stats cards */
+  .doer-card { padding: 14px !important; }
+  .doer-metrics { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  .metric-value { font-size: 18px !important; }
+
+  /* Scorecard leaderboard */
+  .leaderboard-section { flex-direction: column !important; }
+  .leader-card { min-width: unset !important; }
+
+  /* Setting page */
+  .page-header.setting { padding: 16px !important; }
+  .stats-grid { grid-template-columns: 1fr 1fr !important; }
+
+  /* Bulk actions bar */
+  .bulk-actions-bar {
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding: 12px !important;
+  }
+  .bulk-actions-buttons { flex-wrap: wrap !important; width: 100% !important; }
+  .bulk-action-button { flex: 1 !important; justify-content: center !important; }
+
+  /* Toast notifications */
+  .toast-container { left: 10px !important; right: 10px !important; bottom: 10px !important; }
+  .toast { min-width: unset !important; }
+
+  /* Checklist hero actions */
+  #addTaskBtn, #editDeleteBtn, #dueTasks, #todayTasks, #resetFilters {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+  .tiles-grid, .stats-grid, .stats-row {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .tile-value, .stat-value { font-size: 18px !important; }
+  .summary-strip { grid-template-columns: 1fr 1fr !important; }
+  .topbar-right .topbar-user .role,
+  .topbar-right .topbar-user .user-role { display: none !important; }
+}
+
+/* Sidebar Toggle & Responsive Layout Styles */
+.sidebar {
+  transition: width 0.25s ease;
+}
+.main {
+  transition: margin-left 0.25s ease;
+}
+.sidebar.collapsed {
+  width: 0 !important;
+  min-width: 0 !important;
+  overflow: hidden;
+  border: none;
+}
+.main.sidebar-collapsed {
+  margin-left: 0 !important;
+}
+.main.sidebar-collapsed, .main-content.sidebar-collapsed {
+  margin-left: 0 !important;
+}
+.sidebar-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  background: rgba(28, 38, 87, 0.1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 15px;
+  transition: all 0.2s;
+}
+.sidebar-toggle-btn:hover { background: var(--navy-dim); }
+css.pill-teal { background: #E6FFFA; color: #0D9488; }
+.pill-teal.active { background: #0D9488; color: white; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navigation Menu -->
+    <div class="nav-menu">
+      <div class="nav-container">
+        <div class="nav-left">
+  <div class="nav-logo">
+    
+  </div>
+    <a href="<?= ScriptApp.getService().getUrl(); ?>?page=index" class="nav-link">Delegation</a>
+    <a href="<?= ScriptApp.getService().getUrl(); ?>?page=doer" class="nav-link">Doer Dashboard</a>
+    <a href="<?= ScriptApp.getService().getUrl(); ?>?page=scorecard" class="nav-link">Score Card</a>
+    <a href="<?= ScriptApp.getService().getUrl(); ?>?page=checklist" class="nav-link">Checklist</a>          
+    <a href="<?= ScriptApp.getService().getUrl(); ?>?page=Setting" class="nav-link">Doer List</a>
+  </div>
+   
+        <!-- User info and logout container -->
+        <div class="user-container">
+          <div class="user-info">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span>
+              <span class="user-name" id="userName">User Name</span>
+              <span class="user-role" id="userRole">Admin</span>
+            </span>
+          </div>
+          <a href="<?= ScriptApp.getService().getUrl(); ?>?page=logout" class="logout-btn">Logout</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enhanced Filters Container -->
+    <div class="filters-container">
+      <div class="filters-row">
+        <div class="filter-group">
+          <label class="filter-label" for="nameFilter">Filter by Name:</label>
+          <select id="nameFilter" class="filter-select" onchange="applyFilters()">
+            <option value="">All Names</option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label" for="weekFilter">Filter by Week:</label>
+          <select id="weekFilter" class="filter-select" onchange="applyFilters()">
+            <option value="">All Weeks</option>
+          </select>
+        </div>
+        
+        <button class="clear-filters-btn" onclick="clearFilters()">Clear All Filters</button>   
+        <button class="clear-filters-btn" onclick="submitScores()" id="submitBtn">Submit Scores</button>
+        <div id="submitMessage" class="saving-message"></div>
+      </div>
+    </div>
+
+    <!-- Table Container -->
+    <div class="table-container">
+      <div class="table-wrapper">
+        <div id="loading" class="loading">Loading data...</div>
+          <table id="scoreTable" style="display: none;">
+            <thead>
+              <!-- Upper header row -->
+              <tr>
+                <th rowspan="2" style="vertical-align: middle;">Name</th>
+                <th rowspan="2" style="vertical-align: middle;">Week</th>
+                <th colspan="3" style="text-align: center;" id="previousWeekHeader">Promised Score</th>
+                <th colspan="3" style="text-align: center;" id="currentWeekHeader">Current Week Scores</th>
+                <th colspan="3" style="text-align: center;" id="inputWeekHeader">Input New Scores</th>
+              </tr>
+              <!-- Lower header row -->
+              <tr>
+                <th>Green</th>
+                <th>Yellow</th>
+                <th>Red</th>
+                <th>Green</th>
+                <th>Yellow</th>
+                <th>Red</th>
+                <th>Green</th>
+                <th>Yellow</th>
+                <th>Red</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+            </tbody>
+          </table>
+      </div>
+    </div>
+  </div>
+
+<script>
+let originalData = [];
+
+// Make sure user data is loaded and displayed
+document.addEventListener('DOMContentLoaded', function() {
+  // User session is already included in the page by includeUserData()
+  const userData = <?!= includeUserData(); ?>;
+  
+  // Check if user data exists and user elements exist
+  if (userData) {
+    // Get the user info elements
+    const userNameElement = document.getElementById('userName');
+    const userRoleElement = document.getElementById('userRole');
+    const userAvatarElement = document.getElementById('userAvatar');
+    
+    // Update user info if elements exist
+    if (userNameElement) userNameElement.textContent = userData.name;
+    if (userRoleElement) userRoleElement.textContent = userData.role;
+    if (userAvatarElement) userAvatarElement.textContent = userData.name.charAt(0).toUpperCase();
+  }
+});
+
+window.onload = function() {
+  // Get user session data
+  const userData = <?!= includeUserData(); ?>;
+  
+  if (userData) {
+    // Display user info
+    const userNameElement = document.getElementById('userName');
+    const userRoleElement = document.getElementById('userRole');
+    const userAvatarElement = document.getElementById('userAvatar');
+    
+    if (userNameElement && userRoleElement && userAvatarElement) {
+      userNameElement.textContent = userData.name;
+      userRoleElement.textContent = userData.role;
+      
+      // Set avatar initial
+      const initialLetter = userData.name.charAt(0).toUpperCase();
+      userAvatarElement.textContent = initialLetter;
+    } else {
+      console.error('User info elements not found in DOM');
+    }
+    
+    // Load data
+    loadData();
+
+  } else {
+    // Redirect to login if no valid session
+    window.location.href = '<?= ScriptApp.getService().getUrl(); ?>?page=logout';
+  }
+};
+      
+      // Define loadData function for your existing functionality
+      function loadData() {
+        google.script.run
+          .withSuccessHandler(initializeData)
+          .withFailureHandler(showError)
+          .getDashboardData();
+          
+      }
+
+function initializeData(data) {
+  originalData = data;
+
+  displayData(data);
+
+}
+
+
+
+function displayData(data) {
+  const tableBody = document.getElementById('tableBody');
+  const loadingDiv = document.getElementById('loading');
+  const table = document.getElementById('scoreTable');
+  
+  tableBody.innerHTML = '';
+  
+  data.forEach((row, rowIndex) => {
+    const tr = document.createElement('tr');
+    
+    row.forEach((cell, cellIndex) => {
+      const td = document.createElement('td');
+      
+      // Make last 3 columns (Green, Yellow, Red) editable
+      if (cellIndex >= row.length - 3) {
+        const input = document.createElement('input');
+        input.type = 'number';
+        input.className = 'input-cell';
+        
+        // Format the value to 2 decimal places if it's a number
+        let formattedValue = '';
+        if (cell !== null && cell !== undefined && cell !== '') {
+          const numValue = parseFloat(cell);
+          if (!isNaN(numValue)) {
+            formattedValue = numValue.toFixed(2);
+          } else {
+            formattedValue = cell;
+          }
+        }
+        
+        input.value = formattedValue;
+        input.min = '0';
+        input.max = '100';
+        input.step = '0.01';
+        
+        // Store row data for submission
+        input.setAttribute('data-name', row[0]);
+        input.setAttribute('data-week', row[1]);
+        input.setAttribute('data-column', cellIndex);
+        input.setAttribute('data-row-index', rowIndex);
+        
+        // Add event listener to format on blur (when user finishes editing)
+        input.addEventListener('blur', function() {
+          if (this.value !== '') {
+            const numValue = parseFloat(this.value);
+            if (!isNaN(numValue)) {
+              this.value = numValue.toFixed(2);
+            }
+          }
+        });
+        
+        td.appendChild(input);
+      } else {
+        // For non-editable cells, also format numbers to 2 decimal places
+        if (cell !== null && cell !== undefined && cell !== '') {
+          const numValue = parseFloat(cell);
+          if (!isNaN(numValue) && cell.toString().includes('.')) {
+            td.textContent = numValue.toFixed(2);
+          } else {
+            td.textContent = cell;
+          }
+        } else {
+          td.textContent = cell;
+        }
+      }
+      
+      tr.appendChild(td);
+    });
+    
+    tableBody.appendChild(tr);
+  });
+  
+  loadingDiv.style.display = 'none';
+  table.style.display = 'table';
+}
+
+function submitScores() {
+  const submitBtn = document.getElementById('submitBtn');
+  const submitMessage = document.getElementById('submitMessage');
+  
+  // Collect all input data
+  const inputs = document.querySelectorAll('.input-cell');
+  const scoresData = [];
+  
+  inputs.forEach(input => {
+    const name = input.getAttribute('data-name');
+    const column = input.getAttribute('data-column');
+    const value = input.value || '';
+    
+    // Find existing entry or create new one (only by name, no week)
+    let existingEntry = scoresData.find(entry => entry.name === name);
+    
+    if (!existingEntry) {
+      existingEntry = {
+        name: name,
+        green: '',
+        yellow: '',
+        red: ''
+      };
+      scoresData.push(existingEntry);
+    }
+    
+    // Map column index to score type (assuming last 3 columns are Green, Yellow, Red)
+    const totalColumns = originalData[0] ? originalData[0].length : 0;
+    if (column == totalColumns - 3) {
+      existingEntry.green = value;
+    } else if (column == totalColumns - 2) {
+      existingEntry.yellow = value;
+    } else if (column == totalColumns - 1) {
+      existingEntry.red = value;
+    }
+  });
+  
+  // Filter out entries with no input values
+  const validScoresData = scoresData.filter(entry => 
+    entry.green !== '' || entry.yellow !== '' || entry.red !== ''
+  );
+  
+  if (validScoresData.length === 0) {
+    submitMessage.textContent = 'No scores to submit';
+    submitMessage.className = 'saving-message error-message';
+    return;
+  }
+  
+  // Disable submit button and show loading message
+  submitBtn.disabled = true;
+  submitMessage.textContent = 'Saving scores...';
+  submitMessage.className = 'saving-message';
+  
+  // Call Google Apps Script function to save data
+  google.script.run
+    .withSuccessHandler(function(result) {
+      submitBtn.disabled = false;
+      submitMessage.textContent = 'Scores submitted successfully!';
+      submitMessage.className = 'saving-message success-message';
+      
+      // Clear the message after 3 seconds
+      setTimeout(() => {
+        submitMessage.textContent = '';
+        submitMessage.className = 'saving-message';
+      }, 3000);
+    })
+    .withFailureHandler(function(error) {
+      submitBtn.disabled = false;
+      submitMessage.textContent = 'Error saving scores: ' + error;
+      submitMessage.className = 'saving-message error-message';
+      console.error('Submit error:', error);
+    })
+    .savePromiseScores(validScoresData);
+}
+
+// Update the input validation to maintain 2 decimal places
+document.addEventListener('input', function(e) {
+  if (e.target.classList.contains('input-cell')) {
+    let value = parseFloat(e.target.value);
+    
+    // Validate range
+    if (!isNaN(value)) {
+      if (value < 0) {
+        e.target.value = '0.00';
+      } else if (value > 100) {
+        e.target.value = '100.00';
+      }
+    }
+  }
+});
+
+// Add this additional event listener for better formatting
+document.addEventListener('change', function(e) {
+  if (e.target.classList.contains('input-cell')) {
+    if (e.target.value !== '') {
+      const numValue = parseFloat(e.target.value);
+      if (!isNaN(numValue)) {
+        e.target.value = numValue.toFixed(2);
+      }
+    }
+  }
+});
+
+function showError(error) {
+  const loadingDiv = document.getElementById('loading');
+  loadingDiv.innerHTML = 'Error loading data: ' + error;
+  loadingDiv.style.color = 'red';
+}
+
+
+function populateFilters(data) {
+  const nameFilter = document.getElementById('nameFilter');
+  const weekFilter = document.getElementById('weekFilter');
+  
+  // Get unique names and weeks from data
+  const uniqueNames = [...new Set(data.map(row => row[0]))].sort();
+  const uniqueWeeks = [...new Set(data.map(row => row[1]))].sort();
+  
+  // Clear existing options (except "All" option)
+  nameFilter.innerHTML = '<option value="">All Names</option>';
+  weekFilter.innerHTML = '<option value="">All Weeks</option>';
+  
+  // Populate name filter
+  uniqueNames.forEach(name => {
+    if (name) { // Skip empty names
+      const option = document.createElement('option');
+      option.value = name;
+      option.textContent = name;
+      nameFilter.appendChild(option);
+    }
+  });
+  
+  // Populate week filter
+  uniqueWeeks.forEach(week => {
+    if (week) { // Skip empty weeks
+      const option = document.createElement('option');
+      option.value = week;
+      option.textContent = week;
+      weekFilter.appendChild(option);
+    }
+  });
+}
+
+// Function to parse week format and calculate previous/next weeks
+function parseWeekNumber(weekString) {
+  // Expected format: "Week 19/2025" or "19/2025"
+  const match = weekString.match(/(\d+)\/(\d+)/);
+  if (match) {
+    return {
+      week: parseInt(match[1]),
+      year: parseInt(match[2])
+    };
+  }
+  return null;
+}
+
+function formatWeekString(week, year) {
+  return `${week}/${year}`;
+}
+
+function calculateNextWeek(week, year) {
+  if (week < 52) {
+    return { week: week + 1, year: year };
+  } else {
+    // If it's week 52, go to week 1 of next year
+    return { week: 1, year: year + 1 };
+  }
+}
+
+// Function to update all week headers
+function updateWeekHeaders() {
+  const weekFilter = document.getElementById('weekFilter');
+  const previousWeekHeader = document.getElementById('previousWeekHeader');
+  const currentWeekHeader = document.getElementById('currentWeekHeader');
+  const inputWeekHeader = document.getElementById('inputWeekHeader');
+  
+  if (weekFilter && previousWeekHeader && currentWeekHeader && inputWeekHeader) {
+    const selectedWeek = weekFilter.value;
+    
+    if (selectedWeek) {
+      const parsed = parseWeekNumber(selectedWeek);
+      
+      if (parsed) {
+        // Calculate next week for input (only input increments)
+        const nextWeek = calculateNextWeek(parsed.week, parsed.year);
+        
+        // Update headers - Previous and Current use the same week number
+        previousWeekHeader.textContent = `Promised Score (${selectedWeek})`;
+        currentWeekHeader.textContent = `Score For ${selectedWeek}`;
+        inputWeekHeader.textContent = `Input New Scores (Week ${formatWeekString(nextWeek.week, nextWeek.year)})`;
+      } else {
+        // Fallback if parsing fails
+        currentWeekHeader.textContent = `Score For ${selectedWeek}`;
+        previousWeekHeader.textContent = 'Promised Score';
+        inputWeekHeader.textContent = 'Input New Scores';
+      }
+    } else {
+      // Reset to default when no week is selected
+      previousWeekHeader.textContent = 'Promised Score';
+      currentWeekHeader.textContent = 'Current Week Scores';
+      inputWeekHeader.textContent = 'Input New Scores';
+    }
+  }
+}
+
+// Update the applyFilters function to include header update
+function applyFilters() {
+  const nameFilter = document.getElementById('nameFilter').value;
+  const weekFilter = document.getElementById('weekFilter').value;
+  
+  let filteredData = originalData;
+  
+  // Apply name filter
+  if (nameFilter) {
+    filteredData = filteredData.filter(row => row[0] === nameFilter);
+  }
+  
+  // Apply week filter
+  if (weekFilter) {
+    filteredData = filteredData.filter(row => row[1] === weekFilter);
+  }
+  
+  // Update all week headers
+  updateWeekHeaders();
+  
+  displayData(filteredData);
+}
+
+// Update the clearFilters function to reset all headers
+function clearFilters() {
+  document.getElementById('nameFilter').value = '';
+  document.getElementById('weekFilter').value = '';
+  
+  // Reset all week headers
+  const previousWeekHeader = document.getElementById('previousWeekHeader');
+  const currentWeekHeader = document.getElementById('currentWeekHeader');
+  const inputWeekHeader = document.getElementById('inputWeekHeader');
+  
+  if (previousWeekHeader) previousWeekHeader.textContent = 'Promised Score';
+  if (currentWeekHeader) currentWeekHeader.textContent = 'Current Week Scores';
+  if (inputWeekHeader) inputWeekHeader.textContent = 'Input New Scores';
+  
+  displayData(originalData);
+}
+
+// Add event listener to week filter for immediate header update
+document.addEventListener('DOMContentLoaded', function() {
+  const weekFilter = document.getElementById('weekFilter');
+  if (weekFilter) {
+    weekFilter.addEventListener('change', function() {
+      updateWeekHeaders();
+    });
+  }
+});
+
+// Update your existing initializeData function
+function initializeData(data) {
+  originalData = data;
+  populateFilters(data); // Add this line
+  displayData(data);
+}
+let sidebarOpen = true;
+function toggleSidebar() {
+  const sidebar = document.querySelector('.sidebar');
+  const main = document.querySelector('.main') || document.querySelector('.main-content');
+  const icon = document.getElementById('toggleIcon');
+  const label = document.getElementById('toggleLabel');
+  
+  sidebarOpen = !sidebarOpen;
+  
+  if (sidebarOpen) {
+    sidebar.classList.remove('collapsed');
+    main.classList.remove('sidebar-collapsed');
+    icon.innerHTML = '<rect x="3" y="3" width="7" height="18"/><line x1="14" y1="3" x2="14" y2="21"/><line x1="14" y1="12" x2="21" y2="12"/>';
+    label.textContent = 'Hide Menu';
+  } else {
+    sidebar.classList.add('collapsed');
+    main.classList.add('sidebar-collapsed');
+    icon.innerHTML = '<rect x="14" y="3" width="7" height="18"/><line x1="10" y1="3" x2="10" y2="21"/><line x1="3" y1="12" x2="10" y2="12"/>';
+    label.textContent = 'Show Menu';
+  }
+}
+      </script>
+    </div>
+  </body>
+</html>

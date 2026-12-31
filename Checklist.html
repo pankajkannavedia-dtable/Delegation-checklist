@@ -1,0 +1,2747 @@
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    .cl-scope *, .cl-scope *::before, .cl-scope *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    .cl-scope {
+    --cl-primary: #262262;
+--cl-primary-light: #EDEBFA;
+--cl-primary-dark: #1C1740;
+      --cl-surface: #FFFFFF;
+      --cl-surface-secondary: #F8FAFC;
+      --cl-border: #E2E8F0;
+      --cl-text-primary: #0F172A;
+      --cl-text-secondary: #64748B;
+      --cl-text-muted: #94A3B8;
+      --cl-success: #10B981;
+      --cl-success-light: #ECFDF5;
+      --cl-warning: #F59E0B;
+      --cl-warning-light: #FFFBEB;
+      --cl-danger: #EF4444;
+      --cl-danger-light: #FEF2F2;
+      --cl-info: #3B82F6;
+      --cl-info-light: #EFF6FF;
+      --cl-radius: 12px;
+      --cl-radius-sm: 8px;
+      --cl-shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+      --cl-shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);
+      --cl-shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+      font-family: 'Inter', sans-serif;
+      background-color: #F1F5F9;
+      color: var(--cl-text-primary);
+      display: block;
+      min-height: 100%;
+    }
+
+    /* ===== PAGE CONTENT ===== */
+    .cl-scope .page-content { padding: 24px 28px; flex: 1; }
+
+    /* ===== PAGE HERO ===== */
+    .cl-scope .page-hero { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; }
+    .cl-scope .hero-text h1 { font-size: 22px; font-weight: 700; color: var(--cl-text-primary); margin-bottom: 4px; }
+    .cl-scope .hero-text p { font-size: 13.5px; color: var(--cl-text-secondary); }
+    .cl-scope .hero-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* ===== BUTTONS ===== */
+    .cl-scope .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: var(--cl-radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; border: none; white-space: nowrap; font-family: 'Inter', sans-serif; }
+    .cl-scope .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .cl-scope .btn-warning { background: var(--cl-warning-light); color: #92400E; border: 1px solid #FDE68A; }
+    .cl-scope .btn-warning:hover { background: #FEF3C7; border-color: var(--cl-warning); }
+    .cl-scope .btn-primary-outline { background: var(--cl-primary-light); color: var(--cl-primary); border: 1px solid #C7D2FE; }
+    .cl-scope .btn-primary-outline:hover { background: #E0E7FF; }
+    .cl-scope .btn-secondary { background: var(--cl-surface); color: var(--cl-text-secondary); border: 1px solid var(--cl-border); }
+    .cl-scope .btn-secondary:hover { background: var(--cl-surface-secondary); }
+    .cl-scope .btn-primary { background: var(--cl-primary); color: white; border: 1px solid var(--cl-primary); }
+    .cl-scope .btn-primary:hover { background: var(--cl-primary-dark); border-color: var(--cl-primary-dark); }
+    .cl-scope .btn-gold { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .cl-scope .btn-gold:hover { background: #FDE68A; }
+    .cl-scope .btn-more { width: 34px; height: 34px; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--cl-surface); border: 1px solid var(--cl-border); border-radius: var(--cl-radius-sm); color: var(--cl-text-secondary); cursor: pointer; transition: all 0.2s; }
+    .cl-scope .btn-more:hover { background: var(--cl-surface-secondary); }
+
+    /* ===== STATS CARDS ===== */
+    .cl-scope .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 24px; }
+    .cl-scope .stat-card { background: var(--cl-surface); border-radius: var(--cl-radius); padding: 20px; border: 1px solid var(--cl-border); box-shadow: var(--cl-shadow-sm); display: flex; align-items: center; gap: 16px; transition: all 0.2s; }
+    .cl-scope .stat-card:hover { box-shadow: var(--cl-shadow); transform: translateY(-1px); }
+    .cl-scope .stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cl-scope .stat-icon svg { width: 22px; height: 22px; }
+    .cl-scope .stat-icon.total { background: #EEF2FF; color: var(--cl-primary); }
+    .cl-scope .stat-icon.pending { background: #FFFBEB; color: var(--cl-warning); }
+    .cl-scope .stat-icon.completed { background: #ECFDF5; color: var(--cl-success); }
+    .cl-scope .stat-icon.overdue { background: #FEF2F2; color: var(--cl-danger); }
+    .cl-scope .stat-icon.rate { background: #F0FDF4; color: #16A34A; }
+    .cl-scope .stat-value { font-size: 26px; font-weight: 700; color: var(--cl-text-primary); line-height: 1; margin-bottom: 4px; }
+    .cl-scope .stat-label { font-size: 12px; font-weight: 500; color: var(--cl-text-secondary); margin-bottom: 2px; }
+    .cl-scope .stat-sub { font-size: 11px; color: var(--cl-text-muted); }
+
+    /* ===== DOER CARDS ===== */
+    .cl-scope .doer-stats-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .cl-scope .doer-card { background: var(--cl-surface); border-radius: var(--cl-radius); padding: 18px; border: 1px solid var(--cl-border); box-shadow: var(--cl-shadow-sm); transition: all 0.25s; }
+    .cl-scope .doer-card:hover { box-shadow: var(--cl-shadow); transform: translateY(-2px); }
+    .cl-scope .doer-header { display: flex; align-items: center; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--cl-border); }
+    .cl-scope .doer-avatar { width: 42px; height: 42px; border-radius: 10px; background: var(--cl-primary); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: white; margin-right: 12px; flex-shrink: 0; }
+    .cl-scope .doer-name { font-size: 14px; font-weight: 600; color: var(--cl-text-primary); margin: 0 0 3px 0; }
+    .cl-scope .doer-email { font-size: 11px; color: var(--cl-text-muted); margin: 0; }
+    .cl-scope .doer-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+    .cl-scope .metric-value { font-size: 20px; font-weight: 700; color: var(--cl-text-primary); margin-bottom: 2px; }
+    .cl-scope .metric-label { font-size: 11px; color: var(--cl-text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500; }
+    .cl-scope .progress-bar-container { margin-bottom: 10px; }
+    .cl-scope .progress-bar-label { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .cl-scope .progress-bar-title { font-size: 11px; font-weight: 500; color: var(--cl-text-secondary); }
+    .cl-scope .progress-bar-value { font-size: 11px; font-weight: 600; color: var(--cl-text-primary); }
+    .cl-scope .progress-bar { height: 5px; background: var(--cl-border); border-radius: 99px; overflow: hidden; }
+    .cl-scope .progress-bar-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+    .cl-scope .progress-completion { background: var(--cl-success); }
+    .cl-scope .progress-pending { background: var(--cl-warning); }
+    .cl-scope .progress-late { background: var(--cl-danger); }
+
+    /* ===== FILTER SECTION ===== */
+    .cl-scope .filter-section { background: var(--cl-surface); border-radius: var(--cl-radius); border: 1px solid var(--cl-border); padding: 20px; margin-bottom: 20px; box-shadow: var(--cl-shadow-sm); }
+    .cl-scope .filter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .cl-scope .filter-label { display: block; font-size: 12px; font-weight: 600; color: var(--cl-text-secondary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .cl-scope .filter-input {
+      width: 100%; padding: 8px 12px; border: 1px solid var(--cl-border); border-radius: var(--cl-radius-sm); font-size: 13px;
+      background: var(--cl-surface); color: var(--cl-text-primary); transition: all 0.2s; font-family: 'Inter', sans-serif;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center; padding-right: 30px;
+    }
+    .cl-scope .filter-input:focus { border-color: var(--cl-primary); outline: none; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
+    .cl-scope input.filter-input { background-image: none; padding-right: 12px; }
+    .cl-scope .date-filter-group { grid-column: span 2; }
+    .cl-scope .date-inputs { display: flex; gap: 8px; align-items: center; }
+    .cl-scope .date-sep { font-size: 12px; color: var(--cl-text-muted); flex-shrink: 0; }
+    .cl-scope .filter-actions-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .cl-scope .active-filters { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+    .cl-scope .filter-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--cl-primary-light); color: var(--cl-primary); border-radius: 99px; padding: 4px 10px; font-size: 12px; font-weight: 500; border: 1px solid #C7D2FE; }
+    .cl-scope .filter-tag-close { cursor: pointer; font-weight: 700; color: var(--cl-primary); line-height: 1; font-size: 14px; }
+
+    /* ===== BULK ACTIONS ===== */
+    .cl-scope .bulk-actions-bar { background: var(--cl-primary); color: white; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-radius: var(--cl-radius-sm); box-shadow: var(--cl-shadow); animation: clSlideDown 0.3s ease; flex-wrap: wrap; gap: 10px; }
+    @keyframes clSlideDown { from { transform: translateY(-10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .cl-scope .bulk-actions-count { font-size: 14px; font-weight: 500; }
+    .cl-scope .bulk-actions-count span { font-weight: 700; color: #C7D2FE; }
+    .cl-scope .bulk-actions-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cl-scope .bulk-action-button { display: flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; color: white; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+    .cl-scope .bulk-action-button.md-button { background: var(--cl-success); }
+    .cl-scope .bulk-action-button.md-button:hover { background: #059669; }
+    .cl-scope .bulk-action-button.ea-button { background: rgba(255,255,255,0.2); color: white; }
+    .cl-scope .bulk-action-button.ea-button:hover { background: rgba(255,255,255,0.3); }
+    .cl-scope .bulk-action-button.clear-button { background: rgba(255,255,255,0.15); }
+    .cl-scope .bulk-action-button.clear-button:hover { background: rgba(255,255,255,0.25); }
+
+    /* ===== TABLE ===== */
+    .cl-scope .table-container { background: var(--cl-surface); border-radius: var(--cl-radius); border: 1px solid var(--cl-border); box-shadow: var(--cl-shadow-sm); overflow: hidden; }
+    .cl-scope .table-wrapper { overflow-x: auto; max-height: 65vh; overflow-y: auto; }
+    .cl-scope table { width: 100%; border-collapse: collapse; }
+    .cl-scope th {
+      padding: 11px 14px; text-align: left; font-size: 11.5px; font-weight: 600; color: var(--cl-text-muted);
+      text-transform: uppercase; letter-spacing: 0.5px; background: var(--cl-surface-secondary); border-bottom: 1px solid var(--cl-border);
+      position: sticky; top: 0; z-index: 10; white-space: nowrap;
+    }
+    .cl-scope td { padding: 11px 14px; font-size: 13px; color: var(--cl-text-primary); border-bottom: 1px solid var(--cl-border); vertical-align: middle; }
+    .cl-scope tr:last-child td { border-bottom: none; }
+    .cl-scope tr:hover td { background: #F8FAFF; }
+    .cl-scope tr.selected-row td { background: var(--cl-primary-light); }
+    .cl-scope tr.selected-row:hover td { background: #E0E7FF; }
+
+    .cl-scope th:nth-child(12), .cl-scope td:nth-child(12) { display: none; }
+
+    .cl-scope .assignee-cell { display: flex; align-items: center; gap: 8px; }
+    .cl-scope .assignee-avatar { width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: white; flex-shrink: 0; }
+    .cl-scope .assignee-name { font-weight: 500; font-size: 13px; }
+
+    .cl-scope .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 600; }
+    .cl-scope .status-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .cl-scope .status-badge.pending { background: var(--cl-warning-light); color: #92400E; }
+    .cl-scope .status-badge.pending::before { background: var(--cl-warning); }
+    .cl-scope .status-badge.completed { background: var(--cl-success-light); color: #065F46; }
+    .cl-scope .status-badge.completed::before { background: var(--cl-success); }
+    .cl-scope .status-badge.overdue { background: var(--cl-danger-light); color: #991B1B; }
+    .cl-scope .status-badge.overdue::before { background: var(--cl-danger); }
+
+    .cl-scope .freq-badge { display: inline-flex; padding: 3px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+    .cl-scope .freq-badge.daily { background: #EFF6FF; color: #1D4ED8; }
+    .cl-scope .freq-badge.weekly { background: #F0FDF4; color: #15803D; }
+    .cl-scope .freq-badge.monthly { background: #FFF7ED; color: #C2410C; }
+    .cl-scope .freq-badge.quarterly { background: #FAF5FF; color: #6D28D9; }
+    .cl-scope .freq-badge.yearly { background: #FFF1F2; color: #BE123C; }
+
+    .cl-scope .proof-yes { color: var(--cl-success); font-weight: 600; font-size: 12px; }
+    .cl-scope .proof-no { color: var(--cl-text-muted); font-size: 12px; }
+
+    .cl-scope .update-button { padding: 5px 12px; background: var(--cl-primary); color: white; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+    .cl-scope .update-button:hover { background: var(--cl-primary-dark); }
+
+    .cl-scope .remarks-icon {
+      display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px;
+      background: var(--cl-surface-secondary); color: var(--cl-text-secondary); cursor: pointer; border: 1px solid var(--cl-border);
+      transition: all 0.2s; position: relative;
+    }
+    .cl-scope .remarks-icon:hover { background: var(--cl-primary-light); color: var(--cl-primary); border-color: var(--cl-primary); }
+    .cl-scope .remarks-count {
+      position: absolute; top: -6px; right: -6px; background: var(--cl-danger); color: white; border-radius: 50%;
+      width: 16px; height: 16px; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+
+    .cl-scope .file-link {
+      display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px;
+      background: var(--cl-surface-secondary); color: var(--cl-text-secondary); text-decoration: none; border: 1px solid var(--cl-border);
+      transition: all 0.2s; position: relative;
+    }
+    .cl-scope .file-link:hover { background: var(--cl-success-light); color: var(--cl-success); border-color: var(--cl-success); }
+    .cl-scope .file-link .tooltip-text {
+      visibility: hidden; width: 150px; background-color: #1E293B; color: #fff; text-align: center; border-radius: 6px; padding: 6px 10px;
+      position: absolute; z-index: 1; bottom: 125%; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 0.2s;
+      font-size: 11px; white-space: nowrap; pointer-events: none;
+    }
+    .cl-scope .file-link:hover .tooltip-text { visibility: visible; opacity: 1; }
+
+    .cl-scope .remark-text-inline { font-size: 12px; color: var(--cl-text-secondary); max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; }
+
+    .cl-scope .task-checkbox, .cl-scope #clSelectAllCheckbox { width: 15px; height: 15px; cursor: pointer; accent-color: var(--cl-primary); border-radius: 4px; }
+
+    .cl-scope .loading { text-align: center; padding: 60px; color: var(--cl-text-muted); font-size: 14px; }
+
+    .cl-scope .table-footer { padding: 12px 16px; border-top: 1px solid var(--cl-border); display: flex; align-items: center; justify-content: space-between; background: var(--cl-surface); flex-wrap: wrap; gap: 10px; }
+    .cl-scope .showing-text { font-size: 13px; color: var(--cl-text-muted); }
+    .cl-scope .pagination { display: flex; align-items: center; gap: 4px; }
+    .cl-scope .page-btn { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid var(--cl-border); background: var(--cl-surface); color: var(--cl-text-secondary); transition: all 0.2s; }
+    .cl-scope .page-btn:hover { background: var(--cl-surface-secondary); }
+    .cl-scope .page-btn.active { background: var(--cl-primary); color: white; border-color: var(--cl-primary); }
+    .cl-scope .page-btn.disabled { opacity: 0.4; cursor: not-allowed; }
+    .cl-scope .rows-select { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--cl-text-secondary); }
+    .cl-scope .rows-select select { padding: 4px 8px; border: 1px solid var(--cl-border); border-radius: 6px; font-size: 13px; font-family: 'Inter', sans-serif; background: var(--cl-surface); color: var(--cl-text-primary); }
+
+    /* ===== MODALS ===== */
+    .cl-scope .modal, .modal.cl-scope { display: none; position: fixed; z-index: 1050; left: 0; top: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); overflow-y: auto; }
+    .cl-scope .modal-content { background: var(--cl-surface); margin: 8vh auto !important; position: relative; border-radius: var(--cl-radius); width: 90%; max-width: 520px; box-shadow: var(--cl-shadow-lg); animation: clModalIn 0.25s ease; }
+    @keyframes clModalIn { from { opacity: 0; transform: translateY(-20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .cl-scope .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--cl-border); display: flex; justify-content: space-between; align-items: center; }
+    .cl-scope .modal-header h2 { font-size: 16px; font-weight: 700; color: var(--cl-text-primary); }
+    .cl-scope .close { width: 32px; height: 32px; border: 1px solid var(--cl-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; color: var(--cl-text-muted); background: var(--cl-surface); transition: all 0.2s; line-height: 1; }
+    .cl-scope .close:hover { background: var(--cl-danger-light); color: var(--cl-danger); border-color: var(--cl-danger); }
+    .cl-scope .modal-body { padding: 24px; max-height: 58vh; overflow-y: auto; }
+    .cl-scope .form-group { margin-bottom: 18px; }
+    .cl-scope .form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: var(--cl-text-secondary); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .cl-scope .form-group select, .cl-scope .form-group input, .cl-scope .form-group textarea, .cl-scope .form-control {
+      width: 100%; padding: 9px 13px; border: 1px solid var(--cl-border); border-radius: var(--cl-radius-sm); font-size: 14px;
+      transition: all 0.2s; font-family: 'Inter', sans-serif; color: var(--cl-text-primary); background: var(--cl-surface);
+    }
+    .cl-scope .form-group input { width: calc(100% - 26px); }
+    .cl-scope .form-group select:focus, .cl-scope .form-group input:focus, .cl-scope .form-group textarea:focus, .cl-scope .form-control:focus { border-color: var(--cl-primary); outline: none; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
+    .cl-scope textarea.form-control { height: 90px; resize: vertical; }
+    .cl-scope .form-actions { padding: 16px 24px; border-top: 1px solid var(--cl-border); display: flex; justify-content: flex-end; gap: 10px; background: var(--cl-surface-secondary); }
+    .cl-scope .submit-btn { padding: 9px 20px; background: var(--cl-primary); color: white; border: none; border-radius: var(--cl-radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+    .cl-scope .submit-btn:hover { background: var(--cl-primary-dark); }
+    .cl-scope .cancel-btn { padding: 9px 20px; background: var(--cl-surface); color: var(--cl-text-secondary); border: 1px solid var(--cl-border); border-radius: var(--cl-radius-sm); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+    .cl-scope .cancel-btn:hover { background: var(--cl-surface-secondary); }
+    .cl-scope .delete-btn { padding: 9px 20px; background: var(--cl-danger); color: white; border: none; border-radius: var(--cl-radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+    .cl-scope .delete-btn:hover { background: #DC2626; }
+    .cl-scope .update-btn { padding: 9px 20px; background: var(--cl-primary-light); color: var(--cl-primary); border: 1px solid #C7D2FE; border-radius: var(--cl-radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+    .cl-scope .update-btn:hover { background: #E0E7FF; }
+    .cl-scope .non-functional-btn { padding: 9px 16px; background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; border-radius: var(--cl-radius-sm); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+    .cl-scope .non-functional-btn:hover { background: #FEF3C7; }
+
+    .cl-scope .alert-line { background: var(--cl-warning-light); border: 1px solid #FDE68A; border-left: 4px solid var(--cl-warning); padding: 12px 16px; border-radius: var(--cl-radius-sm); font-size: 13px; color: #92400E; margin-bottom: 20px; font-weight: 500; }
+    .cl-scope .success-message { color: var(--cl-success); text-align: center; margin-top: 12px; display: none; font-weight: 500; font-size: 13px; }
+    .cl-scope .error-message { color: var(--cl-danger); text-align: center; margin-top: 12px; display: none; font-weight: 500; font-size: 13px; }
+
+    .cl-scope .task-info { display: flex; justify-content: space-between; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--cl-border); flex-wrap: wrap; gap: 8px; }
+    .cl-scope .task-id-container, .cl-scope .task-assignee-container { font-size: 13px; font-weight: 600; color: var(--cl-text-secondary); }
+    .cl-scope .task-id-container span, .cl-scope .task-assignee-container span { font-weight: 400; color: var(--cl-text-primary); margin-left: 6px; }
+
+    .cl-scope .remarks-timeline { position: relative; padding-left: 26px; }
+    .cl-scope .remarks-timeline::before { content: ''; position: absolute; left: 8px; top: 4px; bottom: 4px; width: 2px; background: var(--cl-border); }
+    .cl-scope .remark-item { position: relative; margin-bottom: 20px; }
+    .cl-scope .remark-item::before { content: ''; position: absolute; left: -26px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--cl-surface); border: 2px solid var(--cl-primary); z-index: 1; }
+    .cl-scope .remark-item.shifted-remark::before { border-color: var(--cl-danger); }
+    .cl-scope .remark-item.mark-remark::before { border-color: var(--cl-warning); }
+    .cl-scope .remark-date { font-size: 11px; color: var(--cl-text-muted); display: block; margin-bottom: 5px; font-weight: 500; }
+    .cl-scope .remark-text { display: block; padding: 10px 14px; background: var(--cl-surface-secondary); border-radius: var(--cl-radius-sm); border-left: 3px solid var(--cl-primary); font-size: 13px; line-height: 1.5; color: var(--cl-text-primary); }
+    .cl-scope .remark-item.shifted-remark .remark-text { border-left-color: var(--cl-danger); background: var(--cl-danger-light); }
+    .cl-scope .remark-item.mark-remark .remark-text { border-left-color: var(--cl-warning); background: var(--cl-warning-light); }
+
+    .cl-scope .current-remarks { margin-top: 16px; }
+    .cl-scope .current-remarks h3 { font-size: 13px; font-weight: 600; color: var(--cl-text-secondary); margin-bottom: 8px; }
+    .cl-scope #clCurrentMDRemarksContainer, .cl-scope #clCurrentEARemarksContainer { max-height: 180px; overflow-y: auto; padding: 10px; background: var(--cl-surface-secondary); border-radius: var(--cl-radius-sm); border: 1px solid var(--cl-border); }
+
+    .cl-scope .confirmation-message { text-align: center; padding: 14px; background: var(--cl-danger-light); border-radius: var(--cl-radius-sm); color: var(--cl-danger); font-weight: 500; font-size: 13px; margin-bottom: 16px; border: 1px solid #FCA5A5; }
+    .cl-scope .task-details { padding: 14px; background: var(--cl-surface-secondary); border-radius: var(--cl-radius-sm); border: 1px solid var(--cl-border); margin-bottom: 14px; }
+    .cl-scope .task-details p { margin: 6px 0; font-size: 13px; }
+    .cl-scope .task-details .label { font-weight: 600; display: inline-block; min-width: 60px; color: var(--cl-text-secondary); }
+    .cl-scope .action-buttons { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+    .cl-scope #clUpdateTaskForm { display: none; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--cl-border); }
+    .cl-scope #clUpdateTaskForm h3 { font-size: 14px; font-weight: 600; color: var(--cl-text-primary); margin-bottom: 14px; }
+
+    .cl-scope .upload-note { font-size: 11px; color: var(--cl-text-muted); margin-top: 6px; font-style: italic; }
+
+    .cl-scope .toast-container, .toast-container.cl-scope { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+    .cl-scope .toast { background: #1E293B; color: white; padding: 12px 18px; border-radius: var(--cl-radius-sm); min-width: 260px; box-shadow: var(--cl-shadow-lg); display: flex; align-items: center; animation: clToastIn 0.3s, clToastOut 0.3s 3s forwards; font-size: 13px; font-weight: 500; }
+    .cl-scope .toast.success { background: var(--cl-success); }
+    .cl-scope .toast.error { background: var(--cl-danger); }
+    .cl-scope .toast-message { flex: 1; }
+    .cl-scope .toast-close { cursor: pointer; margin-left: 10px; opacity: 0.8; font-size: 16px; }
+    .cl-scope .toast-close:hover { opacity: 1; }
+    @keyframes clToastIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes clToastOut { from { transform: translateY(0); opacity: 1; } to { transform: translateY(20px); opacity: 0; } }
+
+    @media (max-width: 768px) {
+      .cl-scope .page-content { padding: 12px !important; }
+      .cl-scope .page-hero { flex-direction: column !important; gap: 14px !important; }
+      .cl-scope .hero-actions { flex-wrap: wrap !important; width: 100% !important; }
+      .cl-scope .hero-actions .btn { width: 100% !important; justify-content: center !important; }
+      .cl-scope .stats-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+      .cl-scope .doer-stats-container { grid-template-columns: 1fr !important; }
+      .cl-scope .filter-grid { grid-template-columns: 1fr 1fr !important; }
+      .cl-scope .date-filter-group { grid-column: span 2 !important; }
+      .cl-scope .table-wrapper { max-height: 55vh !important; }
+      .cl-scope table { min-width: 900px; }
+      .cl-scope .modal-content { width: 95% !important; margin: 15px auto !important; max-height: 92vh !important; overflow-y: auto !important; }
+      .cl-scope .form-actions, .cl-scope .action-buttons { flex-direction: column !important; }
+      .cl-scope .submit-btn, .cl-scope .cancel-btn, .cl-scope .delete-btn, .cl-scope .update-btn { width: 100% !important; text-align: center !important; justify-content: center !important; }
+      .cl-scope .bulk-actions-bar { flex-direction: column !important; }
+      .cl-scope .bulk-actions-buttons { width: 100% !important; }
+      .cl-scope .bulk-action-button { flex: 1 !important; justify-content: center !important; }
+    }
+
+    .cl-scope .cl-multiselect { position: relative; }
+.cl-scope .cl-multiselect-input {
+  min-height: 40px; padding: 8px 34px 8px 13px; border: 1px solid var(--cl-border); border-radius: var(--cl-radius-sm);
+  font-size: 14px; color: var(--cl-text-primary); background: var(--cl-surface); cursor: pointer; position: relative;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+}
+.cl-scope .cl-multiselect-input::after {
+  content: ''; position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--cl-text-muted);
+}
+.cl-scope .cl-multiselect-input .ms-placeholder { color: var(--cl-text-muted); }
+.cl-scope .cl-multiselect-input .ms-chip { background: var(--cl-primary-light); color: var(--cl-primary); font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 20px; }
+.cl-scope .cl-multiselect-list {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; max-height: 220px; overflow-y: auto;
+  background: white; border: 1px solid var(--cl-border); border-radius: var(--cl-radius-sm); z-index: 300; display: none; box-shadow: var(--cl-shadow-lg);
+}
+.cl-scope .cl-multiselect-list.show { display: block; }
+.cl-scope .cl-multiselect-item { display: flex; align-items: center; gap: 9px; padding: 9px 13px; font-size: 13px; cursor: pointer; }
+.cl-scope .cl-multiselect-item:hover { background: var(--cl-surface-secondary); }
+.cl-scope .cl-multiselect-item.select-all { border-bottom: 1px solid var(--cl-border); font-weight: 600; color: var(--cl-primary); }
+.cl-scope .cl-multiselect-item input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; accent-color: var(--cl-primary); }
+
+
+    .cl-scope .freq-badge.half-yearly { background: #FDF2F8; color: #9D174D; }
+
+    
+.cl-scope .cl-multiselect-search {
+  position: sticky; top: 0; background: white; padding: 8px;
+  border-bottom: 1px solid var(--cl-border); z-index: 1;
+}
+.cl-scope .cl-multiselect-search input {
+  width: 100%; padding: 7px 10px; border: 1px solid var(--cl-border); border-radius: 6px;
+  font-size: 13px; font-family: 'Inter', sans-serif; outline: none;
+}
+.cl-scope .cl-multiselect-search input:focus { border-color: var(--cl-primary); }
+.cl-scope .cl-multiselect-empty { padding: 12px 13px; font-size: 12.5px; color: var(--cl-text-muted); }
+
+/* Show / hide toggles for filters and doer cards */
+.cl-scope .view-toggles { display: flex; gap: 8px; justify-content: flex-end; margin: -8px 0 16px; flex-wrap: wrap; }
+.cl-scope .vt-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--cl-border); background: var(--cl-surface); color: var(--cl-text-secondary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+.cl-scope .vt-btn:hover { color: var(--cl-primary); border-color: var(--cl-primary); }
+.cl-scope .vt-btn svg { width: 14px; height: 14px; }
+.cl-scope .cl-hidden { display: none !important; }
+.cl-scope .filter-section.collapsed { padding: 10px 16px; }
+.cl-scope .filter-section.collapsed .filter-grid { display: none; }
+.cl-scope .filter-section.collapsed:not(:has(.filter-tag)) { display: none; }
+
+/* Fix: the toast box must not cover the page */
+.toast-container.cl-scope { background: transparent !important; min-height: 0 !important; width: auto; pointer-events: none; }
+.toast-container.cl-scope .toast { pointer-events: auto; }
+  
+    /* ── 3 BROTHERS: less empty space, S.No, sorting ── */
+    #tabs .cl-scope .page-content { padding: 14px 16px; }
+    #tabs .cl-scope .stats-grid { gap: 12px; margin-bottom: 10px; }
+    #tabs .cl-scope .stat-card { padding: 10px 14px; gap: 12px; }
+    #tabs .cl-scope .stat-sub { display: none; }
+    #tabs .cl-scope .view-toggles { margin: 0 0 10px; align-items: center; }
+    #tabs .cl-scope .view-toggles #clActiveFilters { margin: 0 auto 0 0; }
+    #tabs .cl-scope .filter-section { padding: 10px 14px; margin-bottom: 10px; }
+    #tabs .cl-scope .filter-grid { margin-bottom: 0; }
+    #tabs .cl-scope .filter-section.collapsed { display: none; }
+    #tabs .cl-scope td { padding: 8px 14px; }
+    #tabs .cl-scope .table-footer { padding: 8px 14px; }
+    #tabs .cl-scope th:nth-child(2), #tabs .cl-scope td:nth-child(2) { text-align: center; }
+    #tabs .cl-scope th:nth-child(15), #tabs .cl-scope td:nth-child(15) { display: none; }   /* Reassign */
+    .cl-scope th.cl-sort { cursor: pointer; user-select: none; white-space: nowrap; }
+    .cl-scope th.cl-sort::after { content: ' ↕'; opacity: .45; }
+    .cl-scope th.cl-sort[aria-sort="ascending"]::after { content: ' ↑'; opacity: 1; }
+    .cl-scope th.cl-sort[aria-sort="descending"]::after { content: ' ↓'; opacity: 1; }
+    .cl-scope th.cl-sort:focus-visible { outline: 2px solid var(--cl-primary); outline-offset: -2px; }
+</style>
+
+<div class="cl-scope">
+  <!-- Page Content -->
+  <div class="page-content">
+
+    <!-- Page Hero -->
+    <div class="page-hero">
+      <div class="hero-text">
+        <h1>Checklist Tasks</h1>
+        <p>Track and manage all checklist tasks efficiently</p>
+      </div>
+      <div class="hero-actions">
+        <button id="clDueTasks" class="btn btn-warning" onclick="clFilterPastDue()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16"/></svg>
+          Past Due Tasks
+        </button>
+        <button id="clTodayTasks" class="btn btn-primary-outline" onclick="clFilterTodayTasks()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Today's Tasks
+        </button>
+        <button id="clResetFiltersBtn" class="btn btn-secondary" onclick="clResetFilters()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 3v6h6"/></svg>
+          Reset Filters
+        </button>
+        <button id="clAddTaskBtn" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add New Task
+        </button>
+        <button id="clEditDeleteBtn" class="btn btn-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Edit / Delete
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid" id="clStatsGrid">
+      <div class="stat-card" style="cursor:pointer;" onclick="clResetFilters()">  
+        <div class="stat-icon total">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" id="clStatTotal">0</div>
+          <div class="stat-label">All Tasks</div>
+          <div class="stat-sub">Click to clear filters</div>
+        </div>
+      </div>
+      <div class="stat-card" style="cursor:pointer;" onclick="clFilterByStatus('Pending')">   <!-- Pending -->
+        <div class="stat-icon pending">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" id="clStatPending">0</div>
+          <div class="stat-label">Pending</div>
+          <div class="stat-sub">Awaiting action</div>
+        </div>
+      </div>
+     <div class="stat-card" style="cursor:pointer;" onclick="clFilterByStatus('Completed')">   <!-- Completed -->
+        <div class="stat-icon completed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" id="clStatCompleted">0</div>
+          <div class="stat-label">Completed</div>
+          <div class="stat-sub">Successfully done</div>
+        </div>
+      </div>
+     <div class="stat-card" style="cursor:pointer;" onclick="clFilterPastDue()">   <!-- Overdue -->
+        <div class="stat-icon overdue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" id="clStatOverdue">0</div>
+          <div class="stat-label">Overdue</div>
+          <div class="stat-sub">Past due tasks</div>
+        </div>
+      </div>
+     <div class="stat-card" style="cursor:pointer;" onclick="clFilterByStatus('Completed')">   <!-- Completion Rate -->
+        <div class="stat-icon rate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" id="clStatRate">0%</div>
+          <div class="stat-label">Completion Rate</div>
+          <div class="stat-sub">Overall progress</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Show / hide toggles -->
+    <div class="view-toggles">
+      <button type="button" class="vt-btn" id="clToggleCardsBtn" onclick="clToggleCards()"></button>
+      <button type="button" class="vt-btn" id="clToggleFiltersBtn" onclick="clToggleFilters()"></button>
+    </div>
+
+    <!-- Doer Stats Container (hidden by default) -->
+    <div class="doer-stats-container cl-hidden" id="clDoerStatsContainer"></div>
+
+    <!-- Filter Section -->
+    <div class="filter-section" id="clFilterSection">
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label class="filter-label" for="clNameFilter">Name</label>
+          <select id="clNameFilter" class="filter-input" onchange="clApplyFilters()">
+            <option value="">All Names</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="clFreqFilter">Frequency</label>
+          <select id="clFreqFilter" class="filter-input" onchange="clApplyFilters()">
+            <option value="">All Frequencies</option>
+            <option value="Daily">Daily</option>
+            <option value="Weekly">Weekly</option>
+            <option value="Monthly">Monthly</option>
+            <option value="Quarterly">Quarterly</option>
+            <option value="Half Yearly">Half Yearly</option>
+            <option value="Yearly">Yearly</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="clWeekFilter">Week</label>
+          <select id="clWeekFilter" class="filter-input" onchange="clApplyFilters()">
+            <option value="">All Weeks</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="clTaskFilter">Task</label>
+          <select id="clTaskFilter" class="filter-input" onchange="clApplyFilters()">
+            <option value="">All Tasks</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="clStatusFilter">Status</label>
+          <select id="clStatusFilter" class="filter-input" onchange="clApplyFilters()">
+            <option value="">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label">Specific Date</label>
+          <input type="date" id="clSpecificDate" class="filter-input" onchange="clClearRangeAndFilter()">
+        </div>
+
+        <div class="filter-group date-filter-group">
+          <label class="filter-label">OR Date Range</label>
+          <div class="date-inputs">
+            <input type="date" id="clStartDate" class="filter-input" onchange="clClearSpecificAndFilter()">
+            <span class="date-sep">to</span>
+            <input type="date" id="clEndDate" class="filter-input" onchange="clClearSpecificAndFilter()">
+          </div>
+        </div>
+
+      </div><!-- /filter-grid -->
+
+      <div class="filter-actions-row">
+        <div class="active-filters" id="clActiveFilters"></div>
+      </div>
+    </div><!-- /filter-section -->
+
+    <!-- Bulk Actions Bar -->
+    <div id="clBulkActionsBar" class="bulk-actions-bar" style="display: none;">
+      <div class="bulk-actions-count">
+        <span id="clSelectedCount">0</span> tasks selected
+      </div>
+      <div class="bulk-actions-buttons">
+        <button id="clBulkMDRemarkBtn" class="bulk-action-button md-button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Bulk Remark
+        </button>
+        <button id="clBulkEARemarkBtn" class="bulk-action-button ea-button" style="display:none;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Bulk PC Remark
+        </button>
+        <button id="clClearSelectionBtn" class="bulk-action-button clear-button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Clear Selection
+        </button>
+      </div>
+    </div>
+
+    <!-- Table Container -->
+    <div class="table-container">
+      <div class="table-wrapper">
+        <div id="clLoading" class="loading">Loading data...</div>
+        <table id="clScoreTable" style="display: none;">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="clSelectAllCheckbox" onclick="clToggleAllCheckboxes()"></th>
+              <th>S.No</th>
+              <th>Assigned To</th>
+              <th>Task Id</th>
+              <th>Freq</th>
+              <th>Task</th>
+              <th>Planned</th>
+              <th>Actual</th>
+              <th>Proof is Required</th>
+              <th>Document</th>
+            <th>Remark</th>
+              <th>PC Remark</th>
+              <th>Follow Up Count</th>
+              <th>History</th>
+              <th style="text-align: center;">Reassign</th>
+
+            </tr>
+          </thead>
+          <tbody id="clTableBody"></tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <div class="showing-text" id="clShowingText">Showing 0 entries</div>
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div class="pagination" id="clPagination"></div>
+          <div class="rows-select">
+            Rows per page
+            <select id="clRowsPerPage" onchange="clChangeRowsPerPage()">
+              <option value="10" selected>10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /page-content -->
+</div><!-- /cl-scope -->
+
+  <!-- Task Form Modal -->
+  <div id="clTaskModal" class="cl-scope modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add New Task</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="clTaskForm">
+             <div class="form-group">
+            <label for="clDoerName">Doer Name</label>
+            <select id="clDoerName" name="clDoerName" required class="form-control">
+              <option value="">Select Doer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="clTaskDescription">Task</label>
+            <textarea id="clTaskDescription" name="clTaskDescription" required placeholder="Describe the task..." class="form-control"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="clTaskFreq">Frequency</label>
+            <select id="clTaskFreq" name="clTaskFreq" required>
+              <option value="">Select Frequency</option>
+              <option value="Daily">Daily</option>
+              <option value="Weekly">Weekly</option>
+              <option value="Monthly">Monthly</option>
+              <option value="Quarterly">Quarterly</option>
+              <option value="Half Yearly">Half Yearly</option>
+              <option value="Yearly">Yearly</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="clTaskDate">Planned Date</label>
+            <input type="datetime-local" id="clTaskDate" name="clTaskDate" required>
+          </div>
+
+          <div class="form-group">
+            <label for="clProofRequired">Proof is Required</label>
+            <select id="clProofRequired" name="clProofRequired" required>
+              <option value="">Select Option</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="cancel-btn" id="clCancelTaskBtn">Cancel</button>
+        <button type="submit" class="submit-btn" id="clSubmitTaskBtn" form="clTaskForm">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk MD Remark Modal -->
+  <div id="clBulkMDRemarkModal" class="cl-scope modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add Bulk MD Remarks</h2>
+        <span class="close" id="clCloseBulkMDRemarkModal">&times;</span>
+      </div>
+      <div class="modal-body">
+        <p id="clBulkMDSelectedCount" style="font-size: 13px; color: var(--cl-text-secondary); margin-bottom: 16px;">Adding remark to 0 selected tasks</p>
+        <div class="form-group">
+          <label for="clBulkMDRemarkText">New Remark</label>
+          <textarea id="clBulkMDRemarkText" required placeholder="Enter your remark here..." class="form-control"></textarea>
+        </div>
+        <div id="clBulkMDRemarkSuccessMessage" class="success-message">Remarks added successfully!</div>
+        <div id="clBulkMDRemarkErrorMessage" class="error-message">Error adding remarks. Please try again.</div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="cancel-btn" id="clCancelBulkMDRemarkBtn">Cancel</button>
+        <button type="button" class="submit-btn" id="clSubmitBulkMDRemarkBtn">Submit Remarks</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk EA Remark Modal -->
+  <div id="clBulkEARemarkModal" class="cl-scope modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add Bulk PC Remarks</h2>
+        <span class="close" id="clCloseBulkEARemarkModal">&times;</span>
+      </div>
+      <div class="modal-body">
+        <p id="clBulkEASelectedCount" style="font-size: 13px; color: var(--cl-text-secondary); margin-bottom: 16px;">Adding remark to 0 selected tasks</p>
+        <div class="form-group">
+          <label for="clBulkEARemarkText">New Remark</label>
+          <textarea id="clBulkEARemarkText" required placeholder="Enter your remark here..." class="form-control"></textarea>
+        </div>
+        <div id="clBulkEARemarkSuccessMessage" class="success-message">Remarks added successfully!</div>
+        <div id="clBulkEARemarkErrorMessage" class="error-message">Error adding remarks. Please try again.</div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="cancel-btn" id="clCancelBulkEARemarkBtn">Cancel</button>
+        <button type="button" class="submit-btn" id="clSubmitBulkEARemarkBtn">Submit Remarks</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Completion Modal -->
+  <div id="clCompleteTaskModal" class="cl-scope modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Complete Task</h2>
+        <span class="close" id="clCloseCompleteTaskModal">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="alert-line">Are you sure you want to mark this task as complete? Please Re-check Again.</div>
+        <form id="clCompleteTaskForm">
+          <input type="hidden" id="clCompleteTaskId" name="clCompleteTaskId">
+          <input type="hidden" id="clCompleteRowIndex" name="clCompleteRowIndex">
+          <div class="form-group" id="clProofUploadGroup" style="display: none;">
+            <label for="clProofFile">Upload Proof Document</label>
+            <input type="file" id="clProofFile" name="clProofFile" class="form-control">
+            <div class="upload-note">Please upload supporting document as proof of task completion</div>
+          </div>
+          <div class="form-actions" style="background: transparent; padding: 0; border: none; margin-top: 0; justify-content: flex-start; gap: 10px;">
+            <button type="submit" class="submit-btn" id="clConfirmCompleteBtn">Mark as Complete</button>
+            <button type="button" class="non-functional-btn" id="clNonFunctionalBtn">Non-Functional</button>
+            <button type="button" class="cancel-btn" id="clCancelCompleteBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Remarks Modal -->
+  <div id="clRemarksModal" class="cl-scope modal">
+    <div class="modal-content remarks-modal-content">
+      <div class="modal-header">
+        <h2>Task Remarks</h2>
+        <span class="close remarks-close" onclick="document.getElementById('clRemarksModal').style.display='none';">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="task-info">
+          <div class="task-id-container">Task ID: <span id="clRemarkTaskId"></span></div>
+          <div class="task-assignee-container">Assignee: <span id="clRemarkAssignee"></span></div>
+        </div>
+        <div class="remarks-timeline" id="clRemarksTimeline"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MD Remark Modal -->
+  <div id="clAddMDRemarkModal" class="cl-scope modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add MD Remark</h2>
+        <span class="close" id="clCloseAddMDRemarkModal">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="task-info">
+          <div class="task-id-container">Task ID: <span id="clAddMDRemarkTaskId"></span></div>
+          <div class="task-assignee-container">Assignee: <span id="clAddMDRemarkAssignee"></span></div>
+        </div>
+        <div class="form-group">
+          <label for="clMdRemarkText">New Remark</label>
+          <textarea id="clMdRemarkText" required placeholder="Enter your remark here..." class="form-control"></textarea>
+        </div>
+        <div class="current-remarks">
+          <h3>Current Remarks</h3>
+          <div id="clCurrentMDRemarksContainer"></div>
+        </div>
+        <div id="clMdRemarkSuccessMessage" class="success-message">Remark added successfully!</div>
+        <div id="clMdRemarkErrorMessage" class="error-message">Error adding remark. Please try again.</div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="cancel-btn" id="clCancelAddMDRemarkBtn">Cancel</button>
+        <button type="button" class="submit-btn" id="clSubmitMDRemarkBtn">Submit Remark</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EA Remark Modal -->
+  <div id="clAddEARemarkModal" class="cl-scope modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add PC Remark</h2>
+        <span class="close" id="clCloseAddEARemarkModal">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="task-info">
+          <div class="task-id-container">Task ID: <span id="clAddEARemarkTaskId"></span></div>
+          <div class="task-assignee-container">Assignee: <span id="clAddEARemarkAssignee"></span></div>
+        </div>
+        <div class="form-group">
+          <label for="clEaRemarkText">New Remark</label>
+          <textarea id="clEaRemarkText" required placeholder="Enter your remark here..." class="form-control"></textarea>
+        </div>
+        <div class="current-remarks">
+          <h3>Current Remarks</h3>
+          <div id="clCurrentEARemarksContainer"></div>
+        </div>
+        <div id="clEaRemarkSuccessMessage" class="success-message">Remark added successfully!</div>
+        <div id="clEaRemarkErrorMessage" class="error-message">Error adding remark. Please try again.</div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="cancel-btn" id="clCancelAddEARemarkBtn">Cancel</button>
+        <button type="button" class="submit-btn" id="clSubmitEARemarkBtn">Submit Remark</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit/Delete Modal -->
+  <div id="clEditDeleteModal" class="cl-scope modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Edit or Delete Task</h2>
+        <span class="close" id="clCloseEditDeleteModal">&times;</span>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="clEditDoerName">Select Doer</label>
+          <select id="clEditDoerName" class="form-control" required>
+            <option value="">Select Doer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="clEditTaskName">Select Task</label>
+          <select id="clEditTaskName" class="form-control" required>
+            <option value="">Select a doer first</option>
+          </select>
+        </div>
+        <div id="clUpdateTaskForm">
+          <h3>Update Task Details</h3>
+          <div class="form-group">
+            <label for="clNewDoerName">New Doer</label>
+            <select id="clNewDoerName" class="form-control" required>
+              <option value="">Select New Doer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="clNewTaskDesc">New Task Description</label>
+            <input type="text" id="clNewTaskDesc" class="form-control" required placeholder="Enter new task description">
+          </div>
+        </div>
+        <div class="action-buttons">
+          <button type="button" class="cancel-btn" id="clCancelEditDeleteBtn">Cancel</button>
+          <button type="button" class="update-btn" id="clUpdateTaskBtn">Update</button>
+          <button type="button" class="delete-btn" id="clDeleteTaskBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="clConfirmationModal" class="cl-scope modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Confirm Deletion</h2>
+        <span class="close" id="clCloseConfirmationModal">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="confirmation-message">Are you sure you want to delete this task?</div>
+        <div class="task-details">
+          <p><span class="label">Doer:</span> <span id="clConfirmDoer"></span></p>
+          <p><span class="label">Task:</span> <span id="clConfirmTask"></span></p>
+        </div>
+        <div class="action-buttons">
+          <button type="button" class="cancel-btn" id="clCancelDeleteBtn">Cancel</button>
+          <button type="button" class="delete-btn" id="clConfirmDeleteBtn">Yes, Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reassign Task Modal -->
+  <div id="clReassignTaskModal" class="cl-scope modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Reassign Task</h2>
+        <span class="close" id="clCloseReassignTaskModal" style="cursor:pointer; font-size: 24px;">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="task-info" style="margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+          <div class="task-id-container"><strong>Task ID:</strong> <span id="clReassignTaskIdSpan"></span></div>
+          <div class="task-assignee-container"><strong>Current Doer:</strong> <span id="clReassignCurrentDoerSpan"></span></div>
+        </div>
+        <div class="form-group">
+          <label for="clReassignNewDoer" style="font-weight: bold;">Select New Doer:</label>
+          <select id="clReassignNewDoer" class="form-control" required style="width: 100%; padding: 8px; margin-top: 5px;">
+            <option value="">Select New Doer</option>
+          </select>
+        </div>
+        <div id="clReassignSuccessMessage" class="success-message" style="display:none; color: green; margin-top: 10px;">Task reassigned successfully!</div>
+        <div id="clReassignErrorMessage" class="error-message" style="display:none; color: red; margin-top: 10px;">Error reassigning task.</div>
+      </div>
+      <div class="form-actions" style="padding: 15px; text-align: right; background: #f9f9f9;">
+        <button type="button" class="cancel-btn" id="clCancelReassignBtn" style="padding: 8px 15px; margin-right: 10px; cursor: pointer;">Cancel</button>
+        <button type="button" class="submit-btn" id="clConfirmReassignBtn" style="padding: 8px 15px; background: #4F46E5; color: white; border: none; cursor: pointer;">Reassign</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reassignment Logs Modal -->
+<div id="clReassignLogsModal" class="cl-scope modal">
+  <div class="modal-content remarks-modal-content">
+    <div class="modal-header">
+      <h2>Reassignment History</h2>
+      <span class="close" onclick="document.getElementById('clReassignLogsModal').style.display='none';">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="task-info">
+        <div class="task-id-container">Task ID: <span id="clReassignLogTaskId"></span></div>
+        <div class="task-assignee-container">Current Doer: <span id="clReassignLogAssignee"></span></div>
+      </div>
+      <div class="remarks-timeline" id="clReassignLogsTimeline"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let clCurrentFilteredData = [];
+let clCurrentPage = 1;
+let clRowsPerPage = 10;
+let clDisplayedData = [];
+
+const CL_AVATAR_COLORS = ['#6366F1','#EC4899','#F59E0B','#10B981','#3B82F6','#8B5CF6','#EF4444','#14B8A6','#F97316','#06B6D4'];
+function clGetAvatarColor(name) {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  return CL_AVATAR_COLORS[Math.abs(hash) % CL_AVATAR_COLORS.length];
+}
+
+function clGetStatusBadge(row) {
+  const actualDate = row[6];
+  const plannedStr = row[5];
+  const isCompleted = actualDate && actualDate.trim() !== '';
+  if (isCompleted) return '<span class="status-badge completed">Completed</span>';
+  if (plannedStr) {
+    try {
+      const parts = plannedStr.split(' ')[0].split('/');
+      if (parts.length === 3) {
+        const planned = new Date(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]));
+        if (planned < new Date()) return '<span class="status-badge overdue">Overdue</span>';
+      }
+    } catch(e) {}
+  }
+  return '<span class="status-badge pending">Pending</span>';
+}
+
+function clGetFreqBadge(freq) {
+  // Spaces must be hyphenated — a raw "half yearly" would be parsed as two
+  // separate class names and match neither.
+  const cls = (freq || '').toLowerCase().trim().replace(/\s+/g, '-');
+  return `<span class="freq-badge ${cls}">${freq || ''}</span>`;
+}
+
+function clUpdateTopStats(data) {
+  const total = data.length;
+  const completed = data.filter(r => r[6] && r[6].trim() !== '').length;
+  const pending = total - completed;
+  const now = new Date();
+  const overdue = data.filter(r => {
+    if (r[6] && r[6].trim() !== '') return false;
+    const str = r[5];
+    if (!str) return false;
+    try {
+      const parts = str.split(' ')[0].split('/');
+      if (parts.length === 3) {
+        const d = new Date(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]), 23, 59, 59);
+        return d < now;
+      }
+    } catch(e) {}
+    return false;
+  }).length;
+  const rate = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+  document.getElementById('clStatTotal').textContent = total;
+  document.getElementById('clStatPending').textContent = pending;
+  document.getElementById('clStatCompleted').textContent = completed;
+  document.getElementById('clStatOverdue').textContent = overdue;
+  document.getElementById('clStatRate').textContent = rate + '%';
+}
+
+function clFilterTodayTasks() {
+  document.getElementById('clWeekFilter').value = '';
+  document.getElementById('clStartDate').value = '';
+  document.getElementById('clEndDate').value = '';
+  const today = new Date();
+  const tD = today.getDate(), tM = today.getMonth() + 1, tY = today.getFullYear();
+  const nameFilter = document.getElementById('clNameFilter').value;
+  const freqFilter = document.getElementById('clFreqFilter').value;
+  const taskFilter = document.getElementById('clTaskFilter').value;
+  const statusFilter = document.getElementById('clStatusFilter').value;
+  const todayData = clOriginalData.filter(row => {
+    if (nameFilter && row[1] !== nameFilter) return false;
+    if (freqFilter && row[3] !== freqFilter) return false;
+    if (taskFilter && row[4] !== taskFilter) return false;
+    if (statusFilter) {
+      const isCompleted = row[6] && row[6].trim() !== '';
+      if (statusFilter === 'Pending' && isCompleted) return false;
+      if (statusFilter === 'Completed' && !isCompleted) return false;
+    }
+    const s = row[5]; if (!s) return false;
+    const p = s.split(' ')[0].split('/');
+    if (p.length === 3) return parseInt(p[0]) === tD && parseInt(p[1]) === tM && parseInt(p[2]) === tY;
+    return false;
+  });
+  clCurrentFilteredData = todayData;
+  window.clIsTodayFilterActive = true;
+  window.clIsPastDueFilterActive = false;
+  clCurrentPage = 1;
+  clDisplayData(todayData);
+  clUpdateDoerStats(todayData);
+  clUpdateTopStats(todayData);
+  clUpdateActiveFiltersForSpecialFilter("Today's Tasks", { name: nameFilter, freq: freqFilter, task: taskFilter, status: statusFilter });
+}
+
+function clUpdateActiveFiltersForSpecialFilter(specialFilterName, otherFilters) {
+  const el = document.getElementById('clActiveFilters');
+  el.innerHTML = '';
+  clAddFilterTag(el, specialFilterName, specialFilterName === "Today's Tasks" ? 'clTodayFilter' : 'clPastDue');
+  if (otherFilters.name) clAddFilterTag(el, 'Name: ' + otherFilters.name, 'clNameFilter');
+  if (otherFilters.freq) clAddFilterTag(el, 'Frequency: ' + otherFilters.freq, 'clFreqFilter');
+  if (otherFilters.task) clAddFilterTag(el, 'Task: ' + otherFilters.task, 'clTaskFilter');
+  if (otherFilters.status) clAddFilterTag(el, 'Status: ' + otherFilters.status, 'clStatusFilter');
+}
+
+window.clIsTodayFilterActive = false;
+window.clIsPastDueFilterActive = false;
+let clOriginalData = [];
+let clFilterOptions = { names: new Set(), tasks: new Set(), weeks: new Set() };
+let clSelectedTasks = {};
+let clSelectedCount = 0;
+
+(function clBoot() {
+  const userData = <?!= includeUserData(); ?>;
+  if (!userData) return;
+
+  const accessLvl = userData.accessLevel || 'DOER';
+  window.clCanEdit = (accessLvl === 'ADMIN_FULL' || accessLvl === 'TL');
+
+   // Bulk Remark is an Admin/TL action. Doers must not see it at all — so we
+  // hide the buttons AND the row checkboxes, because without checkboxes the
+  // bulk bar can never be triggered in the first place.
+  if (!window.clCanEdit) {
+    ['clAddTaskBtn', 'clEditDeleteBtn', 'clBulkMDRemarkBtn', 'clBulkEARemarkBtn']
+      .forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+
+    const bulkBar = document.getElementById('clBulkActionsBar');
+    if (bulkBar) bulkBar.style.display = 'none';
+
+    // Column 1 = the select checkbox column (header + every cell).
+    const hideCbStyle = document.createElement('style');
+    hideCbStyle.textContent =
+      '.cl-scope th:nth-child(1), .cl-scope td:nth-child(1) { display: none !important; }';
+    document.head.appendChild(hideCbStyle);
+  }
+
+  clLoadData();
+  clInitializeCompleteTaskModal();
+  clSetupRemarksModals();
+  clInitializeBulkRemarks();
+  clInitializeEditDeleteModal();
+
+  const modal = document.getElementById('clTaskModal');
+  const btn = document.getElementById('clAddTaskBtn');
+  const span = modal.querySelector('.close');
+  const cancelBtn = document.getElementById('clCancelTaskBtn');
+  const form = document.getElementById('clTaskForm');
+   let clDoerListCache = [];
+  let clSelectedDoerObjs = [];
+
+  btn.onclick = function() {
+    modal.style.display = 'block';
+    if (clDoerListCache.length === 0) clLoadDoerListForForm();
+  };
+
+function clLoadDoerListForForm() {
+    const select = document.getElementById('clDoerName');
+    select.innerHTML = '<option value="">Loading...</option>';
+    google.script.run
+      .withSuccessHandler(function(doerList) {
+        clDoerListCache = doerList || [];
+        select.innerHTML = '<option value="">Select Doer</option>';
+        clDoerListCache.forEach(function(doer) {
+          const opt = document.createElement('option');
+          opt.value = doer.name;
+          opt.setAttribute('data-email', doer.email);
+          opt.textContent = doer.name;
+          select.appendChild(opt);
+        });
+      })
+      .withFailureHandler(function(error) {
+        select.innerHTML = '<option value="">Error loading names</option>';
+      })
+      .getDoerList();
+  }
+
+   function clBuildTaskMultiSelectList() {
+    const list = document.getElementById('clTaskMultiSelectList');
+    list.innerHTML = '';
+
+    // Search row — sticky so it stays visible while scrolling the list.
+    const searchRow = document.createElement('div');
+    searchRow.className = 'cl-multiselect-search';
+    searchRow.innerHTML = '<input type="text" id="clDoerSearchInput" placeholder="Search names..." autocomplete="off">';
+    list.appendChild(searchRow);
+
+    const selectAllRow = document.createElement('div');
+    selectAllRow.className = 'cl-multiselect-item select-all';
+    selectAllRow.innerHTML = '<input type="checkbox" id="clDoerSelectAllCb"><span>Select All</span>';
+    list.appendChild(selectAllRow);
+
+    clDoerListCache.forEach(function(doer) {
+      const row = document.createElement('div');
+      row.className = 'cl-multiselect-item';
+      row.innerHTML = `<input type="checkbox" class="cl-doer-cb" value="${doer.name}" data-email="${doer.email}"><span>${doer.name}</span>`;
+      list.appendChild(row);
+    });
+
+    const emptyRow = document.createElement('div');
+    emptyRow.className = 'cl-multiselect-empty';
+    emptyRow.id = 'clDoerNoMatch';
+    emptyRow.textContent = 'No names match that search.';
+    emptyRow.style.display = 'none';
+    list.appendChild(emptyRow);
+
+    list.querySelectorAll('.cl-doer-cb').forEach(cb => cb.addEventListener('change', clUpdateTaskDoerSelection));
+
+    // Select All ticks VISIBLE rows only. If it ticked hidden ones too, a user
+    // who searched for one name and hit Select All would silently create the
+    // task for every doer in the list.
+    document.getElementById('clDoerSelectAllCb').addEventListener('change', function() {
+      const checked = this.checked;
+      list.querySelectorAll('.cl-doer-cb').forEach(cb => {
+        if (cb.closest('.cl-multiselect-item').style.display !== 'none') cb.checked = checked;
+      });
+      clUpdateTaskDoerSelection();
+    });
+
+    // Filtering only hides rows — it never unchecks, so a selection survives
+    // searching for and adding a second name.
+    const searchInput = document.getElementById('clDoerSearchInput');
+    searchInput.addEventListener('input', function() {
+      const q = this.value.trim().toLowerCase();
+      let visible = 0;
+      list.querySelectorAll('.cl-doer-cb').forEach(cb => {
+        const row = cb.closest('.cl-multiselect-item');
+        const match = cb.value.toLowerCase().includes(q);
+        row.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      document.getElementById('clDoerNoMatch').style.display = visible ? 'none' : 'block';
+      clUpdateTaskDoerSelection();
+    });
+    // Clicking into the search box must not bubble to the input-box toggle.
+    searchInput.addEventListener('click', e => e.stopPropagation());
+
+    const inputBox = document.getElementById('clTaskMultiSelectInput');
+    inputBox.onclick = () => list.classList.toggle('show');
+
+    // Bound once, not per rebuild — the original attached a fresh document
+    // listener every time this ran, stacking duplicates on each modal reopen.
+    if (!window.clMsOutsideBound) {
+      document.addEventListener('click', e => {
+        const wrap = document.getElementById('clTaskMultiSelect');
+        const lst = document.getElementById('clTaskMultiSelectList');
+        if (wrap && lst && !wrap.contains(e.target)) lst.classList.remove('show');
+      });
+      window.clMsOutsideBound = true;
+    }
+  }
+
+  function clUpdateTaskDoerSelection() {
+    const list = document.getElementById('clTaskMultiSelectList');
+    const checked = Array.from(list.querySelectorAll('.cl-doer-cb:checked'));
+    clSelectedDoerObjs = checked.map(cb => ({ name: cb.value, email: cb.getAttribute('data-email') }));
+
+        const allCb = document.getElementById('clDoerSelectAllCb');
+    const visibleCbs = Array.from(list.querySelectorAll('.cl-doer-cb'))
+      .filter(cb => cb.closest('.cl-multiselect-item').style.display !== 'none');
+    const visibleChecked = visibleCbs.filter(cb => cb.checked);
+    if (allCb) allCb.checked = visibleCbs.length > 0 && visibleChecked.length === visibleCbs.length;
+
+    const inputBox = document.getElementById('clTaskMultiSelectInput');
+    if (clSelectedDoerObjs.length === 0) inputBox.innerHTML = '<span class="ms-placeholder">Select name(s)...</span>';
+    else if (clSelectedDoerObjs.length <= 2) inputBox.innerHTML = clSelectedDoerObjs.map(d => `<span class="ms-chip">${d.name}</span>`).join('');
+    else inputBox.innerHTML = `<span class="ms-chip">${clSelectedDoerObjs.length} names selected</span>`;
+  }
+
+   function clResetTaskMultiSelect() {
+    clSelectedDoerObjs = [];
+
+    const list = document.getElementById('clTaskMultiSelectList');
+    if (list) {
+      list.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+
+      // Un-hide any rows the previous search filtered out, so the full list
+      // is visible again the next time the modal opens.
+      list.querySelectorAll('.cl-multiselect-item').forEach(row => { row.style.display = ''; });
+
+      const noMatch = document.getElementById('clDoerNoMatch');
+      if (noMatch) noMatch.style.display = 'none';
+
+      list.classList.remove('show');
+    }
+
+    const search = document.getElementById('clDoerSearchInput');
+    if (search) search.value = '';
+
+    const inputBox = document.getElementById('clTaskMultiSelectInput');
+    if (inputBox) inputBox.innerHTML = '<span class="ms-placeholder">Select name(s)...</span>';
+  }
+
+   span.onclick = function() { modal.style.display = 'none'; form.reset(); clResetTaskMultiSelect(); };
+  cancelBtn.onclick = function() { modal.style.display = 'none'; form.reset(); clResetTaskMultiSelect(); };
+
+  // Add New Task form does NOT close on an outside click — only the × or Cancel button closes it,
+  // so typed data is not lost by a mis-click.
+
+  form.onsubmit = function(e) {
+    e.preventDefault();
+    const select = document.getElementById('clDoerName');
+    if (!select.value) { alert('Please select a name'); return; }
+
+    const doerName = select.value;
+    const doerEmail = select.options[select.selectedIndex].getAttribute('data-email');
+    const selectedDoerObj = { name: doerName, email: doerEmail };
+
+    const taskText = document.getElementById('clTaskDescription').value;
+    const freq = document.getElementById('clTaskFreq').value;
+    const date = document.getElementById('clTaskDate').value;
+    const proofRequired = document.getElementById('clProofRequired').value;
+
+    const tasks = taskText.trim() ? [taskText.trim()] : [];   // one task at a time (the whole text is one task)
+    
+    if (!tasks.length) { 
+      alert('Please enter at least one task'); 
+      return; 
+    }
+
+    const submitBtn = document.getElementById('clSubmitTaskBtn');
+    submitBtn.disabled = true; submitBtn.textContent = 'Submitting...';
+
+    const queue = [];
+    tasks.forEach(t => {
+      queue.push({ doer: selectedDoerObj, task: t });
+    });
+
+    const total = queue.length;
+    let idx = 0;
+    let hadError = false;
+
+    function assignNext() {
+      if (idx >= queue.length) {
+        clShowToast(hadError ? 'Tasks added, but some assignments failed. Please check.' : `Successfully created ${total} task(s)!`, hadError ? 'error' : 'success');
+        document.getElementById('clTaskModal').style.display = 'none';
+        form.reset();
+        submitBtn.disabled = false; submitBtn.textContent = 'Submit';
+        clLoadData();
+        return;
+      }
+      
+      const item = queue[idx];
+      submitBtn.textContent = `Submitting ${idx + 1} of ${total}...`;
+      
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result && result.success === false) hadError = true;
+          idx++; assignNext();
+        })
+        .withFailureHandler(function(error) { 
+          hadError = true; 
+          idx++; 
+          assignNext(); 
+        })
+        .addNewTask(item.doer.name, item.doer.email, item.task, freq, date, proofRequired);
+    }
+    assignNext();
+  };
+})();
+
+function clLoadData() {
+  const ld = document.getElementById('clLoading');
+  if(ld) ld.style.display = 'block';
+  const tb = document.getElementById('clScoreTable');
+  if(tb) tb.style.display = 'none';
+
+  google.script.run
+    .withSuccessHandler(clInitializeData)
+    .withFailureHandler(clShowError)
+    .getChecklistData();
+}
+
+function clInitializeData(data) {
+  const loadingDiv = document.getElementById('clLoading');
+  if (loadingDiv) loadingDiv.style.display = 'none';
+
+  if (!data || data.length === 0) {
+    const table = document.getElementById('clScoreTable');
+    if (table) table.style.display = 'none';
+    const container = document.getElementById('clTableBody');
+    if (container) container.innerHTML = '<tr><td colspan="15" style="text-align:center; padding:20px;">No data found</td></tr>';
+    clUpdateTopStats([]);
+    return;
+  }
+
+  clOriginalData = data;
+  clCurrentFilteredData = data;
+
+    clPopulateFilterOptions(data);
+  clPopulateFilterDropdowns();
+  clFilterTodayTasks();
+}
+
+function clDisplayData(data) {
+  clDisplayedData = data;
+  clCurrentPage = 1;
+  const table = document.getElementById('clScoreTable');
+  if (table) table.style.display = 'table';
+  clRenderTablePage();
+}
+
+function clPopulateFilterOptions(data) {
+  clFilterOptions = { names: new Set(), tasks: new Set(), weeks: new Set() };
+  if (!data || !Array.isArray(data)) return;
+
+  data.forEach(row => {
+    if (row[1]) clFilterOptions.names.add(row[1]);
+    if (row[4]) clFilterOptions.tasks.add(row[4]);
+    if (row[5]) {
+      try {
+        const p = row[5].split('/');
+        if (p.length === 3) {
+          const d = new Date(parseInt(p[2]), parseInt(p[1]) - 1, parseInt(p[0]));
+          const wn = clGetWeekNumber(d);
+          clFilterOptions.weeks.add(`Week ${wn.week}, ${wn.year}`);
+        }
+      } catch(e) {}
+    }
+  });
+}
+
+function clGetWeekNumber(date) {
+  const d = new Date(date);
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const weekNumber = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+  return { week: weekNumber, year: d.getUTCFullYear() };
+}
+
+function clPopulateFilterDropdowns() {
+  const nf = document.getElementById('clNameFilter');
+  nf.innerHTML = '<option value="">All Names</option>';
+  Array.from(clFilterOptions.names).sort().forEach(n => {
+    const o = document.createElement('option'); o.value = n; o.textContent = n; nf.appendChild(o);
+  });
+  const tf = document.getElementById('clTaskFilter');
+  tf.innerHTML = '<option value="">All Tasks</option>';
+  Array.from(clFilterOptions.tasks).sort().forEach(t => {
+    const o = document.createElement('option'); o.value = t; o.textContent = t; tf.appendChild(o);
+  });
+  const wf = document.getElementById('clWeekFilter');
+  wf.innerHTML = '<option value="">All Weeks</option>';
+  Array.from(clFilterOptions.weeks).sort((a, b) => {
+    const [aw, ay] = a.split(', '); const [bw, by] = b.split(', ');
+    const aW = parseInt(aw.replace('Week ','')), bW = parseInt(bw.replace('Week ',''));
+    const aY = parseInt(ay), bY = parseInt(by);
+    return aY !== bY ? aY - bY : aW - bW;
+  }).forEach(w => {
+    const o = document.createElement('option'); o.value = w; o.textContent = w; wf.appendChild(o);
+  });
+}
+
+function clApplyFilters() {
+  window.clIsPastDueFilterActive = false;
+  window.clIsTodayFilterActive = false;
+  const nameFilter = document.getElementById('clNameFilter').value;
+  const freqFilter = document.getElementById('clFreqFilter').value;
+  const weekFilter = document.getElementById('clWeekFilter').value;
+  const taskFilter = document.getElementById('clTaskFilter').value;
+  const statusFilter = document.getElementById('clStatusFilter').value;
+  const specificDate = document.getElementById('clSpecificDate').value;
+  const startDate = document.getElementById('clStartDate').value;
+  const endDate = document.getElementById('clEndDate').value;
+
+  const isDateRangeActive = startDate !== '' || endDate !== '';
+  const isSpecificDateActive = specificDate !== '';
+
+  if (weekFilter !== '' && (isDateRangeActive || isSpecificDateActive)) {
+    document.getElementById('clWeekFilter').value = '';
+  }
+  const finalWeekFilter = document.getElementById('clWeekFilter').value;
+
+  const specificDateObj = specificDate ? new Date(specificDate) : null;
+  if (specificDateObj) specificDateObj.setHours(0, 0, 0, 0);
+
+  const startDateObj = startDate ? new Date(startDate) : null;
+  const endDateObj = endDate ? new Date(endDate) : null;
+  if (endDateObj) endDateObj.setHours(23, 59, 59, 999);
+
+  let filteredData = clOriginalData.filter(row => {
+    if (nameFilter && row[1] !== nameFilter) return false;
+    if (freqFilter && row[3] !== freqFilter) return false;
+    if (taskFilter && row[4] !== taskFilter) return false;
+
+    if (statusFilter) {
+      const isCompleted = row[6] && row[6].trim() !== '';
+      if (statusFilter === 'Pending' && isCompleted) return false;
+      if (statusFilter === 'Completed' && !isCompleted) return false;
+    }
+
+    if (finalWeekFilter && !isDateRangeActive && !isSpecificDateActive) {
+      try {
+        const p = row[5].split('/');
+        if (p.length === 3) {
+          const d = new Date(parseInt(p[2]), parseInt(p[1]) - 1, parseInt(p[0]));
+          const wn = clGetWeekNumber(d);
+          if (`Week ${wn.week}, ${wn.year}` !== finalWeekFilter) return false;
+        } else return false;
+      } catch(e) { return false; }
+    }
+
+    if (specificDateObj && !finalWeekFilter) {
+      try {
+        const ps = row[5].split(' ')[0].split('/');
+        if (ps.length === 3) {
+          const pd = new Date(parseInt(ps[2]), parseInt(ps[1]) - 1, parseInt(ps[0]));
+          pd.setHours(0, 0, 0, 0);
+          if (pd.getTime() !== specificDateObj.getTime()) return false;
+        } else return false;
+      } catch(e) { return false; }
+    }
+
+    if ((startDateObj || endDateObj) && !finalWeekFilter && !specificDateObj) {
+      try {
+        const ps = row[5].split(' ')[0].split('/');
+        if (ps.length === 3) {
+          const pd = new Date(parseInt(ps[2]), parseInt(ps[1]) - 1, parseInt(ps[0]));
+          const pe = new Date(parseInt(ps[2]), parseInt(ps[1]) - 1, parseInt(ps[0]));
+          pe.setHours(23, 59, 59, 999);
+            const specificDateObj = specificDate ? new Date(specificDate) : null;
+  const startDateObj = startDate ? new Date(startDate) : null;
+  const endDateObj = endDate ? new Date(endDate) : null;
+        } else return false;
+      } catch(e) { return false; }
+    }
+    return true;
+  });
+
+  clCurrentFilteredData = filteredData;
+  clCurrentPage = 1;
+  clDisplayData(filteredData);
+  clUpdateDoerStats(filteredData);
+  clUpdateTopStats(filteredData);
+  clUpdateActiveFilters({ name: nameFilter, freq: freqFilter, week: finalWeekFilter, task: taskFilter, status: statusFilter, specificDate, startDate, endDate });
+}
+
+function clUpdateActiveFilters(filters) {
+  const el = document.getElementById('clActiveFilters');
+  el.innerHTML = '';
+  if (filters.name) clAddFilterTag(el, 'Name: ' + filters.name, 'clNameFilter');
+  if (filters.freq) clAddFilterTag(el, 'Frequency: ' + filters.freq, 'clFreqFilter');
+  if (filters.status) clAddFilterTag(el, 'Status: ' + filters.status, 'clStatusFilter');
+  if (filters.week) clAddFilterTag(el, filters.week, 'clWeekFilter');
+  if (filters.task) clAddFilterTag(el, 'Task: ' + filters.task, 'clTaskFilter');
+
+  if (filters.specificDate) clAddFilterTag(el, 'Date: ' + filters.specificDate, 'clSpecificDate');
+  if (filters.startDate || filters.endDate) {
+    let dt = 'Date: ';
+    if (filters.startDate) dt += filters.startDate;
+    if (filters.startDate && filters.endDate) dt += ' to ';
+    if (filters.endDate) dt += filters.endDate;
+    clAddFilterTag(el, dt, 'clDateRange');
+  }
+}
+
+function clAddFilterTag(container, text, filterId) {
+  const tag = document.createElement('div');
+  tag.className = 'filter-tag';
+  tag.innerHTML = text + '<span class="filter-tag-close" data-filter-id="' + filterId + '">&times;</span>';
+  tag.querySelector('.filter-tag-close').addEventListener('click', function() { clRemoveFilter(this.getAttribute('data-filter-id')); });
+  container.appendChild(tag);
+}
+
+function clRemoveFilter(filterId) {
+  if (['clNameFilter','clFreqFilter','clStatusFilter','clWeekFilter','clTaskFilter', 'clSpecificDate'].includes(filterId)) {
+    document.getElementById(filterId).value = '';
+  } else if (filterId === 'clDateRange') {
+    document.getElementById('clStartDate').value = '';
+    document.getElementById('clEndDate').value = '';
+  } else if (filterId === 'clTodayFilter') {
+    window.clIsTodayFilterActive = false;
+    document.getElementById('clActiveFilters').innerHTML = '';
+    clDisplayData(clOriginalData); clUpdateDoerStats(clOriginalData); clUpdateTopStats(clOriginalData); return;
+  } else if (filterId === 'clPastDue') {
+    window.clIsPastDueFilterActive = false;
+    document.getElementById('clActiveFilters').innerHTML = '';
+    clDisplayData(clOriginalData); clUpdateDoerStats(clOriginalData); clUpdateTopStats(clOriginalData); return;
+  }
+  clApplyFilters();
+}
+
+function clFilterByStatus(status) {
+  document.getElementById('clStatusFilter').value = status;
+  if (window.clIsTodayFilterActive) clFilterTodayTasks();      // the card count is for today, so show today's tasks
+  else clApplyFilters();
+}
+
+function clResetFilters() {
+  document.getElementById('clNameFilter').value = '';
+  document.getElementById('clFreqFilter').value = '';
+  document.getElementById('clStatusFilter').value = '';
+  document.getElementById('clWeekFilter').value = '';
+  document.getElementById('clTaskFilter').value = '';
+  document.getElementById('clSpecificDate').value = '';
+  document.getElementById('clStartDate').value = '';
+  document.getElementById('clEndDate').value = '';
+  document.getElementById('clActiveFilters').innerHTML = '';
+  window.clIsPastDueFilterActive = false;
+  window.clIsTodayFilterActive = false;
+  clCurrentPage = 1;
+  clDisplayData(clOriginalData);
+  clUpdateDoerStats(clOriginalData);
+  clUpdateTopStats(clOriginalData);
+}
+
+function clFilterPastDue() {
+  document.getElementById('clWeekFilter').value = '';
+  document.getElementById('clStartDate').value = '';
+  document.getElementById('clEndDate').value = '';
+  const now = new Date();
+  const nameFilter = document.getElementById('clNameFilter').value;
+  const freqFilter = document.getElementById('clFreqFilter').value;
+  const taskFilter = document.getElementById('clTaskFilter').value;
+  const statusFilter = document.getElementById('clStatusFilter').value;
+  const pastDueData = clOriginalData.filter(row => {
+    if (nameFilter && row[1] !== nameFilter) return false;
+    if (freqFilter && row[3] !== freqFilter) return false;
+    if (taskFilter && row[4] !== taskFilter) return false;
+    const isNotCompleted = !row[6] || row[6] === '';
+    if (statusFilter === 'Completed' && isNotCompleted) return false;
+    const s = row[5]; if (!s) return false;
+    try {
+      let dt;
+      if (s.includes(' ') || s.includes(':')) {
+        const parts = s.split(' ');
+        if (parts.length >= 2) {
+          const dp = parts[0].split('/');
+          const tp = parts[1].split(':');
+          if (dp.length === 3) dt = new Date(parseInt(dp[2]), parseInt(dp[1]) - 1, parseInt(dp[0]), parseInt(tp[0])||0, parseInt(tp[1])||0, parseInt(tp[2])||0);
+          else return false;
+        } else return false;
+      } else {
+        const dp = s.split('/');
+        if (dp.length === 3) dt = new Date(parseInt(dp[2]), parseInt(dp[1]) - 1, parseInt(dp[0]), 23, 59, 59);
+        else return false;
+      }
+      return isNotCompleted && dt < now;
+    } catch(e) { return false; }
+  });
+  clCurrentFilteredData = pastDueData;
+  window.clIsPastDueFilterActive = true;
+  window.clIsTodayFilterActive = false;
+  clCurrentPage = 1;
+  clDisplayData(pastDueData);
+  clUpdateDoerStats(pastDueData);
+  clUpdateTopStats(pastDueData);
+  clUpdateActiveFiltersForSpecialFilter('Past Due Tasks', { name: nameFilter, freq: freqFilter, task: taskFilter, status: statusFilter });
+}
+
+/* Sorting: click a table header. Click again to reverse. Works on all pages, not only the open one */
+let clSortCol = -1, clSortDir = 1;
+function clSortRows(rows) {
+  if (clSortCol < 0) return rows;
+  const key = r => {
+    const v = String(r[clSortCol] || '').trim(), d = v.match(/^(\d{2})\/(\d{2})\/(\d{4})(.*)$/);
+    return d ? d[3] + d[2] + d[1] + d[4] : v;
+  };
+  return rows.slice().sort((a, b) => {
+    const x = key(a), y = key(b);
+    if (!x || !y) return x ? -1 : y ? 1 : 0;          // empty cells always stay last
+    return x.localeCompare(y, undefined, { numeric: true, sensitivity: 'base' }) * clSortDir;
+  });
+}
+(function clInitSorting() {
+  const ths = document.querySelectorAll('#clScoreTable thead th');
+  [1, 2, 3, 4, 5, 6, 7, 11].forEach(col => {
+    const th = ths[col + 1];
+    th.classList.add('cl-sort'); th.tabIndex = 0;
+    th.onclick = () => {
+      clSortDir = clSortCol === col ? -clSortDir : 1;
+      clSortCol = col; clCurrentPage = 1;
+      ths.forEach(t => t.removeAttribute('aria-sort'));
+      th.setAttribute('aria-sort', clSortDir > 0 ? 'ascending' : 'descending');
+      clRenderTablePage();
+    };
+    th.onkeydown = e => { if (e.key === 'Enter') th.onclick(); };
+  });
+})();
+
+function clChangeRowsPerPage() {
+  clRowsPerPage = parseInt(document.getElementById('clRowsPerPage').value);
+  clCurrentPage = 1;
+  clRenderTablePage();
+}
+
+function clRenderTablePage() {
+  const data = clSortRows(clDisplayedData);
+  const total = data.length;
+  const start = (clCurrentPage - 1) * clRowsPerPage;
+  const end = Math.min(start + clRowsPerPage, total);
+  const pageData = data.slice(start, end);
+
+  clRenderRows(pageData, start);
+  document.getElementById('clShowingText').textContent = `Showing ${total === 0 ? 0 : start + 1} to ${end} of ${total} entries`;
+  clRenderPagination(total);
+}
+
+function clRenderPagination(total) {
+  const totalPages = Math.ceil(total / clRowsPerPage);
+  const pg = document.getElementById('clPagination');
+  pg.innerHTML = '';
+
+  const mkBtn = (label, page, disabled, active) => {
+    const b = document.createElement('div');
+    b.className = 'page-btn' + (disabled ? ' disabled' : '') + (active ? ' active' : '');
+    b.innerHTML = label;
+    if (!disabled && !active) b.onclick = () => { clCurrentPage = page; clRenderTablePage(); };
+    return b;
+  };
+
+  pg.appendChild(mkBtn('«', 1, clCurrentPage === 1, false));
+  pg.appendChild(mkBtn('‹', clCurrentPage - 1, clCurrentPage === 1, false));
+
+  let startPage = Math.max(1, clCurrentPage - 2);
+  let endPage = Math.min(totalPages, startPage + 4);
+  if (endPage - startPage < 4) startPage = Math.max(1, endPage - 4);
+
+  for (let i = startPage; i <= endPage; i++) pg.appendChild(mkBtn(i, i, false, i === clCurrentPage));
+
+  pg.appendChild(mkBtn('›', clCurrentPage + 1, clCurrentPage === totalPages || totalPages === 0, false));
+  pg.appendChild(mkBtn('»', totalPages, clCurrentPage === totalPages || totalPages === 0, false));
+}
+
+function clRenderRows(data, startIndex) {
+  const tableBody = document.getElementById('clTableBody');
+  const fragment = document.createDocumentFragment();
+
+    if (!data.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 15;
+    td.style.cssText = 'text-align:center;padding:28px;color:var(--cl-text-muted);font-size:13px;';
+    td.textContent = 'No tasks match the current filters. Use "Reset Filters" to see all tasks.';
+    tr.appendChild(td);
+    fragment.appendChild(tr);
+    tableBody.innerHTML = '';
+    tableBody.appendChild(fragment);
+    return;
+  }
+
+  data.forEach((row, idx) => {
+    const globalIdx = startIndex + idx;
+    const tr = document.createElement('tr');
+
+    const checkboxCell = document.createElement('td');
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.className = 'task-checkbox';
+    checkbox.setAttribute('data-task-id', row[2]);
+    checkbox.setAttribute('data-row-index', globalIdx);
+
+    if (clSelectedTasks[row[2]]) { checkbox.checked = true; tr.classList.add('selected-row'); }
+
+    checkbox.addEventListener('change', function() {
+      const taskId = this.getAttribute('data-task-id');
+      if (this.checked) { clSelectedTasks[taskId] = { id: taskId, name: row[1] }; tr.classList.add('selected-row'); clSelectedCount++; }
+      else { delete clSelectedTasks[taskId]; tr.classList.remove('selected-row'); clSelectedCount--; }
+      clUpdateBulkActionsBar();
+    });
+
+    checkboxCell.appendChild(checkbox);
+    tr.appendChild(checkboxCell);
+
+    row.slice(0, 13).forEach((cell, cellIndex) => {
+      const td = document.createElement('td');
+
+      if (cellIndex === 0) {
+        td.textContent = globalIdx + 1;      // serial number
+      } else if (cellIndex === 1) {
+        const assigneeName = row[1] || '';
+        td.innerHTML = `<div class="assignee-cell">
+          <div class="assignee-avatar" style="background:${clGetAvatarColor(assigneeName)}">${assigneeName.charAt(0).toUpperCase()}</div>
+          <span class="assignee-name">${assigneeName}</span>
+        </div>`;
+      } else if (cellIndex === 3) {
+        td.innerHTML = clGetFreqBadge(cell);
+      } else if (cellIndex === 6) {
+        if (!cell || cell === '') {
+          const button = document.createElement('button');
+          button.textContent = 'Done';
+          button.className = 'update-button';
+          button.setAttribute('data-task-id', row[2]);
+          button.setAttribute('data-row-index', globalIdx);
+          button.setAttribute('data-proof-required', row[7] || 'No');
+          td.appendChild(button);
+        } else {
+          td.innerHTML = `<span style="font-size:12px;color:var(--cl-success);font-weight:600;">${cell}</span>`;
+        }
+      } else if (cellIndex === 7) {
+        td.innerHTML = cell && cell.toLowerCase() === 'yes'
+          ? '<span class="proof-yes">✓ Yes</span>'
+          : '<span class="proof-no">No</span>';
+      } else if (cellIndex === 8) {
+        if (cell && clIsValidURL(cell)) {
+          const link = document.createElement('a');
+          link.href = cell; link.target = "_blank"; link.rel = "noopener noreferrer";
+          link.className = "file-link";
+          link.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg><span class="tooltip-text">' + clGetFilenameFromURL(cell) + '</span>';
+          td.appendChild(link);
+        } else { td.textContent = cell || ''; }
+      } else if (cellIndex === 9 || cellIndex === 10) {
+        const iconsContainer = document.createElement('div');
+        iconsContainer.style.display = 'flex';
+        iconsContainer.style.alignItems = 'center';
+        iconsContainer.style.gap = '6px';
+
+        const isMD = cellIndex === 9;
+
+        const viewIcon = document.createElement('div');
+        viewIcon.className = 'remarks-icon';
+        viewIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>';
+        viewIcon.title = isMD ? "View MD Remarks" : "View PC Remarks";
+        viewIcon.style.position = 'relative';
+        viewIcon.onclick = function() { clShowRemarks(row[2], row[1] || row[0], cell || ''); };
+
+        if (cell && cell.trim()) {
+          const cnt = (clParseRemarksToArray(cell) || []).length;
+          if (cnt > 0) { const badge = document.createElement('span'); badge.className = 'remarks-count'; badge.textContent = cnt; viewIcon.appendChild(badge); }
+        }
+        iconsContainer.appendChild(viewIcon);
+
+        const addIcon = document.createElement('div');
+        addIcon.className = 'remarks-icon';
+        addIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+        addIcon.title = isMD ? "Add MD Remark" : "Add PC Remark";
+        addIcon.onclick = function() {
+          if (isMD) clOpenAddMDRemarkModal(row[2], row[1] || row[0], cell || '');
+          else clOpenAddEARemarkModal(row[2], row[1] || row[0], cell || '');
+        };
+        iconsContainer.appendChild(addIcon);
+
+        if (cell && cell.trim()) {
+          const remarks = clParseRemarksToArray(cell);
+          if (remarks.length > 0) {
+            const lastRemark = remarks[remarks.length - 1];
+            const span = document.createElement('span');
+            span.className = 'remark-text-inline';
+            span.title = lastRemark.text;
+            span.textContent = lastRemark.text;
+            iconsContainer.appendChild(span);
+          }
+        }
+
+        td.appendChild(iconsContainer);
+        td.setAttribute('data-remarks', cell || '');
+      }
+      else if (cellIndex === 12) {
+        if (cell && cell.trim()) {
+          const viewBtn = document.createElement('div');
+          viewBtn.className = 'remarks-icon';
+          viewBtn.title = 'View Reassignment History';
+          viewBtn.style.margin = '0 auto';
+          viewBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+
+          const count = cell.split('\n').filter(l => l.trim()).length;
+          if (count > 0) { const badge = document.createElement('span'); badge.className = 'remarks-count'; badge.textContent = count; viewBtn.appendChild(badge); }
+
+          viewBtn.onclick = function() { clShowReassignmentLogs(row[2], row[1], cell); };
+          td.style.textAlign = 'center';
+          td.appendChild(viewBtn);
+        } else {
+          td.innerHTML = '<span style="color:var(--cl-text-muted);font-size:12px;">—</span>';
+        }
+      }
+      else if (cellIndex === 4 && cell) { // COLUMN 4 is TASK DESCRIPTION
+        const text = cell.toString();
+        if (text.length > 70) {
+          const shortText = text.substring(0, 70) + '...';
+          
+          const spanShort = document.createElement('span');
+          spanShort.textContent = shortText;
+          
+          const spanFull = document.createElement('span');
+          spanFull.textContent = text;
+          spanFull.style.display = 'none';
+          spanFull.style.whiteSpace = 'pre-wrap';
+          
+          const toggleBtn = document.createElement('span');
+          toggleBtn.textContent = ' Read more';
+          toggleBtn.style.color = 'var(--cl-primary)';
+          toggleBtn.style.cursor = 'pointer';
+          toggleBtn.style.fontWeight = '600';
+          toggleBtn.style.fontSize = '11px';
+          
+          toggleBtn.onclick = function() {
+            if (spanFull.style.display === 'none') {
+              spanFull.style.display = 'inline';
+              spanShort.style.display = 'none';
+              toggleBtn.textContent = ' Show less';
+            } else {
+              spanFull.style.display = 'none';
+              spanShort.style.display = 'inline';
+              toggleBtn.textContent = ' Read more';
+            }
+          };
+          
+          td.appendChild(spanShort);
+          td.appendChild(spanFull);
+          td.appendChild(document.createElement('br'));
+          td.appendChild(toggleBtn);
+        } else {
+          td.textContent = text;
+        }
+      }
+      else {
+        td.textContent = cell || '';
+        if(cellIndex === 11) td.style.textAlign = 'center';
+      }
+      tr.appendChild(td);
+    });
+
+    const reassignTd = document.createElement('td');
+    reassignTd.style.textAlign = 'center';
+
+    const editDeleteBtn = document.getElementById('clEditDeleteBtn');
+    const isDoer = editDeleteBtn && window.getComputedStyle(editDeleteBtn).display === 'none';
+
+    const isDone = row[6] && String(row[6]).trim() !== '';   // task already done -> no Reassign button
+    if (!isDoer && !isDone) {
+      const reassignBtn = document.createElement('button');
+      reassignBtn.type = 'button';
+      reassignBtn.className = 'remarks-icon';
+      reassignBtn.title = 'Reassign Task';
+      reassignBtn.style.margin = '0 auto';
+      reassignBtn.innerHTML = '<svg style="pointer-events:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"></path><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><path d="M7 21l-4-4 4-4"></path><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>';
+
+      reassignBtn.onclick = function(e) { e.preventDefault(); clOpenReassignTaskModal(row[2], row[1]); };
+      reassignTd.appendChild(reassignBtn);
+    }
+
+    tr.appendChild(reassignTd);
+    fragment.appendChild(tr);
+  });
+
+  tableBody.innerHTML = '';
+  tableBody.appendChild(fragment);
+
+  if (!tableBody.hasEventListener) {
+    tableBody.addEventListener('click', function(e) {
+      if (e.target && e.target.classList.contains('update-button') && !e.target.disabled) {
+        clOpenCompleteTaskModal(e.target.getAttribute('data-task-id'), e.target.getAttribute('data-row-index'), e.target.getAttribute('data-proof-required'));
+      }
+    });
+    tableBody.hasEventListener = true;
+  }
+}
+
+function clShowToast(message, type = 'success') {
+  let container = document.querySelector('.toast-container.cl-scope');
+  if (!container) {
+    container = document.createElement('div');
+    container.className = 'cl-scope toast-container';
+    document.body.appendChild(container);
+  }
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  const msg = document.createElement('div'); msg.className = 'toast-message'; msg.textContent = message;
+  const close = document.createElement('div'); close.className = 'toast-close'; close.innerHTML = '&times;'; close.onclick = () => toast.remove();
+  toast.appendChild(msg); toast.appendChild(close);
+  container.appendChild(toast);
+  setTimeout(() => { if (toast.parentNode) toast.remove(); }, 3500);
+}
+
+function clShowError(error) {
+  const l = document.getElementById('clLoading');
+  l.innerHTML = 'Error loading data: ' + error;
+  l.style.color = 'var(--cl-danger)';
+}
+
+function clCalculateDoerStats(data) {
+  const doerStats = {};
+  data.forEach(row => {
+    const name = row[1]; const email = row[0]; const actualDate = row[6];
+    if (!name) return;
+    if (!doerStats[name]) doerStats[name] = { name, email, totalTasks: 0, completedTasks: 0, pendingTasks: 0, lateDoneTasks: 0, initial: name.charAt(0).toUpperCase() };
+    doerStats[name].totalTasks++;
+    const isCompleted = actualDate && actualDate.trim() !== '';
+    if (isCompleted) {
+      doerStats[name].completedTasks++;
+      try {
+        const pp = row[5].split('/'); const pd = new Date(parseInt(pp[2]), parseInt(pp[1]) - 1, parseInt(pp[0]));
+        const ap = actualDate.split('/'); const ad = new Date(parseInt(ap[2]), parseInt(ap[1]) - 1, parseInt(ap[0]));
+        if (ad > pd) doerStats[name].lateDoneTasks++;
+      } catch(e) {}
+    } else doerStats[name].pendingTasks++;
+  });
+  return Object.values(doerStats).map(d => {
+    d.completionPercentage = d.totalTasks > 0 ? Math.round((d.completedTasks / d.totalTasks) * 100) : 0;
+    d.pendingPercentage = d.totalTasks > 0 ? Math.round((d.pendingTasks / d.totalTasks) * 100) : 0;
+    d.latePercentage = d.completedTasks > 0 ? Math.round((d.lateDoneTasks / d.completedTasks) * 100) : 0;
+    return d;
+  });
+}
+
+function clRenderDoerStats(doerStats) {
+  const container = document.getElementById('clDoerStatsContainer');
+  container.innerHTML = '';
+  if (doerStats.length === 0) { container.innerHTML = '<div style="color:var(--cl-text-muted);font-size:13px;">No data available.</div>'; return; }
+  doerStats.sort((a, b) => b.completionPercentage - a.completionPercentage);
+  doerStats.forEach(doer => {
+    const card = document.createElement('div');
+    card.className = 'doer-card';
+    card.innerHTML = `
+      <div class="doer-header">
+        <div class="doer-avatar" style="background:${clGetAvatarColor(doer.name)}">${doer.initial}</div>
+        <div>
+          <h3 class="doer-name">${doer.name}</h3>
+          <p class="doer-email">${doer.email}</p>
+        </div>
+      </div>
+      <div class="doer-metrics">
+        <div class="metric-item"><div class="metric-value">${doer.totalTasks}</div><div class="metric-label">Total Tasks</div></div>
+        <div class="metric-item"><div class="metric-value">${doer.completedTasks}</div><div class="metric-label">Completed</div></div>
+        <div class="metric-item"><div class="metric-value">${doer.pendingTasks}</div><div class="metric-label">Pending</div></div>
+        <div class="metric-item"><div class="metric-value">${doer.lateDoneTasks}</div><div class="metric-label">Late Done</div></div>
+      </div>
+      <div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-label"><span class="progress-bar-title">Completion Rate</span><span class="progress-bar-value">${doer.completionPercentage}%</span></div>
+          <div class="progress-bar"><div class="progress-bar-fill progress-completion" style="width:${doer.completionPercentage}%"></div></div>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-label"><span class="progress-bar-title">Pending Rate</span><span class="progress-bar-value">${doer.pendingPercentage}%</span></div>
+          <div class="progress-bar"><div class="progress-bar-fill progress-pending" style="width:${doer.pendingPercentage}%"></div></div>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-label"><span class="progress-bar-title">Late Completion</span><span class="progress-bar-value">${doer.latePercentage}%</span></div>
+          <div class="progress-bar"><div class="progress-bar-fill progress-late" style="width:${doer.latePercentage}%"></div></div>
+        </div>
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+function clUpdateDoerStats(data) { clRenderDoerStats(clCalculateDoerStats(data)); }
+
+let clCurrentTaskData = {};
+
+function clReapplyCurrentFilterState() {
+  if (window.clIsTodayFilterActive) clFilterTodayTasks();
+  else if (window.clIsPastDueFilterActive) clFilterPastDue();
+  else {
+    const activeFilters = document.getElementById('clActiveFilters');
+    if (activeFilters && activeFilters.children.length > 0) clApplyCurrentFilters();
+    else { clDisplayData(clOriginalData); clUpdateDoerStats(clOriginalData); clUpdateTopStats(clOriginalData); }
+  }
+}
+
+function clOpenCompleteTaskModal(taskId, rowIndex, proofRequired) {
+  const needProof = String(proofRequired || '').trim().toLowerCase() === 'yes';
+
+  // Proof required: open the "Complete Task" popup so the proof file must be uploaded first
+  if (needProof) {
+    clCurrentTaskData = { taskId: taskId, rowIndex: rowIndex, proofRequired: 'Yes' };
+    document.getElementById('clCompleteTaskForm').reset();
+    document.getElementById('clCompleteTaskId').value = taskId;
+    document.getElementById('clCompleteRowIndex').value = rowIndex;
+    document.getElementById('clProofUploadGroup').style.display = 'block';
+    document.getElementById('clProofFile').required = true;
+    const old = document.querySelector('#clProofUploadGroup .upload-status');
+    if (old) old.remove();
+    document.getElementById('clCompleteTaskModal').style.display = 'block';
+    return;
+  }
+
+  // No proof needed: complete directly (same as before, no popup)
+  clCurrentTaskData = { taskId: taskId, rowIndex: rowIndex, proofRequired: 'No' };
+  document.getElementById('clProofFile').required = false;
+  const btn = document.querySelector(`.update-button[data-task-id="${taskId}"]`);
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Processing...';
+  }
+  clCompleteTask(taskId, null);
+}
+
+function clInitializeCompleteTaskModal() {
+  const modal = document.getElementById('clCompleteTaskModal');
+  const closeBtn = document.getElementById('clCloseCompleteTaskModal');
+  const cancelBtn = document.getElementById('clCancelCompleteBtn');
+  const nonFunctionalBtn = document.getElementById('clNonFunctionalBtn');
+  const form = document.getElementById('clCompleteTaskForm');
+
+  function resetModalForm() {
+    form.reset();
+    const submitBtn = document.getElementById('clConfirmCompleteBtn');
+    submitBtn.disabled = false; submitBtn.textContent = 'Mark as Complete';
+    nonFunctionalBtn.disabled = false; nonFunctionalBtn.textContent = 'Non-Functional';
+    cancelBtn.disabled = false;
+    modal.style.display = 'none';
+  }
+
+  closeBtn.onclick = resetModalForm;
+  cancelBtn.onclick = resetModalForm;
+  window.addEventListener('click', function(e) { if (e.target === modal) resetModalForm(); });
+
+  nonFunctionalBtn.onclick = function() {
+    const taskId = document.getElementById('clCompleteTaskId').value;
+    nonFunctionalBtn.disabled = true; nonFunctionalBtn.textContent = 'Processing...';
+    document.getElementById('clConfirmCompleteBtn').disabled = true;
+    document.getElementById('clCancelCompleteBtn').disabled = true;
+    clCompleteTaskAsNonFunctional(taskId);
+  };
+
+  form.onsubmit = function(e) {
+    e.preventDefault();
+    const proofRequired = clCurrentTaskData.proofRequired === 'Yes';
+    const proofFile = document.getElementById('clProofFile').files[0];
+    if (proofRequired && !proofFile) { alert('Please upload a proof document.'); return; }
+    const submitBtn = document.getElementById('clConfirmCompleteBtn');
+    submitBtn.disabled = true; submitBtn.textContent = 'Processing...';
+    nonFunctionalBtn.disabled = true; cancelBtn.disabled = true;
+    const taskId = document.getElementById('clCompleteTaskId').value;
+    if (proofFile) {
+      clUploadProofDocument(taskId, proofFile, function(fileUrl) {
+        if (fileUrl) clCompleteTask(taskId, fileUrl);
+        else {
+          submitBtn.disabled = false; submitBtn.textContent = 'Mark as Complete';
+          nonFunctionalBtn.disabled = false; cancelBtn.disabled = false;
+          alert('Failed to upload proof document.');
+        }
+      });
+    } else clCompleteTask(taskId, null);
+  };
+}
+
+function clResetCompleteTaskModal() {
+  document.getElementById('clCompleteTaskForm').reset();
+  const s = document.getElementById('clConfirmCompleteBtn'); s.disabled = false; s.textContent = 'Mark as Complete';
+  const n = document.getElementById('clNonFunctionalBtn'); n.disabled = false; n.textContent = 'Non-Functional';
+  const c = document.getElementById('clCancelCompleteBtn'); c.disabled = false;
+  document.getElementById('clCompleteTaskModal').style.display = 'none';
+}
+
+function clCompleteTaskAsNonFunctional(taskId) {
+  function reEnableButtons() {
+    const n = document.getElementById('clNonFunctionalBtn');
+    n.disabled = false; n.textContent = 'Non-Functional';
+    document.getElementById('clConfirmCompleteBtn').disabled = false;
+    document.getElementById('clCancelCompleteBtn').disabled = false;
+  }
+
+  google.script.run
+    .withSuccessHandler(function(result) {
+      // The server used to return a bare boolean, so a failure looked like a
+      // success here. Now we check the result before claiming it worked.
+      if (result && result.success) {
+        clResetCompleteTaskModal();
+        clShowToast('Task marked as Non-Functional', 'success');
+        clApplyCompletionLocally(taskId, result.actualDate, null, 'Non-Functional');
+      } else {
+        reEnableButtons();
+        clShowToast('Failed: ' + (result && result.message ? result.message : 'Unknown error'), 'error');
+      }
+    })
+    .withFailureHandler(function(error) {
+      reEnableButtons();
+      clShowToast('Failed to mark task as non-functional: ' + error, 'error');
+    })
+    .markTaskAsNonFunctional(taskId);
+}
+
+function clUploadProofDocument(taskId, file, callback) {
+  const statusDiv = document.createElement('div'); statusDiv.className = 'upload-status'; statusDiv.textContent = 'Uploading...'; statusDiv.style.display = 'block';
+  const fg = document.getElementById('clProofUploadGroup'); fg.appendChild(statusDiv);
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const fileContents = e.target.result.split(',')[1];
+    google.script.run
+      .withSuccessHandler(function(fileUrl) {
+        statusDiv.textContent = 'Upload complete!';
+        setTimeout(function() { callback(fileUrl); }, 500);
+      })
+      .withFailureHandler(function(error) {
+        statusDiv.textContent = 'Error: ' + error; statusDiv.style.color = 'var(--cl-danger)';
+        callback(null);
+      })
+      .uploadTaskProof({ name: file.name, type: file.type, contents: fileContents }, taskId, '1D4DYk6VbPFYh6L1QNVmnPx5Y0awC4EPm');
+  };
+  reader.readAsDataURL(file);
+}
+
+function clCompleteTask(taskId, fileUrl) {
+  google.script.run
+    .withSuccessHandler(function(result) {
+      if (result && result.success) {
+        clResetCompleteTaskModal(); // Safely clean up any background state
+        // toast intentionally suppressed per request:
+        // clShowToast('Task completed successfully!', 'success');
+        clApplyCompletionLocally(taskId, result.actualDate, fileUrl);
+      } else {
+        // Reset modal buttons (harmless fallback)
+        const s = document.getElementById('clConfirmCompleteBtn');
+        if(s) { s.disabled = false; s.textContent = 'Mark as Complete'; }
+        const n = document.getElementById('clNonFunctionalBtn'); if(n) n.disabled = false;
+        const c = document.getElementById('clCancelCompleteBtn'); if(c) c.disabled = false;
+        
+        // Recover the inline table button if an error occurs
+        const btn = document.querySelector(`.update-button[data-task-id="${taskId}"]`);
+        if (btn) { btn.disabled = false; btn.textContent = 'Done'; }
+        
+        clShowToast('Error: ' + (result && result.message ? result.message : 'Failed to save.'), 'error');
+      }
+    })
+    .withFailureHandler(function(error) {
+      const s = document.getElementById('clConfirmCompleteBtn');
+      if(s) { s.disabled = false; s.textContent = 'Mark as Complete'; }
+      const n = document.getElementById('clNonFunctionalBtn'); if(n) n.disabled = false;
+      const c = document.getElementById('clCancelCompleteBtn'); if(c) c.disabled = false;
+      
+      // Recover the inline table button if an error occurs
+      const btn = document.querySelector(`.update-button[data-task-id="${taskId}"]`);
+      if (btn) { btn.disabled = false; btn.textContent = 'Done'; }
+      
+      clShowToast('Failed to complete task: ' + error, 'error');
+    })
+    .updateTaskCompletion(taskId, fileUrl);
+}
+
+
+function clFormatNowForSheet_() {
+  const n = new Date(), p = v => String(v).padStart(2, '0');
+  return `${p(n.getDate())}/${p(n.getMonth() + 1)}/${n.getFullYear()} ` +
+         `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;
+}
+
+// Writes the completion into the in-memory rows and repaints the CURRENT page
+// only. Deliberately does NOT re-run the active filter: Past Due and Status:
+// Pending both exclude completed rows, so re-filtering is what made the row
+// vanish instead of showing its date. clDisplayData() is avoided for the same
+// reason it caused trouble — it resets clCurrentPage to 1.
+function clApplyCompletionLocally(taskId, actualDate, fileUrl, docLabel) {
+  const stamp = actualDate || clFormatNowForSheet_();
+  const wanted = String(taskId).trim();
+
+  [clOriginalData, clCurrentFilteredData, clDisplayedData].forEach(function(list) {
+    if (!Array.isArray(list)) return;
+    list.forEach(function(row) {
+      if (String(row[2]).trim() === wanted) {
+        row[6] = stamp;                                   // Actual date
+        if (docLabel)      row[8] = docLabel;             // e.g. "Non-Functional"
+        else if (fileUrl)  row[8] = fileUrl;              // proof document URL
+      }
+    });
+  });
+
+  clRenderTablePage();
+  clUpdateDoerStats(clDisplayedData);
+  clUpdateTopStats(clDisplayedData);
+}
+
+function clApplyCurrentFilters() {
+  const nameFilter = document.getElementById('clNameFilter').value;
+  const freqFilter = document.getElementById('clFreqFilter').value;
+  const weekFilter = document.getElementById('clWeekFilter').value;
+  const taskFilter = document.getElementById('clTaskFilter').value;
+  const statusFilter = document.getElementById('clStatusFilter').value;
+  const startDate = document.getElementById('clStartDate').value;
+  const endDate = document.getElementById('clEndDate').value;
+  let fd = clOriginalData.filter(row => {
+    if (nameFilter && row[1] !== nameFilter) return false;
+    if (freqFilter && row[3] !== freqFilter) return false;
+    if (taskFilter && row[4] !== taskFilter) return false;
+    if (statusFilter) {
+      const ic = row[6] && row[6].trim() !== '';
+      if (statusFilter === 'Pending' && ic) return false;
+      if (statusFilter === 'Completed' && !ic) return false;
+    }
+    if (weekFilter) {
+      try {
+        const p = row[5].split('/');
+        if (p.length === 3) {
+          const d = new Date(parseInt(p[2]), parseInt(p[1]) - 1, parseInt(p[0]));
+          const wn = clGetWeekNumber(d);
+          if (`Week ${wn.week}, ${wn.year}` !== weekFilter) return false;
+        } else return false;
+      } catch(e) { return false; }
+    }
+   // Also fix the dead-code ReferenceError in clApplyCurrentFilters()
+if (startDate || endDate) {
+  try {
+    const p = row[5].split('/');
+    if (p.length === 3) {
+      const d = new Date(parseInt(p[2]), parseInt(p[1]) - 1, parseInt(p[0]));
+      const startDateObj = startDate ? new Date(startDate) : null;
+      const endDateObj = endDate ? new Date(endDate) : null;
+      if (startDateObj && d < startDateObj) return false;
+      if (endDateObj && d > endDateObj) return false;
+    } else return false;
+  } catch(e) { return false; }
+}
+    return true;
+  });
+  clCurrentFilteredData = fd;
+  clDisplayData(fd); clUpdateDoerStats(fd); clUpdateTopStats(fd);
+  return fd;
+}
+
+function clSetupRemarksModals() {
+  const viewModal = document.getElementById('clRemarksModal');
+  viewModal.querySelector('.remarks-close').addEventListener('click', function() { viewModal.style.display = 'none'; });
+
+  const mdModal = document.getElementById('clAddMDRemarkModal');
+  document.getElementById('clCloseAddMDRemarkModal').addEventListener('click', () => mdModal.style.display = 'none');
+  document.getElementById('clCancelAddMDRemarkBtn').addEventListener('click', () => mdModal.style.display = 'none');
+  document.getElementById('clSubmitMDRemarkBtn').addEventListener('click', clSubmitMDRemark);
+
+  const eaModal = document.getElementById('clAddEARemarkModal');
+  document.getElementById('clCloseAddEARemarkModal').addEventListener('click', () => eaModal.style.display = 'none');
+  document.getElementById('clCancelAddEARemarkBtn').addEventListener('click', () => eaModal.style.display = 'none');
+  document.getElementById('clSubmitEARemarkBtn').addEventListener('click', clSubmitEARemark);
+
+  window.addEventListener('click', function(e) {
+    if (e.target === viewModal) viewModal.style.display = 'none';
+    if (e.target === mdModal) mdModal.style.display = 'none';
+    if (e.target === eaModal) eaModal.style.display = 'none';
+  });
+}
+
+function clParseRemarksToArray(remarks) {
+  if (!remarks || typeof remarks !== 'string' || !remarks.trim()) return [];
+  let lines = remarks.split(/\n/).filter(l => l.trim());
+  if (lines.length === 1 && (remarks.match(/\d+\/\d+\/\d+|\d+\/\d+\/\d+,/g) || []).length > 1) {
+    lines = remarks.split(/(?=\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{2}\/\d{4},)/).filter(l => l.trim());
+  }
+  return lines.map(remark => {
+    const m = remark.match(/(\d{1,2}\/\d{1,2}\/\d{4}(?:,?\s+\d{1,2}[:.]\d{2}(?:[:.]\d{2})?\s*(?:AM|PM)?)?)\s*-\s*(.*)/i);
+    return m && m.length > 2 ? { date: m[1].trim(), text: m[2].trim() } : { date: '', text: remark.trim() };
+  });
+}
+
+function clShowRemarks(taskId, assignee, remarks) {
+  const modal = document.getElementById('clRemarksModal');
+  const timeline = document.getElementById('clRemarksTimeline');
+  document.getElementById('clRemarkTaskId').textContent = taskId;
+  document.getElementById('clRemarkAssignee').textContent = assignee;
+  timeline.innerHTML = '';
+  const list = clParseRemarksToArray(remarks);
+  if (list.length === 0) {
+    const n = document.createElement('div'); n.style.cssText = 'font-size:13px;color:var(--cl-text-muted);text-align:center;padding:20px;'; n.textContent = 'No remarks available for this task.';
+    timeline.appendChild(n);
+  } else {
+    list.forEach(r => {
+      const item = document.createElement('div'); item.className = 'remark-item';
+      if (r.text.includes('Shifted')) item.classList.add('shifted-remark');
+      else if (r.text.includes('mark') || r.text.includes('remark')) item.classList.add('mark-remark');
+      const ds = document.createElement('span'); ds.className = 'remark-date'; ds.textContent = r.date;
+      const ts = document.createElement('span'); ts.className = 'remark-text'; ts.textContent = r.text;
+      item.appendChild(ds); item.appendChild(ts); timeline.appendChild(item);
+    });
+  }
+  modal.style.display = 'block';
+}
+
+function clOpenAddMDRemarkModal(taskId, assignee, currentRemarks) {
+  document.getElementById('clAddMDRemarkTaskId').textContent = taskId;
+  document.getElementById('clAddMDRemarkAssignee').textContent = assignee;
+  document.getElementById('clMdRemarkText').value = '';
+  document.getElementById('clMdRemarkSuccessMessage').style.display = 'none';
+  document.getElementById('clMdRemarkErrorMessage').style.display = 'none';
+  const c = document.getElementById('clCurrentMDRemarksContainer'); c.innerHTML = '';
+  if (currentRemarks && currentRemarks.trim()) {
+    const r = clParseRemarksToArray(currentRemarks);
+    if (r.length > 0) {
+      r.forEach(remark => {
+        const d = document.createElement('div'); d.style.marginBottom = '8px';
+        d.innerHTML = `<div style="font-size:11px;color:var(--cl-text-muted);margin-bottom:3px;">${remark.date}</div><div style="font-size:13px;padding:8px;background:var(--cl-surface-secondary);border-radius:6px;">${remark.text}</div>`;
+        c.appendChild(d);
+      });
+    } else c.textContent = 'No previous remarks.';
+  } else c.textContent = 'No previous remarks.';
+  document.getElementById('clAddMDRemarkModal').style.display = 'block';
+}
+
+function clSubmitMDRemark() {
+  const taskId = document.getElementById('clAddMDRemarkTaskId').textContent;
+  const remarkText = document.getElementById('clMdRemarkText').value.trim();
+  const sm = document.getElementById('clMdRemarkSuccessMessage'); const em = document.getElementById('clMdRemarkErrorMessage');
+  if (!remarkText) { em.textContent = 'Please enter a remark.'; em.style.display = 'block'; return; }
+  const now = new Date();
+  const fr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} - ${remarkText}`;
+  const sb = document.getElementById('clSubmitMDRemarkBtn'); const ot = sb.textContent; sb.textContent = 'Submitting...'; sb.disabled = true;
+  google.script.run
+    .withSuccessHandler(function() {
+      sm.style.display = 'block'; em.style.display = 'none'; sb.textContent = ot; sb.disabled = false;
+      setTimeout(function() {
+        document.getElementById('clAddMDRemarkModal').style.display = 'none';
+        google.script.run.withSuccessHandler(function(data) { clOriginalData = data; clReapplyCurrentFilterState(); }).withFailureHandler(clShowError).getChecklistData();
+      }, 1500);
+    })
+    .withFailureHandler(function(error) { em.textContent = 'Error: ' + error; em.style.display = 'block'; sm.style.display = 'none'; sb.textContent = ot; sb.disabled = false; })
+    .addMDRemarkChecklist(taskId, fr);
+}
+
+function clOpenAddEARemarkModal(taskId, assignee, currentRemarks) {
+  document.getElementById('clAddEARemarkTaskId').textContent = taskId;
+  document.getElementById('clAddEARemarkAssignee').textContent = assignee;
+  document.getElementById('clEaRemarkText').value = '';
+  document.getElementById('clEaRemarkSuccessMessage').style.display = 'none';
+  document.getElementById('clEaRemarkErrorMessage').style.display = 'none';
+  const c = document.getElementById('clCurrentEARemarksContainer'); c.innerHTML = '';
+  if (currentRemarks && currentRemarks.trim()) {
+    const r = clParseRemarksToArray(currentRemarks);
+    if (r.length > 0) {
+      r.forEach(remark => {
+        const d = document.createElement('div'); d.style.marginBottom = '8px';
+        d.innerHTML = `<div style="font-size:11px;color:var(--cl-text-muted);margin-bottom:3px;">${remark.date}</div><div style="font-size:13px;padding:8px;background:var(--cl-surface-secondary);border-radius:6px;">${remark.text}</div>`;
+        c.appendChild(d);
+      });
+    } else c.textContent = 'No previous remarks.';
+  } else c.textContent = 'No previous remarks.';
+  document.getElementById('clAddEARemarkModal').style.display = 'block';
+}
+
+function clSubmitEARemark() {
+  const taskId = document.getElementById('clAddEARemarkTaskId').textContent;
+  const remarkText = document.getElementById('clEaRemarkText').value.trim();
+  const sm = document.getElementById('clEaRemarkSuccessMessage'); const em = document.getElementById('clEaRemarkErrorMessage');
+  if (!remarkText) { em.textContent = 'Please enter a remark.'; em.style.display = 'block'; return; }
+  const now = new Date();
+  const fr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} - ${remarkText}`;
+  const sb = document.getElementById('clSubmitEARemarkBtn'); const ot = sb.textContent; sb.textContent = 'Submitting...'; sb.disabled = true;
+  google.script.run
+    .withSuccessHandler(function() {
+      sm.style.display = 'block'; em.style.display = 'none'; sb.textContent = ot; sb.disabled = false;
+      setTimeout(function() {
+        document.getElementById('clAddEARemarkModal').style.display = 'none';
+        google.script.run.withSuccessHandler(function(data) { clOriginalData = data; clReapplyCurrentFilterState(); }).withFailureHandler(clShowError).getChecklistData();
+      }, 1500);
+    })
+    .withFailureHandler(function(error) { em.textContent = 'Error: ' + error; em.style.display = 'block'; sm.style.display = 'none'; sb.textContent = ot; sb.disabled = false; })
+    .addEARemarkChecklist(taskId, fr);
+}
+
+function clIsValidURL(str) { try { new URL(str); return true; } catch(e) { return false; } }
+function clGetFilenameFromURL(url) {
+  try {
+    const u = new URL(url);
+    if (url.includes('drive.google.com')) return 'Google Drive File';
+    const p = u.pathname.split('/'); return p[p.length - 1] || 'File';
+  } catch(e) { return 'File'; }
+}
+
+function clUpdateBulkActionsBar() {
+  const bar = document.getElementById('clBulkActionsBar');
+  const countEl = document.getElementById('clSelectedCount');
+  clSelectedCount = Object.keys(clSelectedTasks).length;
+  if (countEl) countEl.textContent = clSelectedCount;
+
+  // Hard stop for Doers / view-only users — the bar never appears for them,
+  // even if a checkbox was somehow ticked before the column got hidden.
+  if (!window.clCanEdit) { if (bar) bar.style.display = 'none'; return; }
+
+  bar.style.display = clSelectedCount > 0 ? 'flex' : 'none';
+}
+
+function clToggleAllCheckboxes() {
+  const selectAll = document.getElementById('clSelectAllCheckbox');
+  const checkboxes = document.querySelectorAll('.cl-scope .task-checkbox');
+  const checked = selectAll.checked;
+  if (!checked) { clSelectedTasks = {}; clSelectedCount = 0; }
+  checkboxes.forEach(cb => {
+    cb.checked = checked;
+    const row = cb.closest('tr');
+    const taskId = cb.getAttribute('data-task-id');
+    if (checked) { clSelectedTasks[taskId] = { id: taskId, name: '' }; row.classList.add('selected-row'); }
+    else row.classList.remove('selected-row');
+  });
+  if (checked) clSelectedCount = checkboxes.length;
+  clUpdateBulkActionsBar();
+}
+
+function clClearSelection() {
+  document.getElementById('clSelectAllCheckbox').checked = false;
+  document.querySelectorAll('.cl-scope .task-checkbox').forEach(cb => { cb.checked = false; cb.closest('tr').classList.remove('selected-row'); });
+  clSelectedTasks = {}; clSelectedCount = 0;
+  clUpdateBulkActionsBar();
+}
+
+function clInitializeBulkRemarks() {
+  document.getElementById('clClearSelectionBtn').addEventListener('click', clClearSelection);
+
+  document.getElementById('clBulkMDRemarkBtn').addEventListener('click', function() {
+    document.getElementById('clBulkMDSelectedCount').textContent = `Adding remark to ${clSelectedCount} selected task${clSelectedCount !== 1 ? 's' : ''}`;
+    document.getElementById('clBulkMDRemarkText').value = '';
+    document.getElementById('clBulkMDRemarkSuccessMessage').style.display = 'none';
+    document.getElementById('clBulkMDRemarkErrorMessage').style.display = 'none';
+    document.getElementById('clBulkMDRemarkModal').style.display = 'block';
+  });
+
+  document.getElementById('clCloseBulkMDRemarkModal').addEventListener('click', () => document.getElementById('clBulkMDRemarkModal').style.display = 'none');
+  document.getElementById('clCancelBulkMDRemarkBtn').addEventListener('click', () => document.getElementById('clBulkMDRemarkModal').style.display = 'none');
+  document.getElementById('clSubmitBulkMDRemarkBtn').addEventListener('click', clSubmitBulkMDRemark);
+
+  document.getElementById('clBulkEARemarkBtn').addEventListener('click', function() {
+    document.getElementById('clBulkEASelectedCount').textContent = `Adding remark to ${clSelectedCount} selected task${clSelectedCount !== 1 ? 's' : ''}`;
+    document.getElementById('clBulkEARemarkText').value = '';
+    document.getElementById('clBulkEARemarkSuccessMessage').style.display = 'none';
+    document.getElementById('clBulkEARemarkErrorMessage').style.display = 'none';
+    document.getElementById('clBulkEARemarkModal').style.display = 'block';
+  });
+
+  document.getElementById('clCloseBulkEARemarkModal').addEventListener('click', () => document.getElementById('clBulkEARemarkModal').style.display = 'none');
+  document.getElementById('clCancelBulkEARemarkBtn').addEventListener('click', () => document.getElementById('clBulkEARemarkModal').style.display = 'none');
+  document.getElementById('clSubmitBulkEARemarkBtn').addEventListener('click', clSubmitBulkEARemark);
+
+  window.addEventListener('click', function(e) {
+    const bm = document.getElementById('clBulkMDRemarkModal'); const be = document.getElementById('clBulkEARemarkModal');
+    if (e.target === bm) bm.style.display = 'none';
+    if (e.target === be) be.style.display = 'none';
+  });
+}
+
+function clSubmitBulkMDRemark() {
+  const remarkText = document.getElementById('clBulkMDRemarkText').value.trim();
+  const sm = document.getElementById('clBulkMDRemarkSuccessMessage'); const em = document.getElementById('clBulkMDRemarkErrorMessage');
+  if (!remarkText) { em.textContent = 'Please enter a remark.'; em.style.display = 'block'; return; }
+  const now = new Date();
+  const fr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} - ${remarkText}`;
+  const sb = document.getElementById('clSubmitBulkMDRemarkBtn'); const ot = sb.textContent; sb.textContent = 'Submitting...'; sb.disabled = true;
+  const taskIds = Object.keys(clSelectedTasks);
+  google.script.run
+    .withSuccessHandler(function() {
+      sm.style.display = 'block'; em.style.display = 'none'; sb.textContent = ot; sb.disabled = false;
+      setTimeout(function() {
+        document.getElementById('clBulkMDRemarkModal').style.display = 'none';
+        google.script.run.withSuccessHandler(function(data) { clOriginalData = data; clReapplyCurrentFilterState(); }).withFailureHandler(clShowError).getChecklistData();
+      }, 1500);
+    })
+    .withFailureHandler(function(error) { em.textContent = 'Error: ' + error; em.style.display = 'block'; sm.style.display = 'none'; sb.textContent = ot; sb.disabled = false; })
+    .addBulkMDRemarks(taskIds, fr);
+}
+
+function clSubmitBulkEARemark() {
+  const remarkText = document.getElementById('clBulkEARemarkText').value.trim();
+  const sm = document.getElementById('clBulkEARemarkSuccessMessage'); const em = document.getElementById('clBulkEARemarkErrorMessage');
+  if (!remarkText) { em.textContent = 'Please enter a remark.'; em.style.display = 'block'; return; }
+  const now = new Date();
+  const fr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} - ${remarkText}`;
+  const sb = document.getElementById('clSubmitBulkEARemarkBtn'); const ot = sb.textContent; sb.textContent = 'Submitting...'; sb.disabled = true;
+  const taskIds = Object.keys(clSelectedTasks);
+  google.script.run
+    .withSuccessHandler(function() {
+      sm.style.display = 'block'; em.style.display = 'none'; sb.textContent = ot; sb.disabled = false;
+      setTimeout(function() {
+        document.getElementById('clBulkEARemarkModal').style.display = 'none';
+        google.script.run.withSuccessHandler(function(data) { clOriginalData = data; clApplyCurrentFilters(); }).withFailureHandler(clShowError).getChecklistData();
+      }, 1500);
+    })
+    .withFailureHandler(function(error) { em.textContent = 'Error: ' + error; em.style.display = 'block'; sm.style.display = 'none'; sb.textContent = ot; sb.disabled = false; })
+    .addBulkEARemarks(taskIds, fr);
+}
+
+let clSelectedTask = null;
+
+function clInitializeEditDeleteModal() {
+  const modal = document.getElementById('clEditDeleteModal');
+  const confirmationModal = document.getElementById('clConfirmationModal');
+  const closeBtn = document.getElementById('clCloseEditDeleteModal');
+  const cancelBtn = document.getElementById('clCancelEditDeleteBtn');
+  const updateBtn = document.getElementById('clUpdateTaskBtn');
+  const deleteBtn = document.getElementById('clDeleteTaskBtn');
+  const editDoerSelect = document.getElementById('clEditDoerName');
+  const editTaskSelect = document.getElementById('clEditTaskName');
+  const updateTaskForm = document.getElementById('clUpdateTaskForm');
+  const closeConfirmBtn = document.getElementById('clCloseConfirmationModal');
+  const cancelDeleteBtn = document.getElementById('clCancelDeleteBtn');
+  const confirmDeleteBtn = document.getElementById('clConfirmDeleteBtn');
+
+  document.getElementById('clEditDeleteBtn').addEventListener('click', function() {
+    editDoerSelect.value = ''; editTaskSelect.innerHTML = '<option value="">Select a doer first</option>';
+    updateTaskForm.style.display = 'none'; clSelectedTask = null;
+    clPopulateDoerDropdown(); modal.style.display = 'block';
+  });
+
+  closeBtn.addEventListener('click', () => modal.style.display = 'none');
+  cancelBtn.addEventListener('click', () => modal.style.display = 'none');
+
+  window.addEventListener('click', function(e) {
+    if (e.target === modal) modal.style.display = 'none';
+    if (e.target === confirmationModal) confirmationModal.style.display = 'none';
+  });
+
+  editDoerSelect.addEventListener('change', function() {
+    if (this.value) clPopulateTaskDropdown(this.value);
+    else editTaskSelect.innerHTML = '<option value="">Select a doer first</option>';
+    updateTaskForm.style.display = 'none';
+  });
+
+  editTaskSelect.addEventListener('change', function() {
+    if (this.value && editDoerSelect.value) {
+      clSelectedTask = { doerName: editDoerSelect.value, taskName: this.value };
+      if (updateTaskForm.style.display === 'block') clPopulateNewDoerDropdown();
+    }
+  });
+
+  deleteBtn.addEventListener('click', function() {
+    if (editDoerSelect.value && editTaskSelect.value && clSelectedTask) {
+      document.getElementById('clConfirmDoer').textContent = clSelectedTask.doerName;
+      document.getElementById('clConfirmTask').textContent = clSelectedTask.taskName;
+      modal.style.display = 'none'; confirmationModal.style.display = 'block';
+    } else clShowToast('Please select a doer and task', 'error');
+  });
+
+  updateBtn.addEventListener('click', function() {
+    if (editDoerSelect.value && editTaskSelect.value) {
+      if (updateTaskForm.style.display === 'none') {
+        updateTaskForm.style.display = 'block'; clPopulateNewDoerDropdown(); this.textContent = 'Submit Update';
+      } else {
+        const newDoer = document.getElementById('clNewDoerName').value;
+        const newTask = document.getElementById('clNewTaskDesc').value;
+        if (!newDoer || !newTask) { clShowToast('Please fill in all fields', 'error'); return; }
+        clUpdateTaskByDoerAndTaskName(clSelectedTask.doerName, clSelectedTask.taskName, newDoer, newTask);
+      }
+    } else clShowToast('Please select a doer and task', 'error');
+  });
+
+  confirmDeleteBtn.addEventListener('click', function() { if (clSelectedTask) clDeleteTaskByDoerAndTaskName(clSelectedTask.doerName, clSelectedTask.taskName); });
+  closeConfirmBtn.addEventListener('click', () => confirmationModal.style.display = 'none');
+  cancelDeleteBtn.addEventListener('click', () => confirmationModal.style.display = 'none');
+}
+
+function clPopulateDoerDropdown() {
+  const ds = document.getElementById('clEditDoerName'); ds.innerHTML = '<option value="">Select Doer</option>';
+  const unique = new Set(); clOriginalData.forEach(r => { if (r[1]) unique.add(r[1]); });
+  Array.from(unique).sort().forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = d; ds.appendChild(o); });
+}
+
+function clPopulateTaskDropdown(selectedDoer) {
+  const ts = document.getElementById('clEditTaskName'); ts.innerHTML = '<option value="">Select Task</option>';
+  const unique = new Set();
+  clOriginalData.filter(r => r[1] === selectedDoer).forEach(r => { if (r[4]) unique.add(r[4]); });
+  Array.from(unique).sort().forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; ts.appendChild(o); });
+}
+
+function clPopulateNewDoerDropdown() {
+  const nd = document.getElementById('clNewDoerName'); nd.innerHTML = '<option value="">Select New Doer</option>';
+  const unique = new Set(); clOriginalData.forEach(r => { if (r[1]) unique.add(r[1]); });
+  Array.from(unique).sort().forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = d; nd.appendChild(o); });
+  if (clSelectedTask && clSelectedTask.doerName) nd.value = clSelectedTask.doerName;
+  if (clSelectedTask && clSelectedTask.taskName) document.getElementById('clNewTaskDesc').value = clSelectedTask.taskName;
+}
+
+function clDeleteTaskByDoerAndTaskName(doerName, taskName) {
+  const btn = document.getElementById('clConfirmDeleteBtn'); const ot = btn.textContent; btn.textContent = 'Deleting...'; btn.disabled = true;
+  google.script.run
+    .withSuccessHandler(function() {
+      document.getElementById('clConfirmationModal').style.display = 'none';
+      clShowToast('Task(s) deleted successfully', 'success'); btn.textContent = ot; btn.disabled = false; clRefreshData();
+    })
+    .withFailureHandler(function(error) { clShowToast('Error deleting task(s): ' + error, 'error'); btn.textContent = ot; btn.disabled = false; })
+   .deleteTaskByDoerAndTaskName(doerName, taskName);
+}
+
+function clUpdateTaskByDoerAndTaskName(doerName, taskName, newDoerName, newTaskDesc) {
+  const btn = document.getElementById('clUpdateTaskBtn'); const ot = btn.textContent; btn.textContent = 'Updating...'; btn.disabled = true;
+  google.script.run
+    .withSuccessHandler(function() {
+      document.getElementById('clEditDeleteModal').style.display = 'none';
+      clShowToast('Task(s) updated successfully', 'success'); btn.textContent = 'Update'; btn.disabled = false; clRefreshData();
+    })
+    .withFailureHandler(function(error) { clShowToast('Error updating task(s): ' + error, 'error'); btn.textContent = ot; btn.disabled = false; })
+    .updateTaskByDoerAndTaskName(doerName, taskName, newDoerName, newTaskDesc);
+}
+
+function clRefreshData() {
+  google.script.run
+    .withSuccessHandler(function(data) { clOriginalData = data; clReapplyCurrentFilterState(); })
+    .withFailureHandler(clShowError)
+    .getChecklistData();
+}
+
+window.openReassignTaskModal = function(taskId, currentDoer) { clOpenReassignTaskModal(taskId, currentDoer); };
+
+function clOpenReassignTaskModal(taskId, currentDoer) {
+  document.getElementById('clReassignTaskIdSpan').textContent = taskId;
+  document.getElementById('clReassignCurrentDoerSpan').textContent = currentDoer;
+  document.getElementById('clReassignSuccessMessage').style.display = 'none';
+  document.getElementById('clReassignErrorMessage').style.display = 'none';
+
+  const sel = document.getElementById('clReassignNewDoer');
+  sel.innerHTML = '<option value="">Select New Doer</option>';
+
+  const uniqueDoers = new Set();
+  if (typeof clOriginalData !== 'undefined') clOriginalData.forEach(r => { if (r[1]) uniqueDoers.add(r[1]); });
+
+  Array.from(uniqueDoers).sort().forEach(d => {
+    if (d !== currentDoer) { const o = document.createElement('option'); o.value = d; o.textContent = d; sel.appendChild(o); }
+  });
+
+  document.getElementById('clReassignTaskModal').style.display = 'block';
+}
+
+function clCloseReassignModal_() { document.getElementById('clReassignTaskModal').style.display = 'none'; }
+
+function clSubmitReassignHandler_() {
+  const taskId = document.getElementById('clReassignTaskIdSpan').textContent;
+  const newDoer = document.getElementById('clReassignNewDoer').value;
+  const userData = <?!= includeUserData(); ?>;
+  const adminName = userData ? userData.name : 'Admin';
+
+  const errEl = document.getElementById('clReassignErrorMessage');
+  const okEl = document.getElementById('clReassignSuccessMessage');
+  const submitBtn = document.getElementById('clConfirmReassignBtn');
+
+  if (!newDoer) { errEl.textContent = "Please select a new doer."; errEl.style.display = "block"; return; }
+
+  submitBtn.textContent = "Reassigning..."; submitBtn.disabled = true;
+
+  google.script.run
+    .withSuccessHandler((res) => {
+      if (res.success) {
+        okEl.style.display = 'block'; errEl.style.display = 'none';
+        setTimeout(() => {
+          document.getElementById('clReassignTaskModal').style.display = 'none';
+          document.getElementById('clConfirmReassignBtn').textContent = "Reassign";
+          document.getElementById('clConfirmReassignBtn').disabled = false;
+          if (typeof clLoadData === 'function') clLoadData();
+        }, 1500);
+      } else {
+        errEl.textContent = res.message; errEl.style.display = 'block';
+        document.getElementById('clConfirmReassignBtn').textContent = "Reassign";
+        document.getElementById('clConfirmReassignBtn').disabled = false;
+      }
+    })
+    .withFailureHandler((err) => {
+      errEl.textContent = "Error: " + err; errEl.style.display = 'block';
+      document.getElementById('clConfirmReassignBtn').textContent = "Reassign";
+      document.getElementById('clConfirmReassignBtn').disabled = false;
+    })
+    .reassignChecklistTaskLog(taskId, newDoer, adminName);
+}
+
+// Robustness fix: these three buttons were wired via top-level statements
+// (document.getElementById(...).onclick = ...) that only run if every line of
+// code above them in this shared/merged script context also succeeded. Any
+// earlier failure meant the Reassign submit button silently had no handler
+// at all. Delegation checks the click target at click time instead, so it
+// works regardless of setup order.
+document.addEventListener('click', function(e) {
+  if (e.target.closest('#clCloseReassignTaskModal') || e.target.closest('#clCancelReassignBtn')) {
+    clCloseReassignModal_();
+    return;
+  }
+  if (e.target.closest('#clConfirmReassignBtn')) {
+    clSubmitReassignHandler_();
+    return;
+  }
+}, true);
+
+function clShowReassignmentLogs(taskId, assignee, logsText) {
+  document.getElementById('clReassignLogTaskId').textContent = taskId;
+  document.getElementById('clReassignLogAssignee').textContent = assignee;
+  const timeline = document.getElementById('clReassignLogsTimeline');
+  timeline.innerHTML = '';
+
+  const entries = (logsText || '').split('\n').map(e => e.trim()).filter(e => e);
+
+  if (entries.length === 0) {
+    timeline.innerHTML = '<div style="font-size:13px;color:var(--cl-text-muted);text-align:center;padding:20px;">No reassignment history available.</div>';
+  } else {
+    entries.forEach(entry => {
+      const item = document.createElement('div');
+      item.className = 'remark-item shifted-remark';
+      const clean = entry.replace(/^\[|\]$/g, '');
+      const dateMatch = clean.match(/on\s+(\d{1,2}\/\d{1,2}\/\d{4}\s+\d{1,2}:\d{2})/);
+      const ds = document.createElement('span'); ds.className = 'remark-date'; ds.textContent = dateMatch ? dateMatch[1] : '';
+      const ts = document.createElement('span'); ts.className = 'remark-text'; ts.textContent = clean;
+      item.appendChild(ds); item.appendChild(ts); timeline.appendChild(item);
+    });
+  }
+
+  document.getElementById('clReassignLogsModal').style.display = 'block';
+}
+
+window.addEventListener('click', function(e) {
+  const m = document.getElementById('clReassignLogsModal');
+  if (e.target === m) m.style.display = 'none';
+});
+
+function clClearRangeAndFilter() {
+  document.getElementById('clStartDate').value = '';
+  document.getElementById('clEndDate').value = '';
+  clApplyFilters();
+}
+
+function clClearSpecificAndFilter() {
+  document.getElementById('clSpecificDate').value = '';
+  clApplyFilters();
+}
+
+/* ===== Show / hide filters and doer cards (choice is remembered) ===== */
+const CL_ICON_FILTER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>';
+const CL_ICON_CARDS  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>';
+
+function clSetFiltersVisible(show) {
+  document.getElementById('clFilterSection').classList.toggle('collapsed', !show);
+  document.getElementById('clToggleFiltersBtn').innerHTML = CL_ICON_FILTER + (show ? 'Hide filters' : 'Show filters');
+  try { localStorage.setItem('cl_filters_hidden', show ? '' : '1'); } catch (e) {}
+}
+function clToggleFilters() {
+  clSetFiltersVisible(document.getElementById('clFilterSection').classList.contains('collapsed'));
+}
+
+function clSetCardsVisible(show) {
+  document.getElementById('clDoerStatsContainer').classList.toggle('cl-hidden', !show);
+  document.getElementById('clToggleCardsBtn').innerHTML = CL_ICON_CARDS + (show ? 'Hide doer cards' : 'Show doer cards');
+  try { localStorage.setItem('cl_cards_shown', show ? '1' : ''); } catch (e) {}
+}
+function clToggleCards() {
+  clSetCardsVisible(document.getElementById('clDoerStatsContainer').classList.contains('cl-hidden'));
+}
+
+(function clInitToggles() {
+  let filtersHidden = true, cardsShown = false;      // filters are hidden every time the page opens
+  document.querySelector('.cl-scope .view-toggles').prepend(document.getElementById('clActiveFilters'));
+  try {
+    cardsShown = localStorage.getItem('cl_cards_shown') === '1';
+  } catch (e) {}
+  clSetFiltersVisible(!filtersHidden);
+  clSetCardsVisible(cardsShown);   // doer cards stay hidden unless the user opened them
+})();
+</script>
