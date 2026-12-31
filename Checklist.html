@@ -562,7 +562,7 @@
     <!-- Table Container -->
     <div class="table-container">
       <div class="table-wrapper">
-        <div id="clLoading" class="loading"><div class="skel" role="status" aria-label="Loading"><span class="sk h"></span><div class="sk-cards"><span class="sk"></span><span class="sk"></span><span class="sk"></span></div><span class="sk" style="width:100%"></span><span class="sk" style="width:92%"></span><span class="sk" style="width:97%"></span><span class="sk" style="width:85%"></span><span class="sk" style="width:94%"></span><span class="sk" style="width:70%"></span></div></div>
+        <div id="clLoading" class="loading">Loading data...</div>
         <table id="clScoreTable" style="display: none;">
           <thead>
             <tr>
@@ -1287,10 +1287,7 @@ function clLoadDoerListForForm() {
 })();
 
 function clLoadData() {
-  const ld = document.getElementById('clLoading');
-  if(ld) ld.style.display = 'block';
-  const tb = document.getElementById('clScoreTable');
-  if(tb) tb.style.display = 'none';
+  tableLoading('clTableBody', 'clLoading');
 
   gsRun
     .withSuccessHandler(clInitializeData)
@@ -1890,6 +1887,7 @@ function clShowToast(message, type = 'success') {
 }
 
 function clShowError(error) {
+  tableFailed('clTableBody', 'clLoading');
   const l = document.getElementById('clLoading');
   l.innerHTML = 'Error loading data: ' + error;
   l.style.color = 'var(--cl-danger)';

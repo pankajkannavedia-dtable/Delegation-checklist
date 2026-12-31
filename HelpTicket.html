@@ -292,7 +292,7 @@
       </div>
     </div>
     <div class="table-wrapper">
-      <div id="htLoading" class="loading"><div class="skel" role="status" aria-label="Loading"><span class="sk h"></span><div class="sk-cards"><span class="sk"></span><span class="sk"></span><span class="sk"></span></div><span class="sk" style="width:100%"></span><span class="sk" style="width:92%"></span><span class="sk" style="width:97%"></span><span class="sk" style="width:85%"></span><span class="sk" style="width:94%"></span><span class="sk" style="width:70%"></span></div></div>
+      <div id="htLoading" class="loading">Loading tickets...</div>
       <table id="htTable" style="display:none;">
         <thead>
                 <tr>
@@ -535,8 +535,7 @@
   }
 
   function htLoadData() {
-    document.getElementById('htLoading').style.display = 'block';
-    document.getElementById('htTable').style.display = 'none';
+    tableLoading('htTableBody', 'htLoading');
     document.getElementById('htNoResults').style.display = 'none';
     gsRun.withSuccessHandler(htInitializeData).withFailureHandler(htShowError).getMyHelpTickets();
   }
@@ -550,6 +549,7 @@
   }
 
   function htShowError(err) {
+    tableFailed('htTableBody', 'htLoading');
     const l = document.getElementById('htLoading');
     l.innerHTML = 'Error loading tickets: ' + err;
     l.style.color = 'var(--ht-red)';

@@ -506,7 +506,7 @@
       </div>
 
       <div class="table-wrapper">
-        <div id="ddLoading" class="loading"><div class="skel" role="status" aria-label="Loading"><span class="sk h"></span><div class="sk-cards"><span class="sk"></span><span class="sk"></span><span class="sk"></span></div><span class="sk" style="width:100%"></span><span class="sk" style="width:92%"></span><span class="sk" style="width:97%"></span><span class="sk" style="width:85%"></span><span class="sk" style="width:94%"></span><span class="sk" style="width:70%"></span></div></div>
+        <div id="ddLoading" class="loading">Loading data...</div>
         <table id="ddDoerTable" style="display:none">
           <thead>
             <tr>
@@ -613,8 +613,7 @@
      DATA LOADING
   ═══════════════════════════════════════════════ */
   function ddLoadData() {
-    document.getElementById('ddLoading').style.display = 'block';
-    document.getElementById('ddDoerTable').style.display = 'none';
+    tableLoading('ddTableBody', 'ddLoading');
     gsRun
       .withSuccessHandler(ddInitializeData)
       .withFailureHandler(ddShowError)
@@ -630,6 +629,7 @@
   }
 
   function ddShowError(error) {
+    tableFailed('ddTableBody', 'ddLoading');
     const l = document.getElementById('ddLoading');
     l.innerHTML = 'Error loading data: ' + error;
     l.style.color = 'var(--dd-red)';

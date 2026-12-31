@@ -1233,7 +1233,7 @@
         </div>
 
         <div class="table-wrapper">
-          <div id="idxLoading" class="loading"><div class="skel" role="status" aria-label="Loading"><span class="sk h"></span><div class="sk-cards"><span class="sk"></span><span class="sk"></span><span class="sk"></span></div><span class="sk" style="width:100%"></span><span class="sk" style="width:92%"></span><span class="sk" style="width:97%"></span><span class="sk" style="width:85%"></span><span class="sk" style="width:94%"></span><span class="sk" style="width:70%"></span></div></div>
+          <div id="idxLoading" class="loading">Loading data...</div>
           <table id="idxDataTable" style="display:none;">
             <thead>
               <tr>
@@ -1583,10 +1583,9 @@ function idxResetRec() {
 })();
 
 function idxLoadData() {
-  const ld = document.getElementById('idxLoading');
-  if (ld) ld.style.display = 'block';
-  const dataTable = document.getElementById('idxDataTable');
-  if (dataTable) dataTable.style.display = 'none';
+  tableLoading('idxTableBody', 'idxLoading');
+  const noResults = document.getElementById('idxNoResults');
+  if (noResults) noResults.style.display = 'none';
 
   gsRun
     .withSuccessHandler(idxInitializeData)
@@ -2721,6 +2720,7 @@ function idxFormatDate(ds) {
 }
 
 function idxShowError(error) {
+  tableFailed('idxTableBody', 'idxLoading');
   const el = document.getElementById('idxLoading');
   el.innerHTML = 'Error loading data: ' + error;
   el.style.color = '#DC2626';
