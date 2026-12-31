@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// SURGENESIS DELEGATION ERP — CENTRALIZED Code.gs
+// VIBGYOR DELEGATION ERP — CENTRALIZED Code.gs
 // Single Sheet + Single Drive link. FMS removed. 3-tier roles. SPA shell.
 // ═══════════════════════════════════════════════════════════════════════════
 
