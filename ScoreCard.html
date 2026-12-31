@@ -442,12 +442,12 @@ const SC_RPP = 10, SC_DT_RPP = 10;
 let scSummaryVisible = true;
 
 (function scBoot() {
-  const userData = <?!= includeUserData(); ?>;
+  const userData = <?!= includeUserData_(); ?>;
   if (userData) scLoadData();
 })();
 
 function scLoadData() {
-  google.script.run
+  gsRun
     .withSuccessHandler(scInitializeData)
     .withFailureHandler(scShowError)
     .getScoreCardData();
@@ -822,7 +822,7 @@ document.getElementById('scScorecardBody').addEventListener('click', e => {
   body.innerHTML = '<div class="loading">Loading tasks…</div>';
   body.dataset.doer = name;
   dlg.showModal();
-  google.script.run
+  gsRun
     .withSuccessHandler(d => { if (body.dataset.doer === name) body.innerHTML = table('Checklist', d.checklist, true) + table('Delegation', d.delegation, false); })
     .withFailureHandler(err => { if (body.dataset.doer === name) body.innerHTML = '<div class="sc-none">' + esc(err) + '</div>'; })
     .getDoerAssignedTasks(name);

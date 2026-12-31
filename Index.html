@@ -1441,7 +1441,7 @@ document.addEventListener('click', function(e) {
     if (typeof idxResetDoerMultiSelect === 'function') { try { idxResetDoerMultiSelect(); } catch (err) {} }
     if (typeof idxSetDueMin_ === 'function') idxSetDueMin_();
 
-    const userSessionData = <?!= includeUserData(); ?>;
+    const userSessionData = <?!= includeUserData_(); ?>;
     const assignedByInput = document.getElementById('idxAssignedBy');
     if (assignedByInput && userSessionData) assignedByInput.value = userSessionData.name.trim();
     return;
@@ -1564,7 +1564,7 @@ function idxResetRec() {
 
 // ===== INIT: user info + access control =====
 (function idxBoot() {
-  const userSessionData = <?!= includeUserData(); ?>;
+  const userSessionData = <?!= includeUserData_(); ?>;
   if (!userSessionData) return;
 
   // Uses the accessLevel the backend already computed at login (ADMIN_FULL / ADMIN_VIEW / TL / DOER)
@@ -1588,7 +1588,7 @@ function idxLoadData() {
   const dataTable = document.getElementById('idxDataTable');
   if (dataTable) dataTable.style.display = 'none';
 
-  google.script.run
+  gsRun
     .withSuccessHandler(idxInitializeData)
     .withFailureHandler(idxShowError)
     .getData();
@@ -1729,7 +1729,7 @@ function idxRenderPage() {
   const dataTable  = document.getElementById('idxDataTable');
   const noResults  = document.getElementById('idxNoResults');
 
-  const userSessionData = <?!= includeUserData(); ?>;
+  const userSessionData = <?!= includeUserData_(); ?>;
   const userName = userSessionData ? userSessionData.name.trim() : '';
   const accessLvl = userSessionData ? (userSessionData.accessLevel || 'DOER') : 'DOER';
   const isAdminUser = (accessLvl === 'ADMIN_FULL');
@@ -2020,7 +2020,7 @@ function idxApproveTask(taskId) {
   const allBtns = document.querySelectorAll(`button[onclick="idxApproveTask('${taskId}')"]`);
   allBtns.forEach(btn => { btn.disabled = true; btn.style.opacity = '0.5'; });
 
-  google.script.run
+  gsRun
     .withSuccessHandler(function(result) {
       if (result && result.success) {
         idxShowToast('✅ Task ' + taskId + ' approved and marked as Completed!', 'success');
@@ -2048,7 +2048,7 @@ function idxDisapproveTask(taskId) {
   const allBtns = document.querySelectorAll(`button[onclick="idxDisapproveTask('${taskId}')"]`);
   allBtns.forEach(btn => { btn.disabled = true; btn.style.opacity = '0.5'; });
 
-  google.script.run
+  gsRun
     .withSuccessHandler(function(result) {
       if (result && result.success) {
         idxShowToast('🔄 Task ' + taskId + ' disapproved and sent back to Pending!', 'error');
@@ -2231,13 +2231,13 @@ function idxSubmitRemark() {
   if (statusVal) formattedRemark += ` [Status updated to: ${statusVal}]`;
   const submitBtn = document.getElementById('idxSubmitRemarkBtn');
   submitBtn.textContent = 'Submitting...'; submitBtn.disabled = true;
-  google.script.run
+  gsRun
     .withSuccessHandler(() => {
       successEl.style.display = 'block'; errorEl.style.display = 'none';
       submitBtn.textContent = 'Submit Remark'; submitBtn.disabled = false;
       setTimeout(() => {
         document.getElementById('idxAddRemarkModal').style.display = 'none';
-        google.script.run.withSuccessHandler(idxInitializeData).withFailureHandler(idxShowError).getData();
+        gsRun.withSuccessHandler(idxInitializeData).withFailureHandler(idxShowError).getData();
       }, 1500);
     })
     .withFailureHandler(err => {
@@ -2304,13 +2304,13 @@ function idxSubmitEARemark() {
   const formattedRemark = `${fmt} - ${remarkText}`;
   const submitBtn = document.getElementById('idxSubmitEARemarkBtn');
   submitBtn.textContent = 'Submitting...'; submitBtn.disabled = true;
-  google.script.run
+  gsRun
     .withSuccessHandler(() => {
       successEl.style.display = 'block'; errorEl.style.display = 'none';
       submitBtn.textContent = 'Submit Remark'; submitBtn.disabled = false;
       setTimeout(() => {
         document.getElementById('idxAddEARemarkModal').style.display = 'none';
-        google.script.run.withSuccessHandler(idxInitializeData).withFailureHandler(idxShowError).getData();
+        gsRun.withSuccessHandler(idxInitializeData).withFailureHandler(idxShowError).getData();
       }, 1500);
     })
     .withFailureHandler(err => {
@@ -2350,12 +2350,12 @@ let idxAllDoerNames = [];
 let idxSelectedDoers = [];
 
 function idxPopulateDoerNames() {
-  const userSessionData = <?!= includeUserData(); ?>;
+  const userSessionData = <?!= includeUserData_(); ?>;
   const name = userSessionData ? userSessionData.name.trim() : 'Admin';
   const byeInput = document.getElementById('idxAssignedBy');
   if (byeInput) byeInput.value = name;
 
-  google.script.run
+  gsRun
     .withSuccessHandler(function(names) {
       idxAllDoerNames = (names || []).slice().sort();
       const select = document.getElementById('idxDoerName');
@@ -2508,7 +2508,7 @@ function idxSetupModal() {
     selectedFiles     = [];
     fileInfo.innerHTML = '';
 
-    const userSessionData = <?!= includeUserData(); ?>;
+    const userSessionData = <?!= includeUserData_(); ?>;
     const assignedByInput = document.getElementById('idxAssignedBy');
     if (assignedByInput && userSessionData) assignedByInput.value = userSessionData.name.trim();
   };
@@ -2557,7 +2557,7 @@ function idxSetupModal() {
     selectedFiles = [];
     setTimeout(() => {
       modal.style.cssText = 'display:none;';
-      google.script.run.withSuccessHandler(idxInitializeData).withFailureHandler(idxShowError).getData();
+      gsRun.withSuccessHandler(idxInitializeData).withFailureHandler(idxShowError).getData();
     }, 1000);
   }
 
@@ -2634,7 +2634,7 @@ function idxSetupModal() {
     if (hasFiles && !td._filesUploaded) {
       const submitBtn0 = document.querySelector('button[form="idxTaskForm"]');
       if (submitBtn0) submitBtn0.textContent = 'Uploading files...';
-      google.script.run
+      gsRun
         .withSuccessHandler(res => {
           if (res && res.success) {
             td.preUploadedFileUrls = res.fileUrls;
@@ -2680,7 +2680,7 @@ function idxSetupModal() {
       });
       delete rowData.taskDescriptions;   // server expects taskDescription only
 
-      google.script.run
+      gsRun
         .withSuccessHandler(r => {
           if (r && r.success) { lastResult = r; ok++; }
           else failures.push(item.doer + ' / "' + item.task.slice(0, 30) + '"');
@@ -2700,7 +2700,7 @@ function idxSetupModal() {
 function idxSendReminderPing(btn, taskId) {
   btn.disabled = true;
   btn.style.opacity = '0.5';
-  google.script.run
+  gsRun
     .withSuccessHandler(() => {
       btn.style.background = '#D1FAE5';
       btn.style.color = '#059669';
@@ -2764,10 +2764,10 @@ function idxSubmitReassignHandler_() {
 
   submitBtn.textContent = "Reassigning...";
   submitBtn.disabled = true;
-  const userSessionData = <?!= includeUserData(); ?>;
+  const userSessionData = <?!= includeUserData_(); ?>;
   const adminName = userSessionData ? userSessionData.name : 'Admin';
 
-  google.script.run
+  gsRun
     .withSuccessHandler(res => {
        if(res.success) {
          document.getElementById('idxReassignSuccess').style.display = 'block';
@@ -2856,7 +2856,7 @@ function idxCloseActionMenu_() {
 
 function idxDeleteTaskAction(taskId) {
   if (confirm(`Are you sure you want to delete task ${taskId}? This cannot be undone.`)) {
-    google.script.run
+    gsRun
       .withSuccessHandler(() => {
         idxShowToast("Task deleted successfully.", "success");
         idxOriginalData = idxOriginalData.filter(r => r[1] !== taskId);

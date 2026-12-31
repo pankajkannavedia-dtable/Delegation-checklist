@@ -23,14 +23,13 @@ const CONFIG = {
 
 
   TABS: {
-    MASTER: 'Master', CHECKLIST: 'Checklist', DOERS: 'Doer List',
+    MASTER: 'Master', CHECKLIST: 'Checklist',
     DOER_DASH: 'DoerDashboard', SCORECARD: 'ScoreCard', HOLIDAYS: 'Holiday List',
     HELP_TICKETS: 'Help Tickets'
   }
 };
 
-// Doer List sheet columns (per your live sheet):
-// A=Email  B=Name  C=Role(access string)  D=Mobile  E=System Required  F=Help Ticket Link
+// Column positions of the rows doerTable_() returns (Auth.js).
 const DL_COL = { EMAIL: 0, NAME: 1, ROLE: 2, MOBILE: 3, SYSTEM: 4, HELP_LINK: 5 };
 
 function ss_()            { return SpreadsheetApp.openById(CONFIG.MAIN_SHEET_ID); }
@@ -48,37 +47,31 @@ function uploadFolder_()  { return DriveApp.getFolderById(CONFIG.UPLOAD_FOLDER_I
 // SPA ENTRY POINT — one shell, no ?page= reloads. Tab switching is client-side.
 // ═══════════════════════════════════════════════════════════════════════════
 
-const SESSION_KEY_PREFIX = 'session_';
-const SESSION_TTL_SEC = 600;
-const SESSION_TTL_MS  = SESSION_TTL_SEC * 1000;
-
-// Logged-in Google user (works when deployed "Execute as: Me" + "Anyone within vibgyorpoly.com")
-function activeEmail_() {
-  try { return (Session.getActiveUser().getEmail() || '').trim().toLowerCase(); } catch (e) { return ''; }
-}
-function sessionKey_() { return SESSION_KEY_PREFIX + activeEmail_(); }
-
-
-// ── SPA ENTRY POINT — opened directly (iframe), no login, no SSO ──
+// ── SPA ENTRY POINT ──
+// From the Control Center: ?sso=... signs the person in (no login screen, no Logout).
+// From the app's own link: the page shows a login screen for the same Control Center ID and password.
 function doGet(e) {
   const p = (e && e.parameter) ? e.parameter : {};
-  const user = getUserSession();
-  if (!user) {
-    const em = activeEmail_();
-    return renderMessage_(em
-      ? 'Your email (' + em + ') is not in the Doer List of this system. Ask the admin to add it.'
-      : 'Could not read your Google account. Please sign in with your @vibgyorpoly.com account and open again.');
-  }
   const pg = String(p.page || '').toLowerCase();
-  const module = pg === 'checklist' ? 'checklist' : (pg === 'helpticket' ? 'helpticket' : 'delegation');
-  return renderShell_(module, p.embed === '1');
+  const module = pg === 'checklist' ? 'checklist' : (pg === 'helpticket' ? 'helpticket' : (pg === 'delegation' ? 'delegation' : ''));
+
+  if (p.sso) {
+    const system = module === 'checklist' ? 'CHECKLIST' : (module === 'helpticket' ? 'HELP_TICKET' : 'DELEGATION');
+    let session;
+    try { session = ssoSession_(p.sso, system); }
+    catch (err) { session = { ok: false, error: err.message }; }
+    if (!session.ok) return renderMessage_(session.error);
+    return renderShell_(module || 'delegation', true, session.token, true);
+  }
+  return renderShell_(module, p.embed === '1', '', false);
 }
 
-function renderShell_(module, embed) {
+function renderShell_(module, embed, token, fromPortal) {
   const t = HtmlService.createTemplateFromFile('Shell');
   t.module = module || '';
   t.embed = embed ? '1' : '';
-   t.hubUrl = (CONFIG.HUB_URL && CONFIG.HUB_URL.indexOf('PASTE_') !== 0) ? CONFIG.HUB_URL : '';
+  t.token = token;
+  t.portal = fromPortal ? '1' : '';
   return t.evaluate()
     .setTitle(CONFIG.BRAND_SUB + ' | ' + CONFIG.BRAND_NAME)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
@@ -102,53 +95,19 @@ function renderMessage_(msg) {
 
 // Used by Shell.html to pull in each tab's markup once, client-side toggled after that.
 // Uses createTemplateFromFile so any <?= ?> / <?!= ?> scriptlets inside tab files
-// (e.g. <?!= includeUserData(); ?>) are evaluated, exactly as they were when each
+// (e.g. <?!= includeUserData_(); ?>) are evaluated, exactly as they were when each
 // page was served standalone.
 function getTabHtml(tabName) {
+  requireLogin_();
   const allowed = ['Index', 'DoerDashboard', 'ScoreCard', 'Checklist', 'Setting', 'HelpTicket'];
   if (allowed.indexOf(tabName) === -1) throw new Error('Unknown tab: ' + tabName);
   return HtmlService.createTemplateFromFile(tabName).evaluate().getContent();
 }
 
-function include(filename) {
+function include_(filename) {
   return HtmlService.createHtmlOutputFromFile(filename).getContent();
 }
 
-
-function setUserSession(userData) {
-  try {
-    userData.timestamp = new Date().toISOString();
-    // Script cache only. PropertiesService persistence is deliberately gone —
-    // it outlived the TTL and survived browser restarts, so the login screen
-    // was permanently bypassed.
-    CacheService.getScriptCache().put(sessionKey_(), JSON.stringify(userData), SESSION_TTL_SEC);
-    return true;
-  } catch (error) { console.error('Error storing session:', error); return false; }
-}
-
-function getUserSession() {
-  try {
-    if (!activeEmail_()) return null;
-    const payload = CacheService.getScriptCache().get(sessionKey_());
-    if (!payload) return buildSessionFromActiveUser_();
-    const session = JSON.parse(payload);
-    if (session.timestamp && (new Date() - new Date(session.timestamp)) > SESSION_TTL_MS) {
-      clearUserSession();
-      return buildSessionFromActiveUser_();
-    }
-    return session;
-  } catch (error) { console.error('Error retrieving session:', error); return null; }
-}
-
-function clearUserSession() {
-  try {
-    CacheService.getScriptCache().remove(sessionKey_());
-    // Clean up any stale sessions written by the previous implementation.
-    try { CacheService.getUserCache().remove('session_token'); } catch (e) {}
-    try { PropertiesService.getUserProperties().deleteProperty('session_token'); } catch (e) {}
-    return true;
-  } catch (error) { console.error('Error clearing session:', error); return false; }
-}
 
 // Role string comes directly from Column C on the Doer List sheet.
 // "Admin Login with Full Access"  -> ADMIN_FULL
@@ -171,31 +130,25 @@ function canEdit_(userSession) {
   return lvl === 'ADMIN_FULL' || lvl === 'TL'; // TL keeps existing write scope; ADMIN_VIEW cannot write
 }
 
-function includeUserData() {
+function isMe_(name) {
+  return String(name || '').trim().toLowerCase() === requireLogin_().name.trim().toLowerCase();
+}
+function myTicket_(row) {
+  return requireLogin_().accessLevel !== 'DOER' || isMe_(row[HT_COL.ASSIGNED_TO]) || isMe_(row[HT_COL.RAISED_BY]);
+}
+function blockViewOnly_() {
+  if (requireLogin_().accessLevel === 'ADMIN_VIEW') throw new Error('View-only access: you cannot upload files.');
+}
+
+function includeUserData_() {
   const userData = getUserSession();
   return userData ? JSON.stringify(userData) : 'null';
 }
 
-// Client-side nav/UI can call this once instead of re-deriving role logic per page.
-function getMyAccessInfo() {
-  const u = getUserSession();
-  if (!u) return { loggedIn: false };
-  return {
-    loggedIn: true,
-    name: u.name,
-    email: u.email,
-    role: u.role,
-    accessLevel: u.accessLevel || getUserAccessLevel(u.role),
-    canEdit: canEdit_(u),
-    helpTicketLink: u.helpTicketLink || ''
-  };
-}
-
-
 // ═══════════════════════════════════════════════════════════════════════════
 // MASTER / DELEGATION
 // ═══════════════════════════════════════════════════════════════════════════
-function getData() {
+function getData() { requireLogin_();
   const sheet = sheet_(CONFIG.TABS.MASTER);
   const data = sheet.getDataRange().getValues();
   if (data.length <= 1) return [];
@@ -205,7 +158,10 @@ function getData() {
     return row[1] && row[1].toString().trim() !== '';
   });
 
-  return validData.map(function(row) {
+  const me = getUserSession();
+  const mine = me.accessLevel !== 'DOER' ? validData : validData.filter(function(row) { return isMe_(row[3]); });
+
+  return mine.map(function(row) {
     const newRow = row.slice();
     for (let i = 0; i < newRow.length; i++) {
       if (newRow[i] instanceof Date) {
@@ -216,7 +172,7 @@ function getData() {
   });
 }
 
-function assignTaskWithAttachments(taskData) {
+function assignTaskWithAttachments(taskData) { requireLogin_();
   const session = getUserSession();
   if (!canEdit_(session)) return { success: false, error: 'View-only access: you cannot assign tasks.' };
   if (!taskData || !String(taskData.dueDate || '').trim()) {
@@ -251,7 +207,7 @@ function assignTaskWithAttachments(taskData) {
     voiceUrl = folder.createFile(voiceBlob).getUrl();
   }
 
-  const email = getDoerEmail(taskData.doerName);
+  const email = getDoerEmail_(taskData.doerName);
 
   const columnB = sheet.getRange("B:B").getValues();
   let targetRow = 0;
@@ -289,13 +245,13 @@ function assignTaskWithAttachments(taskData) {
   sheet.getRange(targetRow, 1, 1, rowData.length).setValues([rowData]);
 
   try {
-    sendTaskNotificationEmail(taskData.doerName, taskId, taskData.taskDescription, taskData.dueDate, voiceUrl, fileUrls, taskData.assignedBy, taskData.priority);
+    sendTaskNotificationEmail_(taskData.doerName, taskId, taskData.taskDescription, taskData.dueDate, voiceUrl, fileUrls, taskData.assignedBy, taskData.priority);
   } catch (emailError) { Logger.log("Email error: " + emailError.toString()); }
 
   return { success: true, taskId: taskId };
 }
 
-function addMDRemarkWithStatus(taskId, newRemark, statusValue) {
+function addMDRemarkWithStatus(taskId, newRemark, statusValue) { requireLogin_();
   const session = getUserSession();
   if (!canEdit_(session)) return { success: false, message: 'View-only access: you cannot add remarks.' };
   try {
@@ -330,7 +286,7 @@ function addMDRemarkWithStatus(taskId, newRemark, statusValue) {
   }
 }
 
-function addEARemark(taskId, newRemark) {
+function addEARemark(taskId, newRemark) { requireLogin_();
   const session = getUserSession();
   if (!canEdit_(session)) return { success: false, message: 'View-only access: you cannot add remarks.' };
   try {
@@ -357,7 +313,7 @@ function addEARemark(taskId, newRemark) {
 
 // Bulk assign ke liye: saari attachments + voice note ek hi call mein upload
 // karke unke URLs return karta hai, taaki har doer ke liye dobara upload na ho.
-function preUploadTaskFiles(attachments, voiceNote) {
+function preUploadTaskFiles(attachments, voiceNote) { requireLogin_();
   const session = getUserSession();
   if (!canEdit_(session)) return { success: false, error: 'View-only access.' };
   try {
@@ -378,10 +334,9 @@ function preUploadTaskFiles(attachments, voiceNote) {
   }
 }
 
-function sendTaskNotificationEmail(doerName, taskId, taskDescription, dueDate, voiceNoteLink, attachmentLinks, assignedBy, priority) {
+function sendTaskNotificationEmail_(doerName, taskId, taskDescription, dueDate, voiceNoteLink, attachmentLinks, assignedBy, priority) {
   try {
-    const doerListSheet = sheet_(CONFIG.TABS.DOERS);
-    const doerData = doerListSheet.getDataRange().getValues();
+    const doerData = doerTable_();
     let doerEmail = null;
     for (let i = 1; i < doerData.length; i++) {
       if (doerData[i][DL_COL.NAME] === doerName) { doerEmail = doerData[i][DL_COL.EMAIL]; break; }
@@ -441,10 +396,9 @@ function sendTaskNotificationEmail(doerName, taskId, taskDescription, dueDate, v
   } catch (error) { Logger.log('Failed to send task notification email: ' + error.toString()); return false; }
 }
 
-function sendApprovalRequestEmail(taskId, taskDescription, doerName, assignedByName, dueDate, priority) {
+function sendApprovalRequestEmail_(taskId, taskDescription, doerName, assignedByName, dueDate, priority) {
   try {
-    const doerListSheet = sheet_(CONFIG.TABS.DOERS);
-    const doerData = doerListSheet.getDataRange().getValues();
+    const doerData = doerTable_();
     let assignerEmail = null;
     for (let i = 1; i < doerData.length; i++) {
       if (doerData[i][DL_COL.NAME] === assignedByName) { assignerEmail = doerData[i][DL_COL.EMAIL]; break; }
@@ -475,9 +429,9 @@ function sendApprovalRequestEmail(taskId, taskDescription, doerName, assignedByN
   } catch (error) { Logger.log('Failed to send approval request email: ' + error.toString()); return false; }
 }
 
-function sendTaskApprovedEmail(taskId, doerName, taskDesc, assignedBy, approvedBy, priority) {
+function sendTaskApprovedEmail_(taskId, doerName, taskDesc, assignedBy, approvedBy, priority) {
   try {
-    const doerData = sheet_(CONFIG.TABS.DOERS).getDataRange().getValues();
+    const doerData = doerTable_();
     let doerEmail = null;
     for (let i = 1; i < doerData.length; i++) if (doerData[i][DL_COL.NAME] === doerName) { doerEmail = doerData[i][DL_COL.EMAIL]; break; }
     if (!doerEmail) return false;
@@ -489,12 +443,12 @@ function sendTaskApprovedEmail(taskId, doerName, taskDesc, assignedBy, approvedB
       '<a href="' + appUrl + '" style="display:inline-block;margin-top:14px;padding:12px 24px;background:#065F46;color:#fff;text-decoration:none;border-radius:8px;">View Dashboard</a></div>';
     GmailApp.sendEmail(doerEmail, 'Task Approved: ' + taskId, '', { htmlBody: body });
     return true;
-  } catch (error) { Logger.log('sendTaskApprovedEmail error: ' + error.toString()); return false; }
+  } catch (error) { Logger.log('sendTaskApprovedEmail_ error: ' + error.toString()); return false; }
 }
 
-function sendTaskDisapprovedEmail(taskId, doerName, taskDesc, assignedBy, disapprovedBy, priority, reason) {
+function sendTaskDisapprovedEmail_(taskId, doerName, taskDesc, assignedBy, disapprovedBy, priority, reason) {
   try {
-    const doerData = sheet_(CONFIG.TABS.DOERS).getDataRange().getValues();
+    const doerData = doerTable_();
     let doerEmail = null;
     for (let i = 1; i < doerData.length; i++) if (doerData[i][DL_COL.NAME] === doerName) { doerEmail = doerData[i][DL_COL.EMAIL]; break; }
     if (!doerEmail) return false;
@@ -507,10 +461,11 @@ function sendTaskDisapprovedEmail(taskId, doerName, taskDesc, assignedBy, disapp
       '<a href="' + appUrl + '" style="display:inline-block;margin-top:14px;padding:12px 24px;background:#1C2657;color:#fff;text-decoration:none;border-radius:8px;">Open Dashboard</a></div>';
     GmailApp.sendEmail(doerEmail, 'Task Disapproved: ' + taskId, '', { htmlBody: body });
     return true;
-  } catch (error) { Logger.log('sendTaskDisapprovedEmail error: ' + error.toString()); return false; }
+  } catch (error) { Logger.log('sendTaskDisapprovedEmail_ error: ' + error.toString()); return false; }
 }
 
-function sendTaskReminderEmail(taskId) {
+function sendTaskReminderEmail(taskId) { requireLogin_();
+  if (!canEdit_(getUserSession())) return { success: false, message: 'View-only access: you cannot send reminders.' };
   try {
     const sheet = sheet_(CONFIG.TABS.MASTER);
     const data = sheet.getDataRange().getValues();
@@ -520,7 +475,7 @@ function sendTaskReminderEmail(taskId) {
 
     const row = data[rowIndex];
     const doerName = row[3], taskDesc = row[4], dueDate = row[5] || row[8] || 'Not set', assignedBy = row[2], priority = row[20] || 'Normal';
-    const doerData = sheet_(CONFIG.TABS.DOERS).getDataRange().getValues();
+    const doerData = doerTable_();
     let doerEmail = null;
     for (let i = 1; i < doerData.length; i++) if (doerData[i][DL_COL.NAME] === doerName) { doerEmail = doerData[i][DL_COL.EMAIL]; break; }
     if (!doerEmail) return { success: false, message: 'Doer email not found' };
@@ -537,7 +492,7 @@ function sendTaskReminderEmail(taskId) {
   } catch (error) { Logger.log('sendTaskReminderEmail error: ' + error.toString()); return { success: false, message: error.toString() }; }
 }
 
-function getFilenameFromURL(url) {
+function getFilenameFromURL_(url) {
   try {
     if (!url) return '';
     const urlObj = new URL(url);
@@ -548,7 +503,7 @@ function getFilenameFromURL(url) {
   } catch (e) { return ''; }
 }
 
-function isDateSoon(dueDate) {
+function isDateSoon_(dueDate) {
   try {
     if (!dueDate) return false;
     const d = (typeof dueDate === 'string') ? new Date(dueDate) : dueDate;
@@ -558,21 +513,11 @@ function isDateSoon(dueDate) {
   } catch (e) { return false; }
 }
 
-function getDoerNames() {
-  const sheet = sheet_(CONFIG.TABS.DOERS);
-  const values = sheet.getRange('A2:B' + sheet.getLastRow()).getValues();
-  return values
-    .filter(function(r){ return String(r[1]).trim() !== '' && !isDoerHeaderRow_(r[0], r[1]); })
-    .map(function(r){ return r[1]; });
+function getDoerNames() { requireLogin_();
+  return doerTable_().slice(1).map(function(r){ return r[DL_COL.NAME]; });
 }
 
-/* true for a heading / junk row in Doer List (e.g. "Name/PASSWORD", "Email"), so it never shows in a name dropdown */
-function isDoerHeaderRow_(email, name) {
-  const e = String(email || '').trim().toLowerCase(), n = String(name || '').trim().toLowerCase();
-  return /password/.test(n) || /^(name|doer name|full name|names?)$/.test(n) || /^e-?mail/.test(e) || (e !== '' && e.indexOf('@') < 0);
-}
-
-function getDoerData() {
+function getDoerData() { requireLogin_();
   try {
     const userSession = getUserSession();
     if (!userSession) return [];
@@ -637,11 +582,12 @@ function getDoerData() {
   }
 }
 
-function isValidDate(d) { return d instanceof Date && !isNaN(d); }
+function isValidDate_(d) { return d instanceof Date && !isNaN(d); }
 
-function getActiveUserEmail() { return Session.getActiveUser().getEmail(); }
+function getActiveUserEmail_() { return Session.getActiveUser().getEmail(); }
 
-function uploadImageToDrive(fileName, base64Data, mimeType) {
+function uploadImageToDrive(fileName, base64Data, mimeType) { requireLogin_();
+  blockViewOnly_();
   try {
     if (!base64Data) throw new Error("No image data received.");
     const folder = uploadFolder_();
@@ -656,7 +602,7 @@ function uploadImageToDrive(fileName, base64Data, mimeType) {
   } catch (error) { console.error("Error uploading image to Drive:", error); throw new Error(error.message || error.toString()); }
 }
 
-function updateTaskDateWithImage(taskId, nextDate, reason, action, isShifted, imageUrl) {
+function updateTaskDateWithImage(taskId, nextDate, reason, action, isShifted, imageUrl) { requireLogin_();
   try {
     const session = getUserSession();
     if (!canEdit_(session) && session && (session.accessLevel === 'ADMIN_VIEW')) {
@@ -667,6 +613,9 @@ function updateTaskDateWithImage(taskId, nextDate, reason, action, isShifted, im
     let taskRow = -1;
     for (let i = 0; i < data.length; i++) if (data[i][1].toString() === taskId.toString()) { taskRow = i + 1; break; }
     if (taskRow === -1) throw new Error("Task ID not found: " + taskId);
+    if (session.accessLevel === 'DOER' && !isMe_(data[taskRow - 1][3])) {
+      return { status: 'error', message: 'You can update only your own tasks.' };
+    }
 
     if (imageUrl) masterSheet.getRange(taskRow, 15).setValue(imageUrl);
     const plannedDate = masterSheet.getRange(taskRow, 6).getValue();
@@ -679,7 +628,7 @@ function updateTaskDateWithImage(taskId, nextDate, reason, action, isShifted, im
         ' ' + [String(now.getHours()).padStart(2,'0'), String(now.getMinutes()).padStart(2,'0'), String(now.getSeconds()).padStart(2,'0')].join(':');
       masterSheet.getRange(taskRow, 22).setValue(currentTimestamp);
       try {
-        sendApprovalRequestEmail(taskId, masterSheet.getRange(taskRow, 5).getValue(), masterSheet.getRange(taskRow, 4).getValue(),
+        sendApprovalRequestEmail_(taskId, masterSheet.getRange(taskRow, 5).getValue(), masterSheet.getRange(taskRow, 4).getValue(),
           masterSheet.getRange(taskRow, 3).getValue(), masterSheet.getRange(taskRow, 6).getValue(), masterSheet.getRange(taskRow, 21).getValue());
       } catch (emailError) { Logger.log('Approval email failed: ' + emailError.toString()); }
       return { status: "success", message: "Task marked as completed" + (imageUrl ? " with image" : "") };
@@ -758,11 +707,11 @@ function updateTaskDateWithImage(taskId, nextDate, reason, action, isShifted, im
   }
 }
 
-function updateTaskDate(taskId, nextDate, reason, action, isShifted) {
+function updateTaskDate(taskId, nextDate, reason, action, isShifted) { requireLogin_();
   return updateTaskDateWithImage(taskId, nextDate, reason, action, isShifted, null);
 }
 
-function reassignTask(taskId, newDoerName, adminName) {
+function reassignTask(taskId, newDoerName, adminName) { requireLogin_();
   const session = getUserSession();
   if (!canEdit_(session)) return { success: false, message: 'View-only access: you cannot reassign tasks.' };
   try {
@@ -784,12 +733,12 @@ function reassignTask(taskId, newDoerName, adminName) {
     const currentRemark = sheet.getRange(rowIndex, 12).getValue();
     sheet.getRange(rowIndex, 12).setValue(currentRemark ? currentRemark + "\n" + historyText : historyText);
 
-    sendTaskNotificationEmail(newDoerName, taskId, "REASSIGNED: " + taskDescription, dueDate, "", [], adminName, priority);
+    sendTaskNotificationEmail_(newDoerName, taskId, "REASSIGNED: " + taskDescription, dueDate, "", [], adminName, priority);
     return { success: true, message: "Task reassigned and new doer notified" };
   } catch (e) { return { success: false, message: e.toString() }; }
 }
 
-function approveTask(taskId) {
+function approveTask(taskId) { requireLogin_();
   try {
     const userSession = getUserSession();
     if (!userSession) return { success: false, message: 'Not authenticated' };
@@ -817,7 +766,7 @@ function approveTask(taskId) {
     remarkCell.setValue(currentRemark ? currentRemark + '\n' + approvalRemark : approvalRemark);
 
     try {
-      sendTaskApprovedEmail(taskId, data[rowIndex-1][3], data[rowIndex-1][4], data[rowIndex-1][2], userSession.name, data[rowIndex-1][20]);
+      sendTaskApprovedEmail_(taskId, data[rowIndex-1][3], data[rowIndex-1][4], data[rowIndex-1][2], userSession.name, data[rowIndex-1][20]);
     } catch (emailErr) { Logger.log('Approval email failed: ' + emailErr.toString()); }
 
     SpreadsheetApp.flush();
@@ -825,7 +774,7 @@ function approveTask(taskId) {
   } catch (error) { Logger.log('approveTask error: ' + error.toString()); return { success: false, message: error.toString() }; }
 }
 
-function disapproveTask(taskId, reason) {
+function disapproveTask(taskId, reason) { requireLogin_();
   try {
     const userSession = getUserSession();
     if (!userSession) return { success: false, message: 'Not authenticated' };
@@ -858,7 +807,7 @@ function disapproveTask(taskId, reason) {
     reasonCell.setValue(currentReason ? currentReason + '\n' + timestamp + ' - Disapproved: ' + reason.trim() : timestamp + ' - Disapproved: ' + reason.trim());
 
     try {
-      sendTaskDisapprovedEmail(taskId, data[rowIndex-1][3], data[rowIndex-1][4], data[rowIndex-1][2], userSession.name, data[rowIndex-1][20], reason.trim());
+      sendTaskDisapprovedEmail_(taskId, data[rowIndex-1][3], data[rowIndex-1][4], data[rowIndex-1][2], userSession.name, data[rowIndex-1][20], reason.trim());
     } catch (emailErr) { Logger.log('Disapproval email failed: ' + emailErr.toString()); }
 
     SpreadsheetApp.flush();
@@ -866,7 +815,7 @@ function disapproveTask(taskId, reason) {
   } catch (error) { Logger.log('disapproveTask error: ' + error.toString()); return { success: false, message: error.toString() }; }
 }
 
-function deleteDelegatedTask(taskId) {
+function deleteDelegatedTask(taskId) { requireLogin_();
   const session = getUserSession();
   if (!canEdit_(session)) throw new Error('View-only access: you cannot delete tasks.');
   try {
@@ -889,7 +838,7 @@ function deleteDelegatedTask(taskId) {
 //   [0] AssignedTo (Name)   [1] Task description   [2] Planned date   [3] Actual date
 //   [4] Task ID             [5] Task Type/Source    [6] (unused)       [7] Assigned By
 //   [8] NonFunctional flag (1/0) — NEW, appended at the end, purely additive.
-function getScoreCardData() {
+function getScoreCardData() { requireLogin_();
   try {
     const userSession = getUserSession();
     if (!userSession) return [];
@@ -972,7 +921,7 @@ function getScoreCardData() {
 // ═══════════════════════════════════════════════════════════════════════════
 // Score Card > View Tasks: every task assigned to one doer, without dates.
 // A repeating checklist task has many rows in the sheet, so it is returned once with its first Task ID.
-function getDoerAssignedTasks(doerName) {
+function getDoerAssignedTasks(doerName) { requireLogin_();
   const session = requireLogin_(), level = getUserAccessLevel(session.role);
   const me = session.name.trim().toLowerCase(), doer = String(doerName || '').trim().toLowerCase();
   if (level === 'DOER' && doer !== me) throw new Error('You can see only your own tasks.');
@@ -996,7 +945,7 @@ function getDoerAssignedTasks(doerName) {
   return { checklist: checklist, delegation: delegation };
 }
 
-function getChecklistData() {
+function getChecklistData() { requireLogin_();
   try {
     const userSession = getUserSession();
     if (!userSession) return [];
@@ -1023,7 +972,7 @@ function getChecklistData() {
   } catch (e) { Logger.log("Error in getChecklistData: " + e.toString()); return []; }
 }
 
-function addNewTask(name, email, task, freq, date, proofRequired) {
+function addNewTask(name, email, task, freq, date, proofRequired) { requireLogin_();
   const session = getUserSession();
   if (!canEdit_(session)) return { success: false, message: 'View-only access: you cannot add tasks.' };
   try {
@@ -1044,9 +993,10 @@ function addNewTask(name, email, task, freq, date, proofRequired) {
     const startDate = new Date(date);
     const HORIZON_YEARS = { 'Half Yearly': 3, 'Yearly': 5 };
     const years = HORIZON_YEARS[freq];
-    const endDate = years
-      ? new Date(startDate.getFullYear() + years, 11, 31)
-      : new Date(new Date().getFullYear(), 11, 31);
+    if (isNaN(startDate)) return { success: false, message: 'Select a valid planned date.' };
+    // up to the END of 31 December: of this year, or of the start date's year when that is later
+    const endYear = years ? startDate.getFullYear() + years : Math.max(startDate.getFullYear(), new Date().getFullYear());
+    const endDate = new Date(endYear, 11, 31, 23, 59, 59);
     const rowsToAdd = [];
     let currentDate = new Date(startDate);
 
@@ -1087,8 +1037,9 @@ function addNewTask(name, email, task, freq, date, proofRequired) {
 
     if (rowsToAdd.length > 0) {
       sheet.getRange(sheet.getLastRow() + 1, 1, rowsToAdd.length, rowsToAdd[0].length).setValues(rowsToAdd);
-      try { sendChecklistAssignmentEmail(name, email, task, freq, date); } catch (e) {}
+      try { sendChecklistAssignmentEmail_(name, email, task, freq, date); } catch (e) {}
     }
+    if (!rowsToAdd.length) return { success: false, message: 'No task was created: the date is a holiday (or a Sunday for a Daily task) with no later working day in the year.' };
     return { success: true, message: rowsToAdd.length + " tasks generated successfully." };
   } catch (error) { return { success: false, message: error.toString() }; }
 }
@@ -1117,18 +1068,22 @@ function getNextChecklistTaskNumber_(primarySheet) {
   return maxNum + 1;
 }
 
-function getDoerEmail(doerName) {
-  const sheet = sheet_(CONFIG.TABS.DOERS);
-  const data = sheet.getDataRange().getValues();
+function getDoerEmail_(doerName) {
+  const data = doerTable_();
   for (let i = 1; i < data.length; i++) if (data[i][DL_COL.NAME] === doerName) return data[i][DL_COL.EMAIL];
   return "";
 }
 
 // SERVER (Code.gs) — return the real error instead of swallowing it
-function updateTaskCompletion(taskId, fileUrl) {
+function updateTaskCompletion(taskId, fileUrl) { requireLogin_();
   try {
-    const found = getChecklistSheetAndRow(taskId);
+    const found = getChecklistSheetAndRow_(taskId);
     if (!found) return { success: false, message: 'Task not found: ' + taskId };
+    const me = getUserSession();
+    if (me.accessLevel === 'ADMIN_VIEW') return { success: false, message: 'View-only access: you cannot complete tasks.' };
+    if (me.accessLevel === 'DOER' && !isMe_(found.data[found.rowIndex - 1][1])) {
+      return { success: false, message: 'You can complete only your own tasks.' };
+    }
     const sheet = found.sheet, rowIndex = found.rowIndex;
     const formattedDate = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "dd/MM/yyyy HH:mm:ss");
     sheet.getRange(rowIndex, 7).setValue(formattedDate);
@@ -1139,7 +1094,7 @@ function updateTaskCompletion(taskId, fileUrl) {
       const doerEmail = found.data[rowIndex - 1][0];
       const doerName = found.data[rowIndex - 1][1];
       const taskDesc = found.data[rowIndex - 1][4];
-      if (doerEmail) sendChecklistCompletedEmail(doerEmail, doerName, taskId, taskDesc, "Global",
+      if (doerEmail) sendChecklistCompletedEmail_(doerEmail, doerName, taskId, taskDesc, "Global",
         found.data[rowIndex - 1][3], found.data[rowIndex - 1][5]);
     } catch (emailErr) { Logger.log('Completion email failed: ' + emailErr); }
     return { success: true };
@@ -1152,7 +1107,7 @@ function updateTaskCompletion(taskId, fileUrl) {
 
 // One-time only: run this manually from the Apps Script editor once, then
 // never again. Resets the counter to 0 so the next generated ID is TSK/1.
-function resetTaskIdCounter_ONE_TIME() {
+function resetTaskIdCounter_ONE_TIME_() {
   PropertiesService.getScriptProperties().setProperty('CL_TASK_ID_COUNTER', '0');
 }
 
@@ -1170,10 +1125,11 @@ function getNextChecklistTaskNumber_() {
   }
 }
 
-function uploadTaskProof(fileData, taskId, folderId) {
+function uploadTaskProof(fileData, taskId) { requireLogin_();
+  blockViewOnly_();
   try {
     if (!fileData || !fileData.contents) throw new Error("No file data received.");
-    const folder = DriveApp.getFolderById(folderId || CONFIG.UPLOAD_FOLDER_ID);
+    const folder = uploadFolder_();
     const fileName = taskId + '_proof_' + new Date().getTime() + '_' + fileData.name;
     let clean = fileData.contents;
     if (typeof clean === 'string' && clean.indexOf(",") > -1) clean = clean.split(",")[1];
@@ -1185,25 +1141,15 @@ function uploadTaskProof(fileData, taskId, folderId) {
   } catch (error) { console.error('Error uploading proof document: ', error); throw new Error("Failed to upload document: " + (error.message || error.toString())); }
 }
 
-function getDoerList() {
-  try { 
-    const sheet = sheet_(CONFIG.TABS.DOERS);
-    const emails = sheet.getRange('A2:A' + sheet.getLastRow()).getValues();
-    const names = sheet.getRange('B2:B' + sheet.getLastRow()).getValues();
-    const doerList = [];
-    for (let i = 0; i < emails.length; i++) {
-      if (emails[i][0] === '' || names[i][0] === '' || isDoerHeaderRow_(emails[i][0], names[i][0])) continue;
-      doerList.push({ email: emails[i][0], name: names[i][0] });
-    }
-    return doerList;
-  } catch (error) { Logger.log('Error getting doer list: ' + error); return []; }
+function getDoerList() { requireLogin_();
+  return doerTable_().slice(1).map(function(r) { return { email: r[DL_COL.EMAIL], name: r[DL_COL.NAME] }; });
 }
 
-function addMDRemarkChecklist(taskId, remark) {
+function addMDRemarkChecklist(taskId, remark) { requireLogin_();
   const session = getUserSession();
   if (!canEdit_(session)) throw new Error('View-only access: you cannot add remarks.');
   try {
-    const found = getChecklistSheetAndRow(taskId);
+    const found = getChecklistSheetAndRow_(taskId);
     if (!found) throw new Error('Task not found: ' + taskId);
     const currentRemarks = found.data[found.rowIndex - 1][9] || '';
     found.sheet.getRange(found.rowIndex, 10).setValue(currentRemarks.trim() ? currentRemarks + '\n' + remark : remark);
@@ -1211,11 +1157,11 @@ function addMDRemarkChecklist(taskId, remark) {
   } catch (error) { throw new Error('Failed to add MD remark: ' + error.message); }
 }
 
-function addEARemarkChecklist(taskId, remark) {
+function addEARemarkChecklist(taskId, remark) { requireLogin_();
   const session = getUserSession();
   if (!canEdit_(session)) throw new Error('View-only access: you cannot add remarks.');
   try {
-    const found = getChecklistSheetAndRow(taskId);
+    const found = getChecklistSheetAndRow_(taskId);
     if (!found) throw new Error('Task not found: ' + taskId);
     const currentRemarks = found.data[found.rowIndex - 1][10] || '';
     found.sheet.getRange(found.rowIndex, 11).setValue(currentRemarks.trim() ? currentRemarks + '\n' + remark : remark);
@@ -1226,7 +1172,7 @@ function addEARemarkChecklist(taskId, remark) {
   } catch (error) { throw new Error('Failed to add EA remark: ' + error.message); }
 }
 
-function addBulkMDRemarks(taskIds, remark) {
+function addBulkMDRemarks(taskIds, remark) { requireLogin_();
   const session = getUserSession();
   if (!canEdit_(session)) return { success: false, message: 'View-only access: you cannot add remarks.' };
   try {
@@ -1248,7 +1194,7 @@ function addBulkMDRemarks(taskIds, remark) {
   } catch (error) { Logger.log('Error adding bulk MD remark: ' + error.message); return { success: false, message: 'Failed: ' + error.message }; }
 }
 
-function addBulkEARemarks(taskIds, remark) {
+function addBulkEARemarks(taskIds, remark) { requireLogin_();
   const session = getUserSession();
   if (!canEdit_(session)) return { success: false, message: 'View-only access: you cannot add remarks.' };
   try {
@@ -1274,11 +1220,11 @@ function addBulkEARemarks(taskIds, remark) {
 }
 
 // Marks a checklist task Non-Functional — tracked distinctly for ScoreCard reporting.
-function markTaskAsNonFunctional(taskId) {
+function markTaskAsNonFunctional(taskId) { requireLogin_();
   const session = getUserSession();
   if (!canEdit_(session)) return false;
   try {
-    const found = getChecklistSheetAndRow(taskId);
+    const found = getChecklistSheetAndRow_(taskId);
     if (!found) throw new Error('Task not found: ' + taskId);
     const formattedDate = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "dd/MM/yyyy HH:mm:ss");
     found.sheet.getRange(found.rowIndex, 7).setValue(formattedDate);
@@ -1287,7 +1233,7 @@ function markTaskAsNonFunctional(taskId) {
   } catch (error) { Logger.log('Error marking task as non-functional: ' + error); return false; }
 }
 
-function deleteTaskByDoerAndTaskName(doerName, taskName) {
+function deleteTaskByDoerAndTaskName(doerName, taskName) { requireLogin_();
   const userSession = getUserSession();
   if (!canEdit_(userSession)) throw new Error('View-only access: you cannot delete tasks.');
   try {
@@ -1310,12 +1256,12 @@ function deleteTaskByDoerAndTaskName(doerName, taskName) {
   } catch (error) { throw error; }
 }
 
-function updateTaskByDoerAndTaskName(doerName, taskName, newDoerName, newTaskDesc) {
+function updateTaskByDoerAndTaskName(doerName, taskName, newDoerName, newTaskDesc) { requireLogin_();
   const userSession = getUserSession();
   if (!canEdit_(userSession)) throw new Error('View-only access: you cannot update tasks.');
   try {
     const ss = ss_();
-    const doerListData = sheet_(CONFIG.TABS.DOERS).getDataRange().getValues();
+    const doerListData = doerTable_();
     let doerEmail = "";
     for (let i = 1; i < doerListData.length; i++) if (doerListData[i][DL_COL.NAME] === newDoerName) { doerEmail = doerListData[i][DL_COL.EMAIL]; break; }
 
@@ -1341,11 +1287,11 @@ function updateTaskByDoerAndTaskName(doerName, taskName, newDoerName, newTaskDes
   } catch (error) { throw error; }
 }
 
-function reassignChecklistTaskLog(taskId, newDoer, adminName) {
+function reassignChecklistTaskLog(taskId, newDoer, adminName) { requireLogin_();
   const session = getUserSession();
   if (!canEdit_(session)) return { success: false, message: 'View-only access: you cannot reassign tasks.' };
   try {
-    const found = getChecklistSheetAndRow(taskId);
+    const found = getChecklistSheetAndRow_(taskId);
     if (!found) throw new Error('Task not found: ' + taskId);
     const sheet = found.sheet, rowIndex = found.rowIndex, data = found.data;
 
@@ -1360,18 +1306,18 @@ function reassignChecklistTaskLog(taskId, newDoer, adminName) {
     const existingLogs = data[rowIndex - 1][12] || "";
     sheet.getRange(rowIndex, 13).setValue(existingLogs ? existingLogs + "\n" + logMessage : logMessage);
 
-    const doerData = sheet_(CONFIG.TABS.DOERS).getDataRange().getValues();
+    const doerData = doerTable_();
     let newDoerEmail = '';
     for (let j = 1; j < doerData.length; j++) if (doerData[j][DL_COL.NAME] === newDoer) { newDoerEmail = doerData[j][DL_COL.EMAIL]; break; }
     if (newDoerEmail) {
       sheet.getRange(rowIndex, 1).setValue(newDoerEmail);
-      try { sendChecklistReassignmentEmail(taskId, newDoer, oldDoer, adminName, taskDesc, plannedDate, freq, newDoerEmail); } catch (e) {}
+      try { sendChecklistReassignmentEmail_(taskId, newDoer, oldDoer, adminName, taskDesc, plannedDate, freq, newDoerEmail); } catch (e) {}
     }
     return { success: true, message: "Task reassigned successfully!" };
   } catch (error) { return { success: false, message: error.toString() }; }
 }
 
-function sendChecklistReassignmentEmail(taskId, newDoer, oldDoer, adminName, taskDesc, plannedDate, freq, doerEmail) {
+function sendChecklistReassignmentEmail_(taskId, newDoer, oldDoer, adminName, taskDesc, plannedDate, freq, doerEmail) {
   try {
     const html = vibEmailHtml_({
       system: 'Checklist', accent: '#C2410C', badgeBg: '#FFEDD5', badge: 'Reassigned to you',
@@ -1392,7 +1338,7 @@ function sendChecklistReassignmentEmail(taskId, newDoer, oldDoer, adminName, tas
   } catch (error) { Logger.log('Failed to send checklist reassignment email: ' + error.toString()); return false; }
 }
 
-function sendChecklistAssignmentEmail(name, email, task, freq, startDate) {
+function sendChecklistAssignmentEmail_(name, email, task, freq, startDate) {
   try {
     const html = vibEmailHtml_({
       system: 'Checklist', accent: '#4B3FC8', badgeBg: '#EDE9FE', badge: 'New task',
@@ -1410,7 +1356,7 @@ function sendChecklistAssignmentEmail(name, email, task, freq, startDate) {
   } catch (e) { Logger.log('Failed to send email: ' + e.toString()); }
 }
 
-function sendChecklistCompletedEmail(doerEmail, doerName, taskId, taskDesc, location, freq, planned) {
+function sendChecklistCompletedEmail_(doerEmail, doerName, taskId, taskDesc, location, freq, planned) {
   try {
     const html = vibEmailHtml_({
       system: 'Checklist', accent: '#0E8A4C', badgeBg: '#E3F4EA', badge: '✓ Completed',
@@ -1491,7 +1437,7 @@ function vibEmailHtml_(o) {
     '</table></td></tr></table></body></html>';
 }
 
-function getChecklistSheetAndRow(taskId) {
+function getChecklistSheetAndRow_(taskId) {
   const ss = ss_();
   const sheetsToSearch = ["Checklist", "Ho checklist", "Bhandup checklist"];
   for (let s = 0; s < sheetsToSearch.length; s++) {
@@ -1505,7 +1451,7 @@ function getChecklistSheetAndRow(taskId) {
   return null;
 }
 
-function importChecklistTasksFromMasterSheet(sourceSheetId) {
+function importChecklistTasksFromMasterSheet(sourceSheetId) { requireLogin_();
   const session = getUserSession();
   if (!canEdit_(session)) return 0;
   if (!sourceSheetId) { Logger.log('No source sheet ID provided.'); return 0; }
@@ -1518,9 +1464,7 @@ function importChecklistTasksFromMasterSheet(sourceSheetId) {
     destSheet.appendRow(['Email','Name','Task ID','Freq','Task','Planned','Actual','Proof is Required','Document','MD Remark','EA Remark','Follow Up Count','History','Location','Department']);
   }
 
-  const doerListSheet = destSS.getSheetByName('Doer List');
-  if (!doerListSheet) { Logger.log('ERROR: "Doer List" sheet not found.'); return 0; }
-  const doerData = doerListSheet.getDataRange().getValues();
+  const doerData = doerTable_();
   const emailMap = {};
   for (let i = 1; i < doerData.length; i++) emailMap[String(doerData[i][DL_COL.NAME]).trim().toLowerCase()] = doerData[i][DL_COL.EMAIL];
 
@@ -1564,7 +1508,10 @@ function importChecklistTasksFromMasterSheet(sourceSheetId) {
 // ═══════════════════════════════════════════════════════════════════════════
 // AUTOMATED REMINDERS (trigger-based — unchanged logic, centralized links)
 // ═══════════════════════════════════════════════════════════════════════════
-function dailyAutomatedTaskReminders() {
+function dailyAutomatedTaskReminders(e) {
+  const fromTrigger = !!(e && e.triggerUid) && ScriptApp.getProjectTriggers().some(function(t) { return t.getUniqueId() === e.triggerUid; });
+  const byOwner = Session.getActiveUser().getEmail() !== '' && Session.getActiveUser().getEmail() === Session.getEffectiveUser().getEmail();
+  if (!fromTrigger && !byOwner) return;
   const masterSheet = sheet_(CONFIG.TABS.MASTER);
   const checklistSheet = ss_().getSheetByName(CONFIG.TABS.CHECKLIST);
   const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -1577,7 +1524,7 @@ function dailyAutomatedTaskReminders() {
       const row = masterData[i];
       const status = (row[10] || "").toString().toLowerCase();
       if (status === 'pending' || status === 'approval waiting') {
-        processTaskLogic(row[5], row[3], row[1], row[4], notifications, today, tomorrow, "Delegation");
+        processTaskLogic_(row[5], row[3], row[1], row[4], notifications, today, tomorrow, "Delegation");
       }
     }
   }
@@ -1585,13 +1532,13 @@ function dailyAutomatedTaskReminders() {
     const checkData = checklistSheet.getDataRange().getValues();
     for (let i = 1; i < checkData.length; i++) {
       const row = checkData[i];
-      if (!row[6]) processTaskLogic(row[5], row[1], row[2], row[4], notifications, today, tomorrow, "Checklist");
+      if (!row[6]) processTaskLogic_(row[5], row[1], row[2], row[4], notifications, today, tomorrow, "Checklist");
     }
   }
-  for (const email in notifications) sendConsolidatedReminderEmail(email, notifications[email]);
+  for (const email in notifications) sendConsolidatedReminderEmail_(email, notifications[email]);
 }
 
-function processTaskLogic(dueDateStr, doerName, taskId, desc, notifications, today, tomorrow, sheetType) {
+function processTaskLogic_(dueDateStr, doerName, taskId, desc, notifications, today, tomorrow, sheetType) {
   if (!dueDateStr || !doerName) return;
   let dueDate;
   try {
@@ -1605,7 +1552,7 @@ function processTaskLogic(dueDateStr, doerName, taskId, desc, notifications, tod
   else if (dueDate < today) type = "OVERDUE: Action Required";
 
   if (type !== "") {
-    const email = getEmailByName(doerName);
+    const email = getEmailByName_(doerName);
     if (email) {
       if (!notifications[email]) notifications[email] = { name: doerName, tasks: [] };
       notifications[email].tasks.push({ id: taskId, desc: desc, due: dueDateStr, type: type, source: sheetType });
@@ -1613,14 +1560,13 @@ function processTaskLogic(dueDateStr, doerName, taskId, desc, notifications, tod
   }
 }
 
-function getEmailByName(name) {
-  const sheet = sheet_(CONFIG.TABS.DOERS);
-  const data = sheet.getDataRange().getValues();
+function getEmailByName_(name) {
+  const data = doerTable_();
   for (let i = 1; i < data.length; i++) if (data[i][DL_COL.NAME] === name) return data[i][DL_COL.EMAIL];
   return null;
 }
 
-function sendConsolidatedReminderEmail(email, data) {
+function sendConsolidatedReminderEmail_(email, data) {
   const appUrl = appUrl_();
   const subject = data.tasks.length + ' Pending Tasks Notification';
   let taskListHtml = "";
@@ -1643,50 +1589,19 @@ function sendConsolidatedReminderEmail(email, data) {
 // ═══════════════════════════════════════════════════════════════════════════
 // DOER LIST (Setting.html) — Column layout: Email, Name, Role, Mobile, System, HelpLink
 // ═══════════════════════════════════════════════════════════════════════════
-function getDoerListData() {
+function getDoerListData() { requireLogin_();
   try {
     const userSession = getUserSession();
-    if (!userSession) return [];
-    const sheet = sheet_(CONFIG.TABS.DOERS);
-    const values = sheet.getDataRange().getValues();
-    return values.slice(1).filter(function(row) { return row[0] !== ''; }).map(function(row) { return row.slice(); });
+    if (!userSession || userSession.accessLevel.indexOf('ADMIN') !== 0) return [];
+    return doerTable_().slice(1).map(function(row) { return row.slice(); });
   } catch (error) { console.error('Error in getDoerListData:', error); return []; }
 }
 
-function addNewDoer(formData) {
-  const session = getUserSession();
-  if (!canEdit_(session)) return { success: false, error: 'View-only access: you cannot add doers.' };
-  try {
-    const sheet = sheet_(CONFIG.TABS.DOERS);
-    // Only writes columns A-E. Column F (legacy Help Ticket Link) is intentionally
-    // left untouched — it's obsolete now that Help Ticket is a native module, not
-    // a per-user iframe link, and the Add/Edit Doer form no longer collects it.
-    sheet.appendRow([formData.email, formData.name, formData.role, formData.mobile, formData.system || '']);
-    return { success: true };
-  } catch (error) { console.error('Error in addNewDoer:', error); return { success: false, error: error.toString() }; }
-}
-
-function updateDoer(rowIndex, formData) {
-  const session = getUserSession();
-  if (!canEdit_(session)) return { success: false, error: 'View-only access: you cannot edit doers.' };
-  try {
-    const sheet = sheet_(CONFIG.TABS.DOERS);
-    // Only writes columns A-E — column F (legacy Help Ticket Link) is left alone,
-    // same reasoning as addNewDoer() above. Previously this overwrote F with an
-    // empty string on every edit since the form no longer sends that field.
-    sheet.getRange(rowIndex, 1, 1, 5).setValues([[formData.email, formData.name, formData.role, formData.mobile, formData.system || '']]);
-    return { success: true };
-  } catch (error) { console.error('Error in updateDoer:', error); return { success: false, error: error.toString() }; }
-}
-
-function deleteDoer(rowIndex) {
-  const session = getUserSession();
-  if (!canEdit_(session)) return { success: false, error: 'View-only access: you cannot delete doers.' };
-  try {
-    sheet_(CONFIG.TABS.DOERS).deleteRow(rowIndex);
-    return { success: true };
-  } catch (error) { console.error('Error in deleteDoer:', error); return { success: false, error: error.toString() }; }
-}
+/* Doers are added, changed and removed in the Control Center (Admin panel > Doers), which also creates their login and role. */
+const DOERS_MOVED_ = 'Doers are now managed from the Control Center (Admin panel > Doers).';
+function addNewDoer() { requireLogin_(); return { success: false, error: DOERS_MOVED_ }; }
+function updateDoer() { requireLogin_(); return { success: false, error: DOERS_MOVED_ }; }
+function deleteDoer() { requireLogin_(); return { success: false, error: DOERS_MOVED_ }; }
 
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1700,7 +1615,7 @@ function deleteDoer(rowIndex) {
 // query params so that system can auto-login the user without re-entering
 // credentials. Falls back to the per-row Column F link (if set) or blank.
 // ═══════════════════════════════════════════════════════════════════════════
-function getMyHelpTicketLink() {
+function getMyHelpTicketLink() { requireLogin_();
   const session = getUserSession();
   if (!session) return '';
 
@@ -1720,8 +1635,7 @@ function getMyHelpTicketLink() {
   // Fallback: per-user manual link from Doer List Column F, if the admin set one.
   if (session.helpTicketLink) return session.helpTicketLink;
   try {
-    const sheet = sheet_(CONFIG.TABS.DOERS);
-    const data = sheet.getDataRange().getValues();
+    const data = doerTable_();
     for (let i = 1; i < data.length; i++) {
       if (data[i][DL_COL.EMAIL].toString().toLowerCase() === session.email.toLowerCase()) {
         return data[i][DL_COL.HELP_LINK] || '';
@@ -2039,9 +1953,9 @@ const TICKET_FLOWS = {
     }
   }
 };
-function getTicketFlowConfig(category) { return TICKET_FLOWS[category] || null; }
-function getAllTicketFlows()           { return TICKET_FLOWS; }
-function getHelpTicketCategories()     { return HT_CATEGORIES; }
+function getTicketFlowConfig(category) { requireLogin_(); return TICKET_FLOWS[category] || null; }
+function getAllTicketFlows()           { requireLogin_(); return TICKET_FLOWS; }
+function getHelpTicketCategories()     { requireLogin_(); return HT_CATEGORIES; }
 
 // ═══════════════════════════════════════════════════════════════════════════
 // SHEET VISIBILITY — Admin-only FMS tabs
@@ -2069,12 +1983,12 @@ function onOpen(e) {
 
     let accessLevel = 'DOER';
     try {
-      const data = sheet_(CONFIG.TABS.DOERS).getDataRange().getValues();
+      const data = doerTable_();
       for (let i = 1; i < data.length; i++) {
         const rowEmail = String(data[i][DL_COL.EMAIL] || '').trim().toLowerCase();
         if (rowEmail === email) { accessLevel = getUserAccessLevel(data[i][DL_COL.ROLE]); break; }
       }
-    } catch (err) { Logger.log('onOpen role lookup failed: ' + err); }
+    } catch (err) { Logger.log('onOpen role lookup failed: ' + err); return; }
 
     const ss = ss_();
     const isAdmin = (accessLevel === 'ADMIN_FULL');
@@ -2273,7 +2187,7 @@ function htCompleteStage_(sheetName, row, stageLabel, statusText, actualDate, ex
 // ═══════════════════════════════════════════════════════════════════════════
 // STEP 1 — Ticket raise
 // ═══════════════════════════════════════════════════════════════════════════
-function raiseHelpTicket(formData) {
+function raiseHelpTicket(formData) { requireLogin_();
   const session = ensureUserSession_();
   if (!session) return { success: false, message: 'Not authenticated' };
 
@@ -2322,7 +2236,7 @@ function raiseHelpTicket(formData) {
 // ═══════════════════════════════════════════════════════════════════════════
 // Tickets fetch
 // ═══════════════════════════════════════════════════════════════════════════
-function getMyHelpTickets() {
+function getMyHelpTickets() { requireLogin_();
   const session = ensureUserSession_();
   if (!session) return [];
   const accessLevel = session.accessLevel || getUserAccessLevel(session.role);
@@ -2377,7 +2291,7 @@ function getMyHelpTickets() {
 // ═══════════════════════════════════════════════════════════════════════════
 // STEP 2 — Routing (bina category wale tickets ke liye)
 // ═══════════════════════════════════════════════════════════════════════════
-function routeHelpTicket(ticketId, category, assignedTo, tatDate) {
+function routeHelpTicket(ticketId, category, assignedTo, tatDate) { requireLogin_();
   const session = ensureUserSession_();
   const accessLevel = session ? (session.accessLevel || getUserAccessLevel(session.role)) : '';
   if (accessLevel !== 'ADMIN_FULL') return { success: false, message: 'Only Admin (Full Access) can categorize / route tickets.' };
@@ -2427,7 +2341,7 @@ function routeHelpTicket(ticketId, category, assignedTo, tatDate) {
 }
 
 
-function advanceTicketStage(ticketId, stageKey, payload) {
+function advanceTicketStage(ticketId, stageKey, payload) { requireLogin_();
   const session = ensureUserSession_();
   if (!canEdit_(session)) return { success: false, message: 'View-only access: you cannot update stage.' };
 
@@ -2555,7 +2469,7 @@ function advanceTicketStage(ticketId, stageKey, payload) {
 // ═══════════════════════════════════════════════════════════════════════════
 // PROGRESS / CLOSE / REOPEN / DELETE
 // ═══════════════════════════════════════════════════════════════════════════
-function updateHelpTicketProgress(ticketId, status, remark) {
+function updateHelpTicketProgress(ticketId, status, remark) { requireLogin_();
   const session = ensureUserSession_();
   if (!session) return { success: false, message: 'Not authenticated' };
   const allowed = [HT_STATUS.PENDING, HT_STATUS.DONE, HT_STATUS.OPEN];
@@ -2564,6 +2478,7 @@ function updateHelpTicketProgress(ticketId, status, remark) {
   try {
     const found = findHelpTicketRow_(ticketId);
     if (!found) return { success: false, message: 'Ticket not found: ' + ticketId };
+    if (!myTicket_(found.row)) return { success: false, message: 'You can update only your own tickets.' };
 
     found.sheet.getRange(found.rowIndex, HT_COL.STATUS + 1).setValue(status);
     appendHelpTicketRemark_(found.sheet, found.rowIndex,
@@ -2583,7 +2498,7 @@ function updateHelpTicketProgress(ticketId, status, remark) {
   }
 }
 
-function closeHelpTicket(ticketId, remark) {
+function closeHelpTicket(ticketId, remark) { requireLogin_();
   const session = ensureUserSession_();
   if (!canEdit_(session)) return { success: false, message: 'View-only access: you cannot close tickets.' };
   try {
@@ -2611,7 +2526,7 @@ function closeHelpTicket(ticketId, remark) {
   }
 }
 
-function reopenHelpTicket(ticketId, remark) {
+function reopenHelpTicket(ticketId, remark) { requireLogin_();
   const session = ensureUserSession_();
   if (!canEdit_(session)) return { success: false, message: 'View-only access: you cannot reopen tickets.' };
   try {
@@ -2636,7 +2551,7 @@ function reopenHelpTicket(ticketId, remark) {
   } catch (error) { return { success: false, message: error.toString() }; }
 }
 
-function deleteHelpTicket(ticketId) {
+function deleteHelpTicket(ticketId) { requireLogin_();
   const session = ensureUserSession_();
   const accessLevel = session ? (session.accessLevel || getUserAccessLevel(session.role)) : '';
   if (accessLevel !== 'ADMIN_FULL') return { success: false, message: 'Only Admin (Full Access) can delete tickets.' };
@@ -2683,31 +2598,7 @@ function debugFmsMapping_() {
 
 function ensureUserSession_() { return getUserSession(); }
 
-// Builds the session from the signed-in Google email → Doer List row (role from Column C)
-function buildSessionFromActiveUser_() {
-  const email = activeEmail_();
-  if (!email) return null;
-  try {
-    const data = sheet_(CONFIG.TABS.DOERS).getDataRange().getValues();
-    for (let i = 1; i < data.length; i++) {
-      if (String(data[i][DL_COL.EMAIL] || '').trim().toLowerCase() === email) {
-        const roleText = data[i][DL_COL.ROLE];
-        const userData = {
-          email: data[i][DL_COL.EMAIL],
-          name: data[i][DL_COL.NAME],
-          role: roleText,
-          accessLevel: getUserAccessLevel(roleText),
-          helpTicketLink: data[i][DL_COL.HELP_LINK] || ''
-        };
-        setUserSession(userData);
-        return userData;
-      }
-    }
-  } catch (e) { Logger.log('buildSessionFromActiveUser_ failed: ' + e); }
-  return null;
-}
-
-function getTicketStepDetails(ticketId) {
+function getTicketStepDetails(ticketId) { requireLogin_();
   const session = ensureUserSession_();
   if (!session) return { success: false, message: 'Not authenticated' };
 
@@ -2716,6 +2607,7 @@ function getTicketStepDetails(ticketId) {
     if (!found) return { success: false, message: 'Ticket not found: ' + ticketId };
 
     const row = found.row;
+    if (!myTicket_(row)) return { success: false, message: 'You can open only your own tickets.' };
     const category = row[HT_COL.CATEGORY];
     const flow = TICKET_FLOWS[category] || null;
     const tz = Session.getScriptTimeZone();
@@ -2812,7 +2704,7 @@ function getTicketStepDetails(ticketId) {
 }
 // Update modal mein Status = "Pending" chuna gaya — step advance nahi hoga,
 // sirf remark log hoga aur FMS ka Staus cell Pending set rahega.
-function saveStepRemark(ticketId, stageKey, payload) {
+function saveStepRemark(ticketId, stageKey, payload) { requireLogin_();
   const session = ensureUserSession_();
   if (!canEdit_(session)) return { success: false, message: 'View-only access: you cannot update steps.' };
 
@@ -2880,11 +2772,12 @@ function fmsBlockByLabel_(sheetName, label) {
 
 // Frontend ke liye — current step ka form dynamically batata hai, jitne bhi
 // extra columns sheet me hon, sab yahi se aayenge.
-function getStepFormFields(ticketId) {
+function getStepFormFields(ticketId) { requireLogin_();
   const session = ensureUserSession_();
   if (!session) return { success: false, message: 'Not authenticated' };
   const found = findHelpTicketRow_(ticketId);
   if (!found) return { success: false, message: 'Ticket not found: ' + ticketId };
+  if (!myTicket_(found.row)) return { success: false, message: 'You can open only your own tickets.' };
   const category = found.row[HT_COL.CATEGORY];
   const flow = TICKET_FLOWS[category];
   if (!flow) return { success: false, message: 'No flow for this category.' };

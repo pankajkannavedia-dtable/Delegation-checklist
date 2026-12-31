@@ -1035,7 +1035,7 @@ let clSelectedTasks = {};
 let clSelectedCount = 0;
 
 (function clBoot() {
-  const userData = <?!= includeUserData(); ?>;
+  const userData = <?!= includeUserData_(); ?>;
   if (!userData) return;
 
   const accessLvl = userData.accessLevel || 'DOER';
@@ -1080,7 +1080,7 @@ let clSelectedCount = 0;
 function clLoadDoerListForForm() {
     const select = document.getElementById('clDoerName');
     select.innerHTML = '<option value="">Loading...</option>';
-    google.script.run
+    gsRun
       .withSuccessHandler(function(doerList) {
         clDoerListCache = doerList || [];
         select.innerHTML = '<option value="">Select Doer</option>';
@@ -1252,10 +1252,12 @@ function clLoadDoerListForForm() {
     const total = queue.length;
     let idx = 0;
     let hadError = false;
+    let problem = '';
+    let created = 0;
 
     function assignNext() {
       if (idx >= queue.length) {
-        clShowToast(hadError ? 'Tasks added, but some assignments failed. Please check.' : `Successfully created ${total} task(s)!`, hadError ? 'error' : 'success');
+        clShowToast(hadError ? (problem || 'The task could not be created. Please try again.') : `Successfully created ${created} task(s)!`, hadError ? 'error' : 'success');
         document.getElementById('clTaskModal').style.display = 'none';
         form.reset();
         submitBtn.disabled = false; submitBtn.textContent = 'Submit';
@@ -1266,13 +1268,15 @@ function clLoadDoerListForForm() {
       const item = queue[idx];
       submitBtn.textContent = `Submitting ${idx + 1} of ${total}...`;
       
-      google.script.run
+      gsRun
         .withSuccessHandler(function(result) {
-          if (result && result.success === false) hadError = true;
+          if (result && result.success === false) { hadError = true; problem = result.message || ''; }
+          else created += parseInt(result && result.message, 10) || 0;
           idx++; assignNext();
         })
         .withFailureHandler(function(error) { 
           hadError = true; 
+          problem = String((error && error.message) || error);
           idx++; 
           assignNext(); 
         })
@@ -1288,7 +1292,7 @@ function clLoadData() {
   const tb = document.getElementById('clScoreTable');
   if(tb) tb.style.display = 'none';
 
-  google.script.run
+  gsRun
     .withSuccessHandler(clInitializeData)
     .withFailureHandler(clShowError)
     .getChecklistData();
@@ -2064,7 +2068,7 @@ function clCompleteTaskAsNonFunctional(taskId) {
     document.getElementById('clCancelCompleteBtn').disabled = false;
   }
 
-  google.script.run
+  gsRun
     .withSuccessHandler(function(result) {
       // The server used to return a bare boolean, so a failure looked like a
       // success here. Now we check the result before claiming it worked.
@@ -2090,7 +2094,7 @@ function clUploadProofDocument(taskId, file, callback) {
   const reader = new FileReader();
   reader.onload = function(e) {
     const fileContents = e.target.result.split(',')[1];
-    google.script.run
+    gsRun
       .withSuccessHandler(function(fileUrl) {
         statusDiv.textContent = 'Upload complete!';
         setTimeout(function() { callback(fileUrl); }, 500);
@@ -2099,13 +2103,13 @@ function clUploadProofDocument(taskId, file, callback) {
         statusDiv.textContent = 'Error: ' + error; statusDiv.style.color = 'var(--cl-danger)';
         callback(null);
       })
-      .uploadTaskProof({ name: file.name, type: file.type, contents: fileContents }, taskId, '1D4DYk6VbPFYh6L1QNVmnPx5Y0awC4EPm');
+      .uploadTaskProof({ name: file.name, type: file.type, contents: fileContents }, taskId);
   };
   reader.readAsDataURL(file);
 }
 
 function clCompleteTask(taskId, fileUrl) {
-  google.script.run
+  gsRun
     .withSuccessHandler(function(result) {
       if (result && result.success) {
         clResetCompleteTaskModal(); // Safely clean up any background state
@@ -2304,12 +2308,12 @@ function clSubmitMDRemark() {
   const now = new Date();
   const fr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} - ${remarkText}`;
   const sb = document.getElementById('clSubmitMDRemarkBtn'); const ot = sb.textContent; sb.textContent = 'Submitting...'; sb.disabled = true;
-  google.script.run
+  gsRun
     .withSuccessHandler(function() {
       sm.style.display = 'block'; em.style.display = 'none'; sb.textContent = ot; sb.disabled = false;
       setTimeout(function() {
         document.getElementById('clAddMDRemarkModal').style.display = 'none';
-        google.script.run.withSuccessHandler(function(data) { clOriginalData = data; clReapplyCurrentFilterState(); }).withFailureHandler(clShowError).getChecklistData();
+        gsRun.withSuccessHandler(function(data) { clOriginalData = data; clReapplyCurrentFilterState(); }).withFailureHandler(clShowError).getChecklistData();
       }, 1500);
     })
     .withFailureHandler(function(error) { em.textContent = 'Error: ' + error; em.style.display = 'block'; sm.style.display = 'none'; sb.textContent = ot; sb.disabled = false; })
@@ -2344,12 +2348,12 @@ function clSubmitEARemark() {
   const now = new Date();
   const fr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} - ${remarkText}`;
   const sb = document.getElementById('clSubmitEARemarkBtn'); const ot = sb.textContent; sb.textContent = 'Submitting...'; sb.disabled = true;
-  google.script.run
+  gsRun
     .withSuccessHandler(function() {
       sm.style.display = 'block'; em.style.display = 'none'; sb.textContent = ot; sb.disabled = false;
       setTimeout(function() {
         document.getElementById('clAddEARemarkModal').style.display = 'none';
-        google.script.run.withSuccessHandler(function(data) { clOriginalData = data; clReapplyCurrentFilterState(); }).withFailureHandler(clShowError).getChecklistData();
+        gsRun.withSuccessHandler(function(data) { clOriginalData = data; clReapplyCurrentFilterState(); }).withFailureHandler(clShowError).getChecklistData();
       }, 1500);
     })
     .withFailureHandler(function(error) { em.textContent = 'Error: ' + error; em.style.display = 'block'; sm.style.display = 'none'; sb.textContent = ot; sb.disabled = false; })
@@ -2443,12 +2447,12 @@ function clSubmitBulkMDRemark() {
   const fr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} - ${remarkText}`;
   const sb = document.getElementById('clSubmitBulkMDRemarkBtn'); const ot = sb.textContent; sb.textContent = 'Submitting...'; sb.disabled = true;
   const taskIds = Object.keys(clSelectedTasks);
-  google.script.run
+  gsRun
     .withSuccessHandler(function() {
       sm.style.display = 'block'; em.style.display = 'none'; sb.textContent = ot; sb.disabled = false;
       setTimeout(function() {
         document.getElementById('clBulkMDRemarkModal').style.display = 'none';
-        google.script.run.withSuccessHandler(function(data) { clOriginalData = data; clReapplyCurrentFilterState(); }).withFailureHandler(clShowError).getChecklistData();
+        gsRun.withSuccessHandler(function(data) { clOriginalData = data; clReapplyCurrentFilterState(); }).withFailureHandler(clShowError).getChecklistData();
       }, 1500);
     })
     .withFailureHandler(function(error) { em.textContent = 'Error: ' + error; em.style.display = 'block'; sm.style.display = 'none'; sb.textContent = ot; sb.disabled = false; })
@@ -2463,12 +2467,12 @@ function clSubmitBulkEARemark() {
   const fr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} - ${remarkText}`;
   const sb = document.getElementById('clSubmitBulkEARemarkBtn'); const ot = sb.textContent; sb.textContent = 'Submitting...'; sb.disabled = true;
   const taskIds = Object.keys(clSelectedTasks);
-  google.script.run
+  gsRun
     .withSuccessHandler(function() {
       sm.style.display = 'block'; em.style.display = 'none'; sb.textContent = ot; sb.disabled = false;
       setTimeout(function() {
         document.getElementById('clBulkEARemarkModal').style.display = 'none';
-        google.script.run.withSuccessHandler(function(data) { clOriginalData = data; clApplyCurrentFilters(); }).withFailureHandler(clShowError).getChecklistData();
+        gsRun.withSuccessHandler(function(data) { clOriginalData = data; clApplyCurrentFilters(); }).withFailureHandler(clShowError).getChecklistData();
       }, 1500);
     })
     .withFailureHandler(function(error) { em.textContent = 'Error: ' + error; em.style.display = 'block'; sm.style.display = 'none'; sb.textContent = ot; sb.disabled = false; })
@@ -2567,7 +2571,7 @@ function clPopulateNewDoerDropdown() {
 
 function clDeleteTaskByDoerAndTaskName(doerName, taskName) {
   const btn = document.getElementById('clConfirmDeleteBtn'); const ot = btn.textContent; btn.textContent = 'Deleting...'; btn.disabled = true;
-  google.script.run
+  gsRun
     .withSuccessHandler(function() {
       document.getElementById('clConfirmationModal').style.display = 'none';
       clShowToast('Task(s) deleted successfully', 'success'); btn.textContent = ot; btn.disabled = false; clRefreshData();
@@ -2578,7 +2582,7 @@ function clDeleteTaskByDoerAndTaskName(doerName, taskName) {
 
 function clUpdateTaskByDoerAndTaskName(doerName, taskName, newDoerName, newTaskDesc) {
   const btn = document.getElementById('clUpdateTaskBtn'); const ot = btn.textContent; btn.textContent = 'Updating...'; btn.disabled = true;
-  google.script.run
+  gsRun
     .withSuccessHandler(function() {
       document.getElementById('clEditDeleteModal').style.display = 'none';
       clShowToast('Task(s) updated successfully', 'success'); btn.textContent = 'Update'; btn.disabled = false; clRefreshData();
@@ -2588,7 +2592,7 @@ function clUpdateTaskByDoerAndTaskName(doerName, taskName, newDoerName, newTaskD
 }
 
 function clRefreshData() {
-  google.script.run
+  gsRun
     .withSuccessHandler(function(data) { clOriginalData = data; clReapplyCurrentFilterState(); })
     .withFailureHandler(clShowError)
     .getChecklistData();
@@ -2620,7 +2624,7 @@ function clCloseReassignModal_() { document.getElementById('clReassignTaskModal'
 function clSubmitReassignHandler_() {
   const taskId = document.getElementById('clReassignTaskIdSpan').textContent;
   const newDoer = document.getElementById('clReassignNewDoer').value;
-  const userData = <?!= includeUserData(); ?>;
+  const userData = <?!= includeUserData_(); ?>;
   const adminName = userData ? userData.name : 'Admin';
 
   const errEl = document.getElementById('clReassignErrorMessage');
@@ -2631,7 +2635,7 @@ function clSubmitReassignHandler_() {
 
   submitBtn.textContent = "Reassigning..."; submitBtn.disabled = true;
 
-  google.script.run
+  gsRun
     .withSuccessHandler((res) => {
       if (res.success) {
         okEl.style.display = 'block'; errEl.style.display = 'none';

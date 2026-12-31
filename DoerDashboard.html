@@ -594,7 +594,7 @@
   let ddOpenRow = null;
 
   (function ddBoot() {
-    const userData = <?!= includeUserData(); ?>;
+    const userData = <?!= includeUserData_(); ?>;
     if (!userData) return;
     ddLoadData();
   })();
@@ -615,7 +615,7 @@
   function ddLoadData() {
     document.getElementById('ddLoading').style.display = 'block';
     document.getElementById('ddDoerTable').style.display = 'none';
-    google.script.run
+    gsRun
       .withSuccessHandler(ddInitializeData)
       .withFailureHandler(ddShowError)
       .getDoerData();
@@ -1190,7 +1190,7 @@
       const fr = new FileReader();
       fr.onload = function(e) {
         const b64 = e.target.result.split(',')[1];
-        google.script.run
+        gsRun
           .withSuccessHandler(url => {
             st.textContent = 'Image uploaded!'; st.style.color = 'var(--dd-green)';
             ddCompleteTaskUpdate(index, taskId, action, nextDate, reason, isShifted, url);
@@ -1209,7 +1209,7 @@
   }
 
   function ddCompleteTaskUpdate(index, taskId, action, nextDate, reason, isShifted, imageUrl) {
-    google.script.run
+    gsRun
       .withSuccessHandler(function() {
         const suc = document.getElementById(`ddSuccess_${index}`);
         if(suc) {

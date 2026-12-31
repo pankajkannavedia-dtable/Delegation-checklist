@@ -495,7 +495,7 @@
   // BOOT
   // ═══════════════════════════════════════════════
   (function htBoot() {
-    const userData = <?!= includeUserData(); ?> || { accessLevel: 'ADMIN_FULL' };
+    const userData = <?!= includeUserData_(); ?> || { accessLevel: 'DOER' };
     htAccessLevel = (userData && userData.accessLevel) || 'DOER';
     htCanEdit = (htAccessLevel === 'ADMIN_FULL' || htAccessLevel === 'TL');
 
@@ -504,14 +504,14 @@
 
     htLoadCategories();
     htLoadDoerNames();
-    google.script.run
+    gsRun
       .withSuccessHandler(function(flows) { htFlows = flows || {}; htLoadData(); })
       .withFailureHandler(function(err) { console.error('getAllTicketFlows failed:', err); htLoadData(); })
       .getAllTicketFlows();
   })();
 
    function htLoadCategories() {
-    google.script.run
+    gsRun
       .withSuccessHandler(function(categories) {
         ['htCategoryFilter','htRouteCategory'].forEach(function(id) {
           const sel = document.getElementById(id);
@@ -523,7 +523,7 @@
   }
 
   function htLoadDoerNames() {
-    google.script.run
+    gsRun
       .withSuccessHandler(function(names) {
         htDoerNames = (names || []).slice().sort();
         htDoerNames.forEach(function(n) {
@@ -538,7 +538,7 @@
     document.getElementById('htLoading').style.display = 'block';
     document.getElementById('htTable').style.display = 'none';
     document.getElementById('htNoResults').style.display = 'none';
-    google.script.run.withSuccessHandler(htInitializeData).withFailureHandler(htShowError).getMyHelpTickets();
+    gsRun.withSuccessHandler(htInitializeData).withFailureHandler(htShowError).getMyHelpTickets();
   }
 
   function htInitializeData(data) {
@@ -681,7 +681,7 @@
     document.getElementById('htDetailsFooter').innerHTML = '';
     document.getElementById('htDetailsModal').classList.add('open');
 
-    google.script.run
+    gsRun
       .withSuccessHandler(htRenderDetails)
       .withFailureHandler(function(err) {
         document.getElementById('htDetailsBody').innerHTML = '<div class="alert alert-error" style="display:block;">Error: ' + htEsc(err) + '</div>';
@@ -798,7 +798,7 @@
     document.getElementById('htUpdateBody').innerHTML = '<div class="step-empty">Loading...</div>';
     document.getElementById('htUpdateModal').classList.add('open');
 
-    google.script.run
+    gsRun
       .withSuccessHandler(htRenderUpdate)
       .withFailureHandler(function(err) {
         document.getElementById('htUpdateBody').innerHTML = '<div class="alert alert-error" style="display:block;">Error: ' + htEsc(err) + '</div>';
@@ -881,7 +881,7 @@
     // Pending = sirf remark save, step advance nahi hoga
     if (status === 'Pending') {
       btn.disabled = true;
-      google.script.run
+      gsRun
         .withSuccessHandler(function(r) {
           btn.disabled = false;
           if (r && r.success) { htCloseModal('htUpdateModal'); htLoadData(); }
@@ -904,7 +904,7 @@
     if (s.type === 'decision') payload.value = status;
 
     btn.disabled = true;
-    google.script.run
+    gsRun
       .withSuccessHandler(function(r) {
         btn.disabled = false;
         if (r && r.success) {
@@ -939,7 +939,7 @@
 
     const btn = document.getElementById('htRaiseSubmitBtn');
     btn.disabled = true; btn.textContent = 'Raising...';
-    google.script.run
+    gsRun
       .withSuccessHandler(function(result) {
         btn.disabled = false; btn.textContent = 'Raise Ticket';
         if (result && result.success) {
@@ -982,7 +982,7 @@
 
     const btn = document.getElementById('htRouteSubmitBtn');
     btn.disabled = true; btn.textContent = 'Routing...';
-    google.script.run
+    gsRun
       .withSuccessHandler(function(result) {
         btn.disabled = false; btn.textContent = 'Route Ticket';
         if (result && result.success) { okEl.style.display = 'block'; setTimeout(function() { htCloseModal('htRouteModal'); htLoadData(); }, 900); }
@@ -1011,7 +1011,7 @@
     errEl.style.display = 'none'; okEl.style.display = 'none';
     const btn = document.getElementById('htCloseSubmitBtn');
     btn.disabled = true; btn.textContent = 'Closing...';
-    google.script.run
+    gsRun
       .withSuccessHandler(function(result) {
         btn.disabled = false; btn.textContent = 'Close Ticket';
         if (result && result.success) { okEl.style.display = 'block'; setTimeout(function() { htCloseModal('htCloseModalEl'); htLoadData(); }, 900); }
@@ -1026,7 +1026,7 @@
 
   function htReopenTicket(ticketId) {
     if (!confirm('Reopen ticket ' + ticketId + '?')) return;
-    google.script.run
+    gsRun
       .withSuccessHandler(function(r) {
         if (r && r.success) { htCloseModal('htDetailsModal'); htLoadData(); }
         else alert('Failed: ' + (r ? r.message : 'Unknown error'));
@@ -1037,7 +1037,7 @@
 
   function htDeleteTicket(ticketId) {
     if (!confirm('Permanently delete ticket ' + ticketId + '? This also removes its row from the FMS sheet.')) return;
-    google.script.run
+    gsRun
       .withSuccessHandler(function(r) {
         if (r && r.success) { htCloseModal('htDetailsModal'); htLoadData(); }
         else alert('Failed: ' + (r ? r.message : 'Unknown error'));
